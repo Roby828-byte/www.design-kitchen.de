@@ -9,6 +9,7 @@ Abgabe ca. **27.11.2026**.
 | Datei / Ordner | Inhalt |
 |---|---|
 | `index.html` | Die Startseite |
+| `docs/git-anleitung.md` | **Git und GitHub erklärt: bitte einmal lesen!** |
 | `docs/inhalte_startseite.md` | Alle Texte aus dem Designkonzept (Programm, Infos, Impressum) |
 | `docs/dk_stylescape_vorschau.jpg` | Unser Stylescape |
 | `docs/dk_sticker_uebersicht.png` | Alle 21 Sticker auf einen Blick |
