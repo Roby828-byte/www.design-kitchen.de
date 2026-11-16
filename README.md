@@ -2,7 +2,7 @@
 Team 2: Anna, Eva und Robin
 
 Schulprojekt: Microsite für das Designevent **design kitchen**, 13. und 14.3.2027, Alte Kongresshalle München.
-Abgabe ca. **27.11.2026**.
+Abgabe ca. **01.12.2026**.
 
 ## Ordner
 
