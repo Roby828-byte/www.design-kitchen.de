@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<!-- =========================================================
+     ANMELDEN  (anmelden.html)
+     Zuständig: (noch offen)
+     Tipp: Mit den Pfeilen links neben den Zeilennummern
+     kannst du jeden #region-Abschnitt ein- und ausklappen.
+     ========================================================= -->
+
+<!-- #region HEAD – unsichtbare Infos für Browser und Google -->
+<head>
+    <meta charset="UTF-8">                                                    <!-- ⬅ Umlaute richtig anzeigen -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">   <!-- ⬅ wichtig fürs Handy -->
+    <title>Anmelden – design kitchen</title>                                  <!-- ⬅ Text im Browser-Tab -->
+    <meta name="description" content="Melde dich für die design kitchen 2027 an: Ticket, Workshop oder Showtime.">                       <!-- ⬅ Text bei Google -->
+
+    <!-- ▼ Schrift Nunito von Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- ▼ CSS: erst das gemeinsame, dann das für diese Seite -->
+    <link rel="stylesheet" href="assets/css/style.css">   <!-- ⬅ gemeinsam für alle Seiten -->
+    <link rel="stylesheet" href="assets/css/anmelden.css">   <!-- ⬅ nur für diese Seite -->
+</head>
+<!-- #endregion -->
+
+<body>
+
+    <!-- #region HEADER – Logo + Navigation (auf ALLEN Seiten gleich, Änderungen überall einfügen!) -->
+    <header class="header">
+
+        <a href="index.html" class="logo">design kitchen</a>   <!-- ⬅ Klick aufs Logo = zurück zur Startseite. Später durch Logo-Bild ersetzen -->
+
+        <nav class="navigation">                                <!-- ⬅ Hauptmenü -->
+            <a href="vortraege.html">Vorträge</a>
+            <a href="workshops.html">Workshops</a>
+            <a href="programm.html">Programm</a>
+            <a href="showtime.html">Showtime</a>
+            <a href="anmelden.html" aria-current="page">Anmelden</a>   <!-- ⬅ aria-current = "du bist hier" (kann man im CSS hervorheben) -->
+        </nav>
+
+    </header>
+    <!-- #endregion -->
+
+
+    <!-- #region INHALT – hier wird gearbeitet -->
+    <main>
+
+        <!-- #region SEITENKOPF – Überschrift -->
+        <section class="seitenkopf">
+            <h1>Anmelden</h1>
+            <p>Sichere dir deinen Platz für die design kitchen.</p>
+        </section>
+        <!-- #endregion -->
+
+
+        <!-- #region FORMULAR – nur Optik, verschickt noch nichts (dafür bräuchte man einen Server) -->
+        <section class="anmeldung">
+            <form>
+
+                <label for="name">Name</label>                       <!-- ⬅ for="name" gehört zu id="name" -->
+                <input type="text" id="name" name="name" required>  <!-- ⬅ required = Pflichtfeld -->
+
+                <label for="email">E-Mail</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="tag">Welcher Tag?</label>
+                <select id="tag" name="tag">                          <!-- ⬅ Aufklapp-Liste -->
+                    <option>Beide Tage</option>
+                    <option>Samstag, 13.3.2027</option>
+                    <option>Sonntag, 14.3.2027</option>
+                </select>
+
+                <label for="workshop">Workshop</label>
+                <select id="workshop" name="workshop">
+                    <option>Kein Workshop</option>
+                    <option>Schriften designen</option>
+                    <option>Illustrieren für die Duolingo-App</option>
+                    <option>Logos prompten</option>
+                </select>
+
+                <label>
+                    <input type="checkbox" name="showtime">            <!-- ⬅ Häkchen -->
+                    Ich möchte bei It's Showtime auf die Bühne
+                </label>
+
+                <button class="button" type="submit">Anmelden</button>
+
+            </form>
+        </section>
+        <!-- #endregion -->
+
+    </main>
+    <!-- #endregion -->
+
+
+    <!-- #region FOOTER – Kontakt, Rechtliches (auf ALLEN Seiten gleich!) -->
+    <footer class="footer">
+
+        <p>Designteam München · 13. – 14. März 2027 · Alte Kongresshalle München</p>
+
+        <nav class="footer-links">                              <!-- ⬅ Links im Footer -->
+            <a href="#">Instagram</a>                            <!-- ⬅ @designteam_muenchen, Link folgt -->
+            <a href="#">YouTube</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+        </nav>
+
+        <p class="farbhinweis">Schon gemerkt? Diese Seite wurde mit Blaubeere, Sahne, Kakao, Tomate, Butter und Minze gekocht.</p>
+
+    </footer>
+    <!-- #endregion -->
+
+    <script src="assets/js/main.js"></script>   <!-- ⬅ JavaScript immer ganz unten laden -->
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* =========================================================
+   SHOWTIME – CSS nur für showtime.html
+   Farben bitte über die Variablen aus style.css, z. B. var(--tomate)
+   ========================================================= */
+
+
+/* #region SEITENKOPF – Überschrift und Einleitung */
+
+/* #endregion */
+
+
+/* #region INHALT – die Abschnitte dieser Seite */
+
+/* #endregion */
+
+
+/* #region HANDY – Anpassungen für kleine Bildschirme */
+@media (max-width: 768px) {
+
+}
+/* #endregion */

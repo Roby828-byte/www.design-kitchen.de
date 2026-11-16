@@ -1,0 +1,105 @@
+/* =========================================================
+   design kitchen – gemeinsames Stylesheet
+   Gilt für ALLE Seiten. Werte aus unserem Stylescape.
+
+   Tipp: Mit den Pfeilen links neben den Zeilennummern
+   kannst du jeden #region-Abschnitt ein- und ausklappen.
+   ========================================================= */
+
+
+/* #region SCHRIFT – This Blog laden (nur Überschriften und Wortmarke) */
+@font-face {
+  font-family: "This Blog";
+  src: url("../fonts/ThisBlog.woff2") format("woff2"),   /* ⬅ moderne Browser */
+       url("../fonts/ThisBlog.woff") format("woff");     /* ⬅ Ersatz für ältere */
+  font-display: swap;                                    /* ⬅ Text sofort zeigen, Schrift nachladen */
+}
+/* #endregion */
+
+
+/* #region VARIABLEN – Farben, Radien, Konturen, Schatten */
+/* Überall im CSS so benutzen: color: var(--kakao);
+   Ändert man hier einen Wert, ändert er sich auf ALLEN Seiten. */
+:root {
+  /* ▼ Zutaten (unsere 6 Farben) */
+  --blaubeere: #4A69B3;  /* 25 %: Marke, große Flächen */
+  --sahne:     #FFF4DF;  /* 50 %: Grundfläche, helle Schrift */
+  --kakao:     #4A3428;  /* 10 %: Text, Konturen, Schatten */
+  --tomate:    #E8604C;  /*  5 %: wichtigster Button, Akzent */
+  --butter:    #FFC857;  /*  5 %: Schilder, Hinweise */
+  --minze:     #8FC9A3;  /*  5 %: ruhige Flächen */
+
+  /* ▼ Rollen (wofür welche Farbe benutzt wird) */
+  --kontur: var(--kakao);
+  --schatten: var(--kakao);
+  --text: var(--kakao);
+  --text-hell: var(--sahne);
+  --flaeche: var(--sahne);
+
+  /* ▼ Formen */
+  --radius-klein: 18px;     /* Buttons, Felder */
+  --radius-gross: 30px;     /* Bilder, Flächen */
+  --kontur-fein: 3px;
+  --kontur-normal: 4px;
+  --kontur-kraeftig: 5px;
+
+  /* ▼ Harte Schatten, ohne Unschärfe, nur nach unten */
+  --schatten-xs: 0 3px 0 var(--schatten);
+  --schatten-s:  0 5px 0 var(--schatten);
+  --schatten-m:  0 8px 0 var(--schatten);
+  --schatten-l:  0 12px 0 var(--schatten);
+  --schatten-xl: 0 18px 0 var(--schatten);
+}
+/* #endregion */
+
+
+/* #region GRUNDLAGEN – gilt für die ganze Seite */
+*, *::before, *::after { box-sizing: border-box; }   /* ⬅ Breite inkl. Rand und Innenabstand */
+
+body {
+  margin: 0;
+  background: var(--flaeche);
+  color: var(--text);
+  font: 400 22px/32px Nunito, sans-serif;            /* ⬅ Fließtext: Nunito 22 / 32 */
+}
+
+img { max-width: 100%; display: block; }             /* ⬅ Bilder nie breiter als ihr Platz */
+
+h1 { font: 900 44px/50px Nunito, sans-serif; }       /* ⬅ Titel */
+h2 { font: 900 30px/36px Nunito, sans-serif; }       /* ⬅ H2 */
+h3 { font: 800 22px/28px Nunito, sans-serif; }       /* ⬅ H3 */
+/* #endregion */
+
+
+/* #region BAUSTEINE – Wortmarke und Button */
+
+/* ▼ Große Überschrift in This Blog, mit Kontur und hartem Schatten */
+.schriftzug {
+  font-family: "This Blog", cursive;
+  font-weight: 400;
+  font-size: 120px;
+  line-height: 1;
+  color: var(--sahne);
+  -webkit-text-stroke: 6px var(--kakao);   /* ⬅ Kontur, ca. 5 % der Schriftgröße */
+  paint-order: stroke fill;                /* ⬅ Kontur hinter die Füllung legen */
+  text-shadow: 0 8px 0 var(--kakao);       /* ⬅ Schatten, ca. 7 % der Schriftgröße */
+}
+
+/* ▼ Button: Tomate, Kontur, harter Schatten. Beim Klicken "drückt" er sich runter */
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 58px;
+  padding: 0 32px;
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: var(--radius-klein);
+  background: var(--tomate);
+  color: var(--text-hell);
+  font: 800 22px/26px Nunito, sans-serif;
+  text-decoration: none;
+  box-shadow: var(--schatten-m);
+  transition: transform .08s, box-shadow .08s, filter .15s;
+}
+.button:hover  { filter: brightness(1.08); }                                 /* ⬅ Maus drüber: etwas heller */
+.button:active { transform: translateY(5px); box-shadow: var(--schatten-xs); } /* ⬅ Klick: nach unten */
+/* #endregion */

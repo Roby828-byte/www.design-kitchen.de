@@ -9,6 +9,12 @@ Abgabe ca. **01.12.2026**.
 | Datei / Ordner | Inhalt |
 |---|---|
 | `index.html` | Die Startseite |
+| `assets/css/style.css` | Gemeinsames CSS: Farb-Variablen, Schrift, Button |
+| `assets/fonts/` | Schrift This Blog |
+| `assets/img/fotos/` | Getönte Fotos und Portraits der Referenten |
+| `assets/img/sticker/` | 21 Sticker als SVG |
+| `assets/js/main.js` | JavaScript (Animationen, später) |
+| `assets/videos/` | Videos (noch leer) |
 | `docs/git-anleitung.md` | **Git und GitHub erklärt: bitte einmal lesen!** |
 | `docs/inhalte_startseite.md` | Alle Texte aus dem Designkonzept (Programm, Infos, Impressum) |
 | `docs/dk_stylescape_vorschau.jpg` | Unser Stylescape |
@@ -43,17 +49,36 @@ Weitere Regeln:
 - **Jeder baut seinen Abschnitt** (siehe Tabelle). So gibt es kaum Konflikte.
 - **Konflikt?** Kein Stress. VS Code zeigt beide Fassungen („Accept Current“ / „Accept Incoming“ / „Accept Both“). Kurz absprechen, dann committen.
 
+## Sitemap
+
+```
+                         index.html (Startseite)
+                                  │
+   ┌──────────────┬───────────────┼───────────────┬──────────────┐
+vortraege.html  workshops.html  programm.html  showtime.html  anmelden.html
+ 6 Referenten    3 Workshops     Tag 1 + Tag 2   Bühne frei     Formular
+
+   Im Footer jeder Seite:  impressum.html  ·  datenschutz.html
+```
+
+Jede Seite bindet **zwei** CSS-Dateien ein: `assets/css/style.css` (gemeinsam: Farben, Schrift, Buttons, Header, Footer) und ihre eigene (z. B. `assets/css/vortraege.css`).
+
+- **`style.css` nur nach Absprache ändern**, sie gilt für alle Seiten.
+- **Header und Footer sind auf allen Seiten gleich.** Wer dort etwas ändert, muss es in alle HTML-Dateien kopieren.
+- Jeder Abschnitt im Code ist mit `#region` markiert und lässt sich mit den Pfeilen links neben den Zeilennummern einklappen.
+
 ## Wer macht was
 
-| Abschnitt | Wer |
-|---|---|
-| Header + Start | |
-| Event (Wann, Wie lange, Wo) | |
-| Pick your inspiration | |
-| Programm | |
-| Speaker | |
-| Showtime | |
-| Footer | |
+| Seite | HTML | CSS | Wer |
+|---|---|---|---|
+| Startseite | `index.html` | `startseite.css` | Eva |
+| Vorträge | `vortraege.html` | `vortraege.css` | |
+| Workshops | `workshops.html` | `workshops.css` | |
+| Programm | `programm.html` | `programm.css` | |
+| Showtime | `showtime.html` | `showtime.css` | |
+| Anmelden | `anmelden.html` | `anmelden.css` | |
+| Impressum + Datenschutz | `impressum.html`, `datenschutz.html` | – | |
+| Header, Footer, `style.css` | alle Seiten | `style.css` | gemeinsam |
 
 ## Einrichtung (einmalig pro Person)
 

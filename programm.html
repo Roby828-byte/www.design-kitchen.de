@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<!-- =========================================================
+     PROGRAMM  (programm.html)
+     Zuständig: (noch offen)
+     Tipp: Mit den Pfeilen links neben den Zeilennummern
+     kannst du jeden #region-Abschnitt ein- und ausklappen.
+     ========================================================= -->
+
+<!-- #region HEAD – unsichtbare Infos für Browser und Google -->
+<head>
+    <meta charset="UTF-8">                                                    <!-- ⬅ Umlaute richtig anzeigen -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">   <!-- ⬅ wichtig fürs Handy -->
+    <title>Programm – design kitchen</title>                                  <!-- ⬅ Text im Browser-Tab -->
+    <meta name="description" content="Das Programm der design kitchen am 13. und 14. März 2027 mit allen Uhrzeiten.">                       <!-- ⬅ Text bei Google -->
+
+    <!-- ▼ Schrift Nunito von Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- ▼ CSS: erst das gemeinsame, dann das für diese Seite -->
+    <link rel="stylesheet" href="assets/css/style.css">   <!-- ⬅ gemeinsam für alle Seiten -->
+    <link rel="stylesheet" href="assets/css/programm.css">   <!-- ⬅ nur für diese Seite -->
+</head>
+<!-- #endregion -->
+
+<body>
+
+    <!-- #region HEADER – Logo + Navigation (auf ALLEN Seiten gleich, Änderungen überall einfügen!) -->
+    <header class="header">
+
+        <a href="index.html" class="logo">design kitchen</a>   <!-- ⬅ Klick aufs Logo = zurück zur Startseite. Später durch Logo-Bild ersetzen -->
+
+        <nav class="navigation">                                <!-- ⬅ Hauptmenü -->
+            <a href="vortraege.html">Vorträge</a>
+            <a href="workshops.html">Workshops</a>
+            <a href="programm.html" aria-current="page">Programm</a>   <!-- ⬅ aria-current = "du bist hier" (kann man im CSS hervorheben) -->
+            <a href="showtime.html">Showtime</a>
+            <a href="anmelden.html">Anmelden</a>
+        </nav>
+
+    </header>
+    <!-- #endregion -->
+
+
+    <!-- #region INHALT – hier wird gearbeitet -->
+    <main>
+
+        <!-- #region SEITENKOPF – Überschrift und Sprung zu den Tagen -->
+        <section class="seitenkopf">
+            <h1>Programm</h1>
+            <p>Zwei Tage voller Vorträge, Workshops und Showtime. Jeweils 9 bis 17 Uhr in der Alten Kongresshalle München.</p>
+            <a href="#samstag">Samstag, 13.3.</a>   <!-- ⬅ springt zur Stelle mit id="samstag" -->
+            <a href="#sonntag">Sonntag, 14.3.</a>
+        </section>
+        <!-- #endregion -->
+
+
+        <!-- #region SAMSTAG, 13.3.2027 -->
+        <section class="programm-tag" id="samstag">
+            <h2>Samstag, 13.3.2027</h2>
+            <ul class="programm-liste">
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">9 Uhr</span>
+                    <span class="programm-titel">Ankommen</span>
+                </li>
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">9.30 Uhr</span>
+                    <span class="programm-titel">Begrüßung durch das Designteam</span>
+                </li>
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">10 bis 12 Uhr</span>
+                    <span class="programm-titel">Vorträge</span>
+                </li>
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">12 bis 13 Uhr</span>
+                    <span class="programm-titel">Mittagessen</span>
+                </li>
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">13 bis 15 Uhr</span>
+                    <span class="programm-titel">Workshops</span>
+                </li>
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">15 bis 17 Uhr</span>
+                    <span class="programm-titel">Bühne frei: It's Showtime</span>
+                </li>
+            </ul>
+        </section>
+        <!-- #endregion -->
+
+
+        <!-- #region SONNTAG, 14.3.2027 -->
+        <section class="programm-tag" id="sonntag">
+            <h2>Sonntag, 14.3.2027</h2>
+            <ul class="programm-liste">
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">9 Uhr</span>
+                    <span class="programm-titel">Ankommen</span>
+                </li>
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">9.30 Uhr</span>
+                    <span class="programm-titel">Begrüßung durch das Designteam – Was bisher geschah</span>
+                </li>
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">10 bis 12 Uhr</span>
+                    <span class="programm-titel">Vorträge</span>
+                </li>
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">12 bis 13 Uhr</span>
+                    <span class="programm-titel">Mittagessen</span>
+                </li>
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">13 bis 15 Uhr</span>
+                    <span class="programm-titel">Workshops</span>
+                </li>
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">15 bis 16.30 Uhr</span>
+                    <span class="programm-titel">Bühne frei: It's Showtime</span>
+                </li>
+                <li class="programm-punkt">
+                    <span class="programm-uhrzeit">16.30 Uhr</span>
+                    <span class="programm-titel">Time to say goodbye – Verabschiedung durch das Designteam</span>
+                </li>
+            </ul>
+        </section>
+        <!-- #endregion -->
+
+    </main>
+    <!-- #endregion -->
+
+
+    <!-- #region FOOTER – Kontakt, Rechtliches (auf ALLEN Seiten gleich!) -->
+    <footer class="footer">
+
+        <p>Designteam München · 13. – 14. März 2027 · Alte Kongresshalle München</p>
+
+        <nav class="footer-links">                              <!-- ⬅ Links im Footer -->
+            <a href="#">Instagram</a>                            <!-- ⬅ @designteam_muenchen, Link folgt -->
+            <a href="#">YouTube</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+        </nav>
+
+        <p class="farbhinweis">Schon gemerkt? Diese Seite wurde mit Blaubeere, Sahne, Kakao, Tomate, Butter und Minze gekocht.</p>
+
+    </footer>
+    <!-- #endregion -->
+
+    <script src="assets/js/main.js"></script>   <!-- ⬅ JavaScript immer ganz unten laden -->
+</body>
+</html>
