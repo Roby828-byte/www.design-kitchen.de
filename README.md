@@ -1,2 +1,67 @@
 # www.design-kitchen.de
 Team 2: Anna, Eva und Robin
+
+Schulprojekt: Microsite für das Designevent **design kitchen**, 13. und 14.3.2027, Alte Kongresshalle München.
+Abgabe ca. **27.11.2026**.
+
+## Ordner
+
+| Datei / Ordner | Inhalt |
+|---|---|
+| `index.html` | Die Startseite |
+| `docs/inhalte_startseite.md` | Alle Texte aus dem Designkonzept (Programm, Infos, Impressum) |
+| `docs/dk_stylescape_vorschau.jpg` | Unser Stylescape |
+| `docs/dk_sticker_uebersicht.png` | Alle 21 Sticker auf einen Blick |
+
+Dateinamen: am besten alles klein, keine Leerzeichen, keine Umlaute (`schreiben-auf-ipad.png` statt `schreiben auf ipad.png`). Sonst finden manche Rechner oder Server die Bilder nicht.
+
+## Farben
+
+| Name | Hex |
+|---|---|
+| Sahne | `#FFF4DF` |
+| Blaubeere | `#4A69B3` |
+| Kakao | `#4A3428` |
+| Tomate | `#E8604C` |
+| Butter | `#FFC857` |
+| Minze | `#8FC9A3` |
+
+## So arbeiten wir zusammen
+
+**Die goldene Regel: Erst holen, dann arbeiten, dann hochladen.**
+
+1. **Holen (Pull):** Bevor du anfängst, in VS Code links auf *Quellcodeverwaltung* und dann auf *Sync* (oder die Pfeile unten links in der blauen Leiste).
+2. **Arbeiten:** Unten rechts auf *Go Live*. Die Seite öffnet sich im Browser und lädt beim Speichern neu.
+3. **Speichern in Git (Commit):** In der Quellcodeverwaltung kurz reinschreiben, was du gemacht hast, z. B. `Programm-Abschnitt gestylt`, dann *Commit*.
+4. **Hochladen (Push):** *Sync Changes* klicken. Jetzt haben es alle.
+
+Weitere Regeln:
+
+- **Oft und klein committen**, nicht alles erst am Abend.
+- **Bilder und CSS mit hochladen!** Wenn `index.html` auf `bilder/…` oder `Kopie/stylesheet.css` zeigt, müssen diese Ordner auch im Repo sein, sonst sehen die anderen nur Text.
+- **Jeder baut seinen Abschnitt** (siehe Tabelle). So gibt es kaum Konflikte.
+- **Konflikt?** Kein Stress. VS Code zeigt beide Fassungen („Accept Current“ / „Accept Incoming“ / „Accept Both“). Kurz absprechen, dann committen.
+
+## Wer macht was
+
+| Abschnitt | Wer |
+|---|---|
+| Header + Start | |
+| Event (Wann, Wie lange, Wo) | |
+| Pick your inspiration | |
+| Programm | |
+| Speaker | |
+| Showtime | |
+| Footer | |
+
+## Einrichtung (einmalig pro Person)
+
+1. Einladung zum Repo annehmen (Mail von GitHub).
+2. [VS Code](https://code.visualstudio.com/) und [Git](https://git-scm.com/downloads) installieren.
+3. VS Code → *Quellcodeverwaltung* → *Clone Repository* → *Clone from GitHub* → anmelden → `www.design-kitchen.de` wählen → Speicherort aussuchen → *Open*.
+4. Erweiterung **Live Server** installieren (VS Code schlägt sie unten rechts vor).
+5. Einmal im Terminal von VS Code (*Terminal → New Terminal*):
+   ```bash
+   git config --global user.name "Vorname Nachname"
+   git config --global user.email "eure-github-mail@beispiel.de"
+   ```

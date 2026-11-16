@@ -1,0 +1,7 @@
+{
+  "editor.tabSize": 4,
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "git.autofetch": true,
+  "git.confirmSync": false
+}

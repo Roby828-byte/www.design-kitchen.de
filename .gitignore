@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Editor-Kram (gemeinsame VS-Code-Einstellungen bleiben drin)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Große Originale gehören nicht ins Repo
+*_original.*
+*.psd
+*.ai
+*.zip
