@@ -23,25 +23,15 @@
     <!-- ▼ CSS: erst das gemeinsame, dann das für diese Seite -->
     <link rel="stylesheet" href="assets/css/style.css">   <!-- ⬅ gemeinsam für alle Seiten -->
     <link rel="stylesheet" href="assets/css/workshops.css">   <!-- ⬅ nur für diese Seite -->
+    <!-- ▼ Header und Footer für alle Seiten (baut <dk-header> und <dk-footer>) -->
+    <script src="assets/js/layout.js"></script>
 </head>
 <!-- #endregion -->
 
 <body>
 
-    <!-- #region HEADER – Logo + Navigation (auf ALLEN Seiten gleich, Änderungen überall einfügen!) -->
-    <header class="header">
-
-        <a href="index.html" class="logo">design kitchen</a>   <!-- ⬅ Klick aufs Logo = zurück zur Startseite. Später durch Logo-Bild ersetzen -->
-
-        <nav class="navigation">                                <!-- ⬅ Hauptmenü -->
-            <a href="vortraege.html">Vorträge</a>
-            <a href="workshops.html" aria-current="page">Workshops</a>   <!-- ⬅ aria-current = "du bist hier" (kann man im CSS hervorheben) -->
-            <a href="programm.html">Programm</a>
-            <a href="showtime.html">Showtime</a>
-            <a href="anmelden.html">Anmelden</a>
-        </nav>
-
-    </header>
+    <!-- #region HEADER – kommt aus assets/js/layout.js (dort EINMAL für alle Seiten ändern!) -->
+    <dk-header></dk-header>
     <!-- #endregion -->
 
 
@@ -89,21 +79,8 @@
     <!-- #endregion -->
 
 
-    <!-- #region FOOTER – Kontakt, Rechtliches (auf ALLEN Seiten gleich!) -->
-    <footer class="footer">
-
-        <p>Designteam München · 13. – 14. März 2027 · Alte Kongresshalle München</p>
-
-        <nav class="footer-links">                              <!-- ⬅ Links im Footer -->
-            <a href="#">Instagram</a>                            <!-- ⬅ @designteam_muenchen, Link folgt -->
-            <a href="#">YouTube</a>
-            <a href="impressum.html">Impressum</a>
-            <a href="datenschutz.html">Datenschutz</a>
-        </nav>
-
-        <p class="farbhinweis">Schon gemerkt? Diese Seite wurde mit Blaubeere, Sahne, Kakao, Tomate, Butter und Minze gekocht.</p>
-
-    </footer>
+    <!-- #region FOOTER – kommt aus assets/js/layout.js (dort EINMAL für alle Seiten ändern!) -->
+    <dk-footer></dk-footer>
     <!-- #endregion -->
 
     <script src="assets/js/main.js"></script>   <!-- ⬅ JavaScript immer ganz unten laden -->

@@ -4,27 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="Kopie/stylesheet.css">
+    <!-- ▼ Schrift Nunito von Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- ▼ CSS: erst das gemeinsame (Farben, Header, Footer), dann Evas Startseiten-CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">     <!-- ⬅ gemeinsam für alle Seiten -->
+    <link rel="stylesheet" href="Kopie/stylesheet.css">     <!-- ⬅ Evas CSS (liegt noch nicht im Repo) -->
+
+    <!-- ▼ Header und Footer für alle Seiten (baut <dk-header> und <dk-footer>) -->
+    <script src="assets/js/layout.js"></script>
 </head>
 <body>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <header class="header">
-
-        <a href="#main" class="logo">
-            <img src="bilder/Frame.png" alt="Design Kitchen">
-        </a>
-
-        <nav class="navigation">
-            <a href="vortraege.html">Vorträge</a>
-            <a href="workshops.html">Workshops</a>
-            <a href="programm.html">Programm</a>
-            <a href="showtime.html">Showtime</a>
-            <a href="anmelden.html">Anmelden</a>
-        </nav>
-
-    </header>
+    <!-- #region HEADER – kommt aus assets/js/layout.js (dort EINMAL für alle Seiten ändern!) -->
+    <dk-header></dk-header>
+    <!-- #endregion -->
 
     <main>
 
@@ -247,28 +245,9 @@
 
     </main>
 
-    <footer>
-
-        <div class="inhalt">
-
-            <div class="links">
-                <img src="#" alt="logo klein">
-                <p>Impressum Designteam München Vollständige Anbieterangaben vor Veröffentlichung ergänzen.</p>
-            </div>
-
-            <div class="mitte">
-                <p>Designteam München 13. – 14. März 2027 Alte Kongresshalle München</p>
-                <p>Datenschutzerklärung Vor Veröffentlichung mit den tatsächlichen Datenschutzangaben ergänzen.</p>
-            </div>
-
-            <div class="rechts">
-                <p>Instagram YouTube Impressum Datenschutz</p>
-            </div>
-
-            <hr class="trennlinie">
-            <p class="copyright">© 2027 DESIGN KITCHEN · MADE FOR CREATIVE MINDS</p>
-        </div>
-    </footer>
+    <!-- #region FOOTER – kommt aus assets/js/layout.js (dort EINMAL für alle Seiten ändern!) -->
+    <dk-footer></dk-footer>
+    <!-- #endregion -->
     
 
 </body>

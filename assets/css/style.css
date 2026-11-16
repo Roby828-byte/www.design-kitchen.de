@@ -102,4 +102,175 @@ h3 { font: 800 22px/28px Nunito, sans-serif; }       /* ⬅ H3 */
 }
 .button:hover  { filter: brightness(1.08); }                                 /* ⬅ Maus drüber: etwas heller */
 .button:active { transform: translateY(5px); box-shadow: var(--schatten-xs); } /* ⬅ Klick: nach unten */
+
+/* ▼ Kleiner Button (z. B. "Anmelden" im Header) */
+.button--klein {
+  height: 44px;
+  padding: 0 21px;
+  border-width: var(--kontur-fein);
+  border-radius: 14px;
+  font: 800 17px/22px Nunito, sans-serif;
+  box-shadow: var(--schatten-s);
+}
+/* #endregion */
+
+
+/* #region HEADER – kommt aus assets/js/layout.js (<dk-header>) */
+
+/* ▼ Eigene Tags sind standardmäßig "inline" – wir machen sie zu Blöcken */
+dk-header, dk-footer { display: block; }
+
+/* ▼ Äußerer Rahmen: bleibt beim Scrollen oben kleben */
+.site-header {
+  position: sticky;            /* ⬅ "klebt" oben, wenn man scrollt */
+  top: 0;
+  z-index: 100;                /* ⬅ liegt über allem anderen */
+  padding: 16px 24px;
+}
+
+/* ▼ Die helle "Pille" mit Kontur und Schatten (wie im Mockup) */
+.site-header__leiste {
+  max-width: 1200px;
+  margin: 0 auto;              /* ⬅ mittig */
+  display: flex;               /* ⬅ Logo, Knopf und Menü nebeneinander */
+  align-items: center;
+  justify-content: space-between;  /* ⬅ Logo links, Menü rechts */
+  gap: 16px;
+  padding: 10px 12px 10px 24px;
+  background: var(--sahne);
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: var(--radius-klein);
+  box-shadow: var(--schatten-s);
+}
+
+/* ▼ Logo als Schriftzug in This Blog */
+.site-header__logo {
+  font-family: "This Blog", cursive;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--blaubeere);
+  text-decoration: none;
+}
+
+/* ▼ Menü-Links */
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-header__nav a:not(.button) {
+  padding: 8px 14px;
+  border-radius: 999px;        /* ⬅ ganz rund */
+  color: var(--text);
+  font: 800 17px/22px Nunito, sans-serif;
+  text-decoration: none;
+}
+.site-header__nav a:not(.button):hover { background: var(--butter); }            /* ⬅ Maus drüber */
+.site-header__nav a[aria-current="page"]:not(.button) {                         /* ⬅ aktuelle Seite */
+  background: var(--kakao);
+  color: var(--sahne);
+}
+
+/* ▼ "Menü"-Knopf: nur auf dem Handy sichtbar (siehe unten) */
+.site-header__menueknopf {
+  display: none;
+  padding: 8px 16px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 999px;
+  background: var(--butter);
+  color: var(--text);
+  font: 800 17px/22px Nunito, sans-serif;
+  cursor: pointer;
+}
+/* #endregion */
+
+
+/* #region FOOTER – kommt aus assets/js/layout.js (<dk-footer>) */
+.site-footer {
+  margin-top: 80px;
+  background: var(--blaubeere);
+  color: var(--sahne);
+  border-top: var(--kontur-kraeftig) solid var(--kontur);
+}
+
+/* ▼ Die 4 Spalten nebeneinander (CSS Grid) */
+.site-footer__inhalt {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;   /* ⬅ erste Spalte doppelt so breit */
+  gap: 40px;
+}
+
+/* ▼ Großes Logo mit Kontur und Schatten */
+.site-footer__logo {
+  font-family: "This Blog", cursive;
+  font-size: 64px;
+  line-height: .95;
+  color: var(--sahne);
+  text-decoration: none;
+  -webkit-text-stroke: 4px var(--kakao);
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 var(--kakao);
+}
+.site-footer__marke p { max-width: 320px; font-size: 17px; line-height: 24px; }
+
+/* ▼ Spalten-Überschriften im Label-Stil (Versalien, Laufweite) */
+.site-footer__spalte h2 {
+  margin: 0 0 12px;
+  font: 900 15px/18px Nunito, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--butter);
+}
+.site-footer__spalte a,
+.site-footer__spalte p {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--sahne);
+  font: 600 16px/22px Nunito, sans-serif;
+  text-decoration: none;
+}
+.site-footer__spalte a:hover { text-decoration: underline; }
+
+/* ▼ Unterste Zeile in Kakao */
+.site-footer__unten {
+  display: flex;
+  flex-wrap: wrap;             /* ⬅ darf umbrechen, wenn es eng wird */
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 24px;
+  background: var(--kakao);
+  font: 700 13px/16px Nunito, sans-serif;
+}
+.site-footer__unten p { margin: 0; }
+.site-footer__unten nav { display: flex; gap: 16px; }
+.site-footer__unten a { color: var(--sahne); }
+/* #endregion */
+
+
+/* #region HANDY – Header und Footer auf kleinen Bildschirmen (bis 768 px) */
+@media (max-width: 768px) {
+
+  /* ▼ Header: etwas kompakter, damit Logo und Knopf in eine Zeile passen */
+  .site-header { padding: 12px 16px; }
+  .site-header__leiste { flex-wrap: wrap; gap: 8px; padding: 8px 10px 8px 16px; }
+  .site-header__logo { font-size: 24px; }
+
+  /* ▼ Header: "Menü"-Knopf zeigen, Links erst nach Klick */
+  .site-header__menueknopf { display: block; }
+  .site-header__nav {
+    display: none;                 /* ⬅ erst mal versteckt */
+    width: 100%;
+    flex-direction: column;        /* ⬅ Links untereinander */
+    align-items: stretch;
+    padding-bottom: 8px;
+  }
+  /* ▼ Wenn der Knopf aria-expanded="true" hat, wird das Menü danach (~) sichtbar */
+  .site-header__menueknopf[aria-expanded="true"] ~ .site-header__nav { display: flex; }
+
+  /* ▼ Footer: Spalten untereinander */
+  .site-footer__inhalt { grid-template-columns: 1fr; gap: 28px; }
+}
 /* #endregion */

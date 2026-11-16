@@ -1,0 +1,67 @@
+# Notizen für die Präsentation
+
+Hier sammeln wir alles, was wir bei der Präsentation erklären wollen: **Wie haben wir Probleme gelöst?**
+
+---
+
+## 1. Zusammenarbeit mit Git und GitHub
+
+**Problem:** Drei Leute arbeiten gleichzeitig an einer Website. Wie verhindern wir, dass Dateien hin- und hergeschickt werden und Änderungen verloren gehen?
+
+**Lösung:** Ein gemeinsames Repository auf GitHub. Jeder arbeitet in VS Code auf seinem eigenen Rechner, speichert Zwischenstände als **Commit** und tauscht sie per **Sync** aus.
+
+- Jede Änderung ist nachvollziehbar: wer, was, wann (auf GitHub unter *Commits*).
+- Jeder hat seine eigene Seite und CSS-Datei → kaum Konflikte.
+- Details: `docs/git-anleitung.md`
+
+---
+
+## 2. Header und Footer nur einmal bauen (Web Components)
+
+**Problem:** Unsere Website hat 8 Seiten. Header und Footer sollen überall gleich sein. Wenn wir sie in jede Datei kopieren, müssen wir jede Änderung 8-mal machen – und vergessen bestimmt mal eine.
+
+**Lösung:** Wir haben zwei **eigene HTML-Tags** gebaut: `<dk-header>` und `<dk-footer>`.
+
+- Der Code von Header und Footer steht **nur einmal** in `assets/js/layout.js`.
+- Jede Seite schreibt nur noch:
+  ```html
+  <dk-header></dk-header>
+  ...
+  <dk-footer></dk-footer>
+  ```
+- JavaScript ersetzt diese Tags beim Laden der Seite durch den echten Header und Footer.
+- **Einmal ändern = auf allen Seiten geändert.**
+
+**Wie heißt die Technik?** *Custom Elements*, ein Teil der *Web Components*. Das ist ein offizieller Web-Standard, den alle modernen Browser können. Große Websites (z. B. GitHub selbst) nutzen ihn.
+
+**Extra-Funktionen, die wir dabei eingebaut haben:**
+- Die **aktuelle Seite wird im Menü automatisch hervorgehoben**. Das Skript liest die Adresse (`location.pathname`) und markiert den passenden Link mit `aria-current="page"`.
+- Das Menü steht in einer **Liste** (`MENUE`) – neue Seite = eine Zeile ergänzen.
+- Auf dem **Handy** wird das Menü zu einem „Menü“-Knopf, der die Links auf- und zuklappt.
+
+**Andere Lösungen, die es gegeben hätte:**
+
+| Lösung | Warum nicht? |
+|---|---|
+| In jede Seite kopieren | 8-mal ändern, fehleranfällig |
+| Mit `fetch()` eine `header.html` nachladen | Funktioniert nicht, wenn man die Datei per Doppelklick öffnet |
+| PHP-Includes | Braucht einen Webserver mit PHP |
+| Website-Generator (z. B. Eleventy) | Zu viel Technik für unser Projekt |
+
+---
+
+## 3. Gemeinsames Design über CSS-Variablen
+
+**Problem:** Alle sollen dieselben Farben und Formen benutzen.
+
+**Lösung:** In `assets/css/style.css` stehen unsere sechs „Zutaten“ als **Variablen**, z. B. `--tomate: #E8604C;`. Im CSS schreiben wir dann `color: var(--tomate);`. Ändert man den Wert einmal, ändert er sich überall.
+
+---
+
+## 4. Code-Ordnung mit Regions
+
+Jeder Abschnitt im Code ist mit `#region … #endregion` markiert. In VS Code kann man ihn mit den Pfeilen links **einklappen**. So findet sich jeder schnell zurecht.
+
+---
+
+*(Hier weitere Punkte ergänzen, sobald wir etwas Spannendes lösen.)*

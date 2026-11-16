@@ -13,7 +13,9 @@ Abgabe ca. **01.12.2026**.
 | `assets/fonts/` | Schrift This Blog |
 | `assets/img/fotos/` | Getönte Fotos und Portraits der Referenten |
 | `assets/img/sticker/` | 21 Sticker als SVG |
+| `assets/js/layout.js` | **Header und Footer für alle Seiten** |
 | `assets/js/main.js` | JavaScript (Animationen, später) |
+| `docs/praesentation.md` | Notizen für die Präsentation: wie wir Probleme gelöst haben |
 | `assets/videos/` | Videos (noch leer) |
 | `docs/git-anleitung.md` | **Git und GitHub erklärt: bitte einmal lesen!** |
 | `docs/inhalte_startseite.md` | Alle Texte aus dem Designkonzept (Programm, Infos, Impressum) |
@@ -64,7 +66,7 @@ vortraege.html  workshops.html  programm.html  showtime.html  anmelden.html
 Jede Seite bindet **zwei** CSS-Dateien ein: `assets/css/style.css` (gemeinsam: Farben, Schrift, Buttons, Header, Footer) und ihre eigene (z. B. `assets/css/vortraege.css`).
 
 - **`style.css` nur nach Absprache ändern**, sie gilt für alle Seiten.
-- **Header und Footer sind auf allen Seiten gleich.** Wer dort etwas ändert, muss es in alle HTML-Dateien kopieren.
+- **Header und Footer stehen nur EINMAL in `assets/js/layout.js`.** Jede Seite hat nur `<dk-header></dk-header>` und `<dk-footer></dk-footer>`. Änderung in `layout.js` = Änderung auf allen Seiten. Neue Seite ins Menü: in `layout.js` bei `MENUE` eine Zeile ergänzen.
 - Jeder Abschnitt im Code ist mit `#region` markiert und lässt sich mit den Pfeilen links neben den Zeilennummern einklappen.
 
 ## Wer macht was
