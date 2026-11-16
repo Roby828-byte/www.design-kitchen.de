@@ -87,7 +87,7 @@ Jede Seite bindet **zwei** CSS-Dateien ein: `assets/css/style.css` (gemeinsam: F
 1. Einladung zum Repo annehmen (Mail von GitHub).
 2. [VS Code](https://code.visualstudio.com/) und [Git](https://git-scm.com/downloads) installieren.
 3. VS Code → *Quellcodeverwaltung* → *Clone Repository* → *Clone from GitHub* → anmelden → `www.design-kitchen.de` wählen → Speicherort aussuchen → *Open*.
-4. Erweiterung **Live Server** installieren (VS Code schlägt sie unten rechts vor).
+4. Erweiterung **Live Server** von *Ritwick Dey* installieren (VS Code schlägt sie unten rechts vor). Sie macht den Knopf **Go Live**. Nicht verwechseln mit *Live Preview* oder *Live Share* von Microsoft.
 5. Einmal im Terminal von VS Code (*Terminal → New Terminal*):
    ```bash
    git config --global user.name "Vorname Nachname"
