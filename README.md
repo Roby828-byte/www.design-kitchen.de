@@ -74,7 +74,7 @@ Jede Seite bindet **zwei** CSS-Dateien ein: `assets/css/style.css` (gemeinsam: F
 | Seite | HTML | CSS | Wer |
 |---|---|---|---|
 | Startseite | `index.html` | `startseite.css` | Eva |
-| Vorträge | `vortraege.html` | `vortraege.css` | |
+| Vorträge | `vortraege.html` | `vortraege.css` |Anna |
 | Workshops | `workshops.html` | `workshops.css` | |
 | Programm | `programm.html` | `programm.css` | |
 | Showtime | `showtime.html` | `showtime.css` | |
