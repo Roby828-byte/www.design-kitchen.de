@@ -250,6 +250,32 @@ dk-header, dk-footer { display: block; }
 /* #endregion */
 
 
+/* #region SCHUTZ – Header und Footer sehen auf JEDER Seite gleich aus */
+/* Warum? Seiten-CSS wie Evas stylesheet.css hat allgemeine Regeln wie
+   p { color: … }  oder  .button { font-family: Arial }.
+   Die würden sonst auch in Header und Footer durchschlagen
+   (z. B. braune Schrift auf brauner Footer-Leiste = unsichtbar).
+   Diese Regeln hier sind "genauer" (Klasse + Tag) und gewinnen deshalb. */
+
+.site-header,
+.site-footer {
+  font-family: Nunito, sans-serif;        /* ⬅ immer Nunito, nie Arial */
+}
+.site-header .button {
+  font-family: Nunito, sans-serif;        /* ⬅ "Anmelden"-Knopf */
+  color: var(--text-hell);
+}
+.site-footer p,
+.site-footer a {
+  color: var(--sahne);                    /* ⬅ helle Schrift auf Blau und Kakao */
+  font-family: Nunito, sans-serif;
+}
+.site-footer__unten p {
+  font: 700 13px/16px Nunito, sans-serif; /* ⬅ kleine Schrift in der untersten Leiste */
+}
+/* #endregion */
+
+
 /* #region HANDY – Header und Footer auf kleinen Bildschirmen (bis 768 px) */
 @media (max-width: 768px) {
 

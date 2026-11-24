@@ -64,4 +64,18 @@ Jeder Abschnitt im Code ist mit `#region … #endregion` markiert. In VS Code ka
 
 ---
 
+## 5. Wenn sich CSS-Dateien gegenseitig stören (Spezifität)
+
+**Problem:** Die Startseite lädt zwei CSS-Dateien: die gemeinsame `style.css` und Evas `stylesheet.css`. Evas Regel `p { color: Kakao; }` galt plötzlich auch im Footer. Ergebnis: braune Schrift auf brauner Leiste, also unsichtbar.
+
+**Lösung:** In `style.css` gibt es einen Abschnitt `SCHUTZ`. Dort stehen **genauere** Regeln wie `.site-footer p { color: Sahne; }`.
+
+**Warum gewinnt die?** Der Browser entscheidet nach **Spezifität** (wie genau eine Regel ist):
+- `p` → nur ein Tag → schwach
+- `.site-footer p` → Klasse + Tag → stärker, gewinnt
+
+Erst wenn zwei Regeln gleich genau sind, gewinnt die, die **später** geladen wird.
+
+---
+
 *(Hier weitere Punkte ergänzen, sobald wir etwas Spannendes lösen.)*

@@ -1,21 +1,430 @@
-/* =========================================================
-   STARTSEITE – CSS nur für index.html
-   Farben bitte über die Variablen aus style.css, z. B. var(--tomate)
+﻿/* =========================================================
+   STARTSEITE – CSS nur für index.html (von Eva)
+   Früher: stylesheet.css im Hauptordner, am 24.11. hierher verschoben.
+   Farben gern über die Variablen aus style.css, z. B. var(--tomate)
    ========================================================= */
 
+/* Allgemein*/
 
-/* #region SEITENKOPF – Überschrift und Einleitung */
+/* Tablet */
 
-/* #endregion */
-
-
-/* #region INHALT – die Abschnitte dieser Seite */
-
-/* #endregion */
-
-
-/* #region HANDY – Anpassungen für kleine Bildschirme */
-@media (max-width: 768px) {
-
+@media (max-width: 900px) {
+    .kacheln {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
 }
-/* #endregion */
+
+/* Smartphone */
+
+@media (max-width: 600px) {
+    .kacheln {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+body {
+    background-color: #4a69b3;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+h1 {
+    font-size: 32px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #4a3428;
+}
+p{
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #4a3428;
+}
+.button {
+    font-size: 22px;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+}
+h5 {
+    font-size: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #4a3428;
+}
+
+
+/* navigation */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: #fff4df;
+    width: 90%;
+    margin: 20px auto;
+    border: 4px solid #4a3428;
+    border-radius: 40px;
+    padding: 10px 20px;
+
+    box-shadow: 0px 4px 0 #4a3428;
+}
+
+.navigation a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #4a3428;
+}
+
+.navigation a:last-child{
+    color: white;
+    display: inline-block;
+    padding: 10px 20px;
+    border: 4px solid #4a3428;
+    border-radius: 15px;
+    background-color: #e8604c;
+
+    box-shadow: 0px 4px 0 #4a3428;
+}
+
+.navigation a:last-child:active{
+    transform: translateY(5px);
+    box-shadow: 0px 0px 0 #4a3428;
+}
+
+.navigation a:hover:not(:last-child) {
+  color: #e8604c;  
+}
+
+.logo img{
+    margin-top: 10px;
+    width: 250px;
+    height: auto;
+}
+
+
+/* blaue Startseite */
+
+.seitenhintergrund-blau {
+    background-color: #4a69b3;
+    position: relative;
+}
+
+.logo-groß {
+    width: 450px;
+    margin-left: 150px;
+    margin-top: 100px;
+}
+
+.text-1 {
+    color: #fff4df ;
+    padding-left: 4%;
+    padding-top: 5%;
+}
+
+.buttonprogramm {
+    z-index: 4;
+    position: relative;
+    color: white;
+    display: inline-block;
+    padding: 10px 20px;
+    border: 4px solid #4a3428;
+    border-radius: 15px;
+    background-color: #e8604c;
+    text-decoration: none;
+    font-size: 22px;
+
+    box-shadow: 0px 4px 0 #4a3428;
+}
+
+.buttonprogramm:active{
+    transform: translateY(5px);
+    box-shadow: 0px 0px 0 #4a3428;
+}
+
+.buttonevent {
+    z-index: 4;
+    position: relative;
+    color: #4a3428;
+    display: inline-block;
+    padding: 10px 20px;
+    border: 4px solid #4a3428;
+    border-radius: 15px;
+    background-color: #fff4df;
+    margin: 1%;
+    text-decoration: none;
+    font-size: 22px;
+
+    box-shadow: 0px 4px 0 #4a3428;
+}
+
+.buttonevent:active {
+    transform: translateY(5px);
+    box-shadow: 0px 0px 0 #4a3428;
+}
+
+.bilder-1 {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 130px;
+    right: 200px;
+}
+
+.card-1 {
+    width: 500px;
+    height: auto;
+    top: 0px;
+    right: 170px;
+    z-index: 1;
+    position: absolute;
+}
+
+.card-2 {
+    width: 250px;
+    height: auto;
+    top: 250px;
+    right: 550px;
+    z-index: 2;
+    position:absolute;
+}
+
+.card-3 {
+    width: 350px;
+    height: auto;
+    top: 270px;
+    right: 0px;
+    z-index: 3;
+    position: absolute;
+}
+
+
+/* Beiger Hintergrund */
+.event-bereich {
+    position: relative;
+    background-color: #fff4df;
+    padding: 10px 5% 50px;
+    min-height: 130px;
+}
+
+/* Halbkreise am oberen Rand */
+.event-bereich::before {
+    content: "";
+    position: absolute;
+    top: -25px;
+    left: 0;
+    width: 100%;
+    height: 25px;
+
+    background: radial-gradient(
+        circle at 20px 25px,
+        #fff4df 20px,
+        transparent 21px
+    );
+
+    background-size: 40px 25px;
+    background-repeat: repeat-x;
+}
+
+/* Gelber Kasten */
+.event-kasten {
+    position: relative;
+    z-index: 1;
+
+    max-width: 1100px;
+    margin: -30px auto 0;
+
+    background-color: #ffc653;
+    border: 4px solid #49352c;
+    border-radius: 20px;
+    box-shadow: 0 4px 0 #49352c;
+
+    padding: 35px 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.event-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.event-icon {
+    font-size: 25px;
+}
+
+.event-info h3 {
+    font-size: 16px;
+    color: #49352c;
+    margin: 0 0 5px;
+}
+
+.event-info p {
+    font-size: 12px;
+    color: #49352c;
+    margin: 0;
+}
+
+.event-anmelden {
+    display: flex;
+    align-items: stretch;
+    gap: 15px;
+}
+
+.event-anmelden span {
+    font-size: 25px;
+}
+
+.event-anmelden a {
+    background-color: #e8604c;
+    color: #fff4df;
+    text-decoration: none;
+
+    padding: 12px 25px;
+    border: 3px solid #49352c;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 #49352c;
+
+    font-weight: bold;
+    z-index: 3;
+}
+
+.seitenhintergrund-butter-1 {
+    background-color: #fff4df;
+}
+
+.kacheln {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.text-2 h4 {
+    color: #fff4df;
+    display: inline-block;
+    padding: 5px 15px;
+    border: 4px solid #4a3428;
+    border-radius: 30px;
+    background-color: #4a3428;
+}
+
+.Karte-1,
+.Karte-2,
+.Karte-3 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-height: 150px;
+    padding: 20px 25px;
+
+    border: 4px solid #4a3428;
+    border-radius: 20px;
+
+    box-shadow: 0px 8px 0 #4a3428;
+    box-sizing: border-box;
+}
+
+.Karte-1 {
+    background-color: #FFC857;
+    color: #4a3428;
+}
+
+
+.Karte-2 {
+    background-color: #8FC9A3;
+    color: #4a3428;
+}
+
+
+.Karte-3 {
+    background-color: #4A69B3;
+    color: #fff4df;
+}
+
+/* Gestaltung nach der Vorlage */
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff4df; color: #49352c; }
+
+.event-breich { padding: 1px 4% 40px; background: #fff4df; }
+.event-kasten {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 700px;
+    margin: -26px auto 0;
+    padding: 18px 24px;
+    background: #ffc653;
+    border: 4px solid #49352c;
+    border-radius: 20px;
+    box-shadow: 0 7px #49352c;
+}
+.event-info { flex: 1 1 180px; gap: 10px; }
+.event-info img { display: none; }
+.event-info h3 { margin: 0 0 4px; font-size: 15px; }
+.event-info p { margin: 0; font-size: 12px; }
+.buttonanmeldung {
+    display: inline-block;
+    padding: 10px 20px;
+    color: #fff4df;
+    background: #e8604c;
+    border: 3px solid #49352c;
+    border-radius: 12px;
+    box-shadow: 0 4px #49352c;
+    text-decoration: none;
+}
+.buttonanmeldung::after { content: "Anmelden"; }
+
+.buttonanmeldung:active{
+    transform: translateY(5px);
+    box-shadow: 0px 0px 0 #4a3428;
+}
+
+.seitenhintergrund-butter-1, .seitenhintergrund-butter-2 { padding: 32px 5%; background: #fff4df; }
+.text-2, .text-4 { max-width: 700px; margin: 0 auto 24px; text-align: center; }
+.text-2 br { display: none; }
+.kacheln, .Karte-4, .karte-3 { max-width: 900px; margin: 0 auto; }
+.kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 0; }
+
+.seitenhintergrund-butter-2 { text-align: center; }
+.seitenhintergrund-butter-2 button { padding: 10px 18px; background: #ffc653; border: 2px solid #49352c; border-radius: 12px; }
+.Programm-liste {
+    max-width: 560px;
+    margin: 16px auto;
+    padding: 16px;
+    background: #8fc9a3;
+    border: 4px solid #49352c;
+    border-radius: 20px;
+    box-shadow: 0 7px #49352c;
+    list-style: none;
+}
+.programm-punkt {
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    gap: 8px;
+    align-items: center;
+    margin: 7px 0;
+    padding: 8px;
+    background: #fff4df;
+    border: 2px solid #49352c;
+    border-radius: 10px;
+    text-align: left;
+}
+.programm-punkt img { display: none; }
+.programm-uhrzeit { font-weight: bold; }
+
+@media (max-width: 600px) {
+.event-kasten { padding: 16px; }
+    .kacheln, .Karte-4, .karte-3 { grid-template-columns: 1fr; }
+    .Programm-liste { padding: 10px; }
+    .programm-punkt { grid-template-columns: 80px 1fr; }
+}
+
+
+
