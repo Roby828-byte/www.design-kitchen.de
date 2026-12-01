@@ -3,30 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="Kopie/stylesheet.css">
+    <title>design kitchen – 13. und 14.3.2027 in München</title>              <!-- ⬅ Text im Browser-Tab -->
+
+    <!-- ▼ Schrift Nunito von Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- ▼ CSS: erst das gemeinsame (Farben, Header, Footer), dann das der Startseite -->
+    <link rel="stylesheet" href="assets/css/style.css">        <!-- ⬅ gemeinsam für alle Seiten -->
+    <link rel="stylesheet" href="assets/css/startseite.css">   <!-- ⬅ nur für die Startseite (von Eva) -->
+
+    <!-- ▼ Header und Footer für alle Seiten (baut <dk-header> und <dk-footer>) -->
+    <script src="assets/js/layout.js"></script>
 </head>
 <body>
 
-    <header class="header">
-
-        <a href="#main" class="logo">
-            <img src="bilder/Frame.png" alt="Design Kitchen">
-        </a>
-
-        <nav class="navigation">
-            <a href="#">Vorträge</a>
-            <a href="#">Workshops</a>
-            <a href="#">Showtime</a>
-            <a href="#">Anmelden</a>
-        </nav>
-
-    </header>
+    <!-- #region HEADER – kommt aus assets/js/layout.js (dort EINMAL für alle Seiten ändern!) -->
+    <dk-header></dk-header>
+    <!-- #endregion -->
 
     <main>
 
         <section class="seitenhintergrund-blau" id="start">
-            <img class="logo-groß" src="bilder/image 2.png" alt="logo">
+            <img class="logo-groß" src="assets/img/logo/logo-gross.png" alt="logo">
 
             <div class="text-1">
                 <h1>Vorträge, Workshops und Bühne frei <br> für junge Kreative in München!</h1>
@@ -40,9 +40,9 @@
 
 
             <div class="bilder-1">
-                <img class="card-1" src="bilder/gespräch.png" alt="Menschen reden miteinander">
-                <img class="card-2" src="bilder/schreiben auf papier .png" alt="schreiben auf einem papier">
-                <img class="card-3" src="bilder/schreiben auf ipad.png" alt="Schreiben auf einem tabelt">
+                <img class="card-1" src="assets/img/startseite/gespraech.png" alt="Menschen reden miteinander">
+                <img class="card-2" src="assets/img/startseite/schreiben-auf-papier.png" alt="schreiben auf einem papier">
+                <img class="card-3" src="assets/img/startseite/schreiben-auf-ipad.png" alt="Schreiben auf einem tabelt">
             </div>    
             
         </section>
@@ -245,7 +245,7 @@
                 <img src="#" alt="schreiben auf einem Blatt papier">
                 
                 <img src="#" alt="schreiben auf einem tablet">
-                <img src="ä" alt="tablet">
+                <img src="#" alt="tablet">
                 <img src="#" alt="ein stern">
                 <img src="#" alt="zwei sterne">
                 <img src="#" alt="farbpalette">
@@ -256,28 +256,9 @@
 
     </main>
 
-    <footer>
-
-        <div class="inhalt">
-
-            <div class="links">
-                <img src="#" alt="logo klein">
-                <p>Impressum Designteam München Vollständige Anbieterangaben vor Veröffentlichung ergänzen.</p>
-            </div>
-
-            <div class="mitte">
-                <p>Designteam München 13. – 14. März 2027 Alte Kongresshalle München</p>
-                <p>Datenschutzerklärung Vor Veröffentlichung mit den tatsächlichen Datenschutzangaben ergänzen.</p>
-            </div>
-
-            <div class="rechts">
-                <p>Instagram YouTube Impressum Datenschutz</p>
-            </div>
-
-            <hr class="trennlinie">
-            <p class="copyright">© 2027 DESIGN KITCHEN · MADE FOR CREATIVE MINDS</p>
-        </div>
-    </footer>
+    <!-- #region FOOTER – kommt aus assets/js/layout.js (dort EINMAL für alle Seiten ändern!) -->
+    <dk-footer></dk-footer>
+    <!-- #endregion -->
     
 
 </body>

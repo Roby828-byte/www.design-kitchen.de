@@ -65,6 +65,9 @@ body {
 
 img { max-width: 100%; display: block; }             /* ⬅ Bilder nie breiter als ihr Platz */
 
+section { display: flow-root; }                       /* ⬅ Abstände (margin) von Inhalten bleiben IN der Section
+                                                         und rutschen nicht nach oben raus ("Margin-Collapse") */
+
 h1 { font: 900 44px/50px Nunito, sans-serif; }       /* ⬅ Titel */
 h2 { font: 900 30px/36px Nunito, sans-serif; }       /* ⬅ H2 */
 h3 { font: 800 22px/28px Nunito, sans-serif; }       /* ⬅ H3 */
@@ -143,13 +146,11 @@ dk-header, dk-footer { display: block; }
   box-shadow: var(--schatten-s);
 }
 
-/* ▼ Logo als Schriftzug in This Blog */
-.site-header__logo {
-  font-family: "This Blog", cursive;
-  font-size: 30px;
-  line-height: 1;
-  color: var(--blaubeere);
-  text-decoration: none;
+/* ▼ Logo-Bild (assets/img/logo/logo-zeile.png) */
+.site-header__logo { display: block; }
+.site-header__logo img {
+  height: 34px;               /* ⬅ Höhe festlegen, Breite passt sich an */
+  width: auto;
 }
 
 /* ▼ Menü-Links */
@@ -203,16 +204,11 @@ dk-header, dk-footer { display: block; }
   gap: 40px;
 }
 
-/* ▼ Großes Logo mit Kontur und Schatten */
-.site-footer__logo {
-  font-family: "This Blog", cursive;
-  font-size: 64px;
-  line-height: .95;
-  color: var(--sahne);
-  text-decoration: none;
-  -webkit-text-stroke: 4px var(--kakao);
-  paint-order: stroke fill;
-  text-shadow: 0 5px 0 var(--kakao);
+/* ▼ Großes Logo-Bild (assets/img/logo/logo-gross.png) */
+.site-footer__logo { display: block; }
+.site-footer__logo img {
+  width: 240px;               /* ⬅ Breite festlegen, Höhe passt sich an */
+  height: auto;
 }
 .site-footer__marke p { max-width: 320px; font-size: 17px; line-height: 24px; }
 
@@ -282,7 +278,7 @@ dk-header, dk-footer { display: block; }
   /* ▼ Header: etwas kompakter, damit Logo und Knopf in eine Zeile passen */
   .site-header { padding: 12px 16px; }
   .site-header__leiste { flex-wrap: wrap; gap: 8px; padding: 8px 10px 8px 16px; }
-  .site-header__logo { font-size: 24px; }
+  .site-header__logo img { height: 26px; }
 
   /* ▼ Header: "Menü"-Knopf zeigen, Links erst nach Klick */
   .site-header__menueknopf { display: block; }

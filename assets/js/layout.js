@@ -54,7 +54,10 @@ class DkHeader extends HTMLElement {
       <header class="site-header">
         <div class="site-header__leiste">
 
-          <a href="index.html" class="site-header__logo" aria-label="Zur Startseite">design kitchen</a>
+          <!-- ▼ Logo von Eva (eine Zeile, blau). Klick = zurück zur Startseite -->
+          <a href="index.html" class="site-header__logo">
+            <img src="assets/img/logo/logo-zeile.png" alt="design kitchen – zur Startseite">
+          </a>
 
           <button class="site-header__menueknopf" aria-expanded="false" aria-controls="hauptmenue">
             Menü
@@ -94,7 +97,10 @@ class DkFooter extends HTMLElement {
 
           <!-- ▼ Spalte 1: Logo und kurzer Satz -->
           <div class="site-footer__marke">
-            <a href="index.html" class="site-footer__logo" aria-label="Zur Startseite">design<br>kitchen</a>
+            <!-- ▼ Großes Logo von Eva (zweizeilig, Sahne mit Kakao-Kontur) -->
+            <a href="index.html" class="site-footer__logo">
+              <img src="assets/img/logo/logo-gross.png" alt="design kitchen – zur Startseite">
+            </a>
             <p>Vorträge, Workshops und Bühne frei für junge Kreative in München.</p>
           </div>
 

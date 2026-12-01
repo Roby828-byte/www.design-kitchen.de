@@ -11,6 +11,8 @@ Abgabe ca. **01.12.2026**.
 | `index.html` | Die Startseite |
 | `assets/css/style.css` | Gemeinsames CSS: Farb-Variablen, Schrift, Button |
 | `assets/fonts/` | Schrift This Blog |
+| `assets/img/logo/` | Logos von Eva (`logo-zeile.png` im Header, `logo-gross.png` im Footer und auf der Startseite) |
+| `assets/img/startseite/` | Bilder nur für die Startseite (von Eva) |
 | `assets/img/fotos/` | Getönte Fotos und Portraits der Referenten |
 | `assets/img/sticker/` | 21 Sticker als SVG |
 | `assets/js/layout.js` | **Header und Footer für alle Seiten** |
