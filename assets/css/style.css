@@ -71,6 +71,10 @@ section { display: flow-root; }                       /* ⬅ Abstände (margin) 
 h1 { font: 900 44px/50px Nunito, sans-serif; }       /* ⬅ Titel */
 h2 { font: 900 30px/36px Nunito, sans-serif; }       /* ⬅ H2 */
 h3 { font: 800 22px/28px Nunito, sans-serif; }       /* ⬅ H3 */
+.seitenhintergrund-blau {                            /* blauer Header*/
+    background-color: #4a69b3;
+    position: relative;
+}
 /* #endregion */
 
 
