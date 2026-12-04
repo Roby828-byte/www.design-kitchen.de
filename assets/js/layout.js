@@ -51,7 +51,7 @@ class DkHeader extends HTMLElement {
     // ▼ innerHTML = "setze diesen HTML-Code in den Tag hinein"
     //   Die schrägen Anführungszeichen ` ` erlauben mehrzeiligen Text und ${...} für Variablen.
     this.innerHTML = `
-      <header class="site-header">
+      <header class="site-header seitenhintergrund-blau">
         <div class="site-header__leiste">
 
           <!-- ▼ Logo von Eva (eine Zeile, blau). Klick = zurück zur Startseite -->
