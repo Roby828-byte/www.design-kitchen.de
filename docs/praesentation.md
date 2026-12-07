@@ -97,6 +97,17 @@ Jeder Abschnitt im Code ist mit `#region … #endregion` markiert. In VS Code ka
 - CSS-Verknüpfung korrigiert und Darstellung lokal getestet.
 
   ---
+  ### Showtime-Seite – Vorhanganimation
+
+- Showtime-Seite passend zum Design-Kitchen-Stil gestaltet.
+- Zweiteiligen Bühnenvorhang mit HTML und CSS umgesetzt.
+- Scrollgesteuerte Öffnung mit JavaScript programmiert.
+- Vorhangbewegung an die Scrollposition gekoppelt.
+- Scrollverhalten optimiert und Abschneiden der Inhalte behoben.
+- Responsive Gestaltung für verschiedene Bildschirmgrößen.
+- Gemeinsamen Header und Footer beibehalten.
+
+  ---
 
 Erst wenn zwei Regeln gleich genau sind, gewinnt die, die **später** geladen wird.
 
