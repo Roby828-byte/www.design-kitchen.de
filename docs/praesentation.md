@@ -86,6 +86,18 @@ Jeder Abschnitt im Code ist mit `#region … #endregion` markiert. In VS Code ka
 
   ---
 
+  ### Programmseite – Gestaltung
+
+- Programmübersicht für beide Veranstaltungstage gestaltet.
+- Tagesauswahl mit anklickbaren Karten umgesetzt.
+- Programmpunkte mit Uhrzeiten und farbigen Karten dargestellt.
+- Design-Kitchen-Farbpalette, Rahmen und Schatten verwendet.
+- Responsive Design mit CSS Grid und Media Queries.
+- Gemeinsamen Header und Footer beibehalten.
+- CSS-Verknüpfung korrigiert und Darstellung lokal getestet.
+
+  ---
+
 Erst wenn zwei Regeln gleich genau sind, gewinnt die, die **später** geladen wird.
 
 ---
