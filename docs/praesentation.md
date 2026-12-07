@@ -74,6 +74,18 @@ Jeder Abschnitt im Code ist mit `#region … #endregion` markiert. In VS Code ka
 - `p` → nur ein Tag → schwach
 - `.site-footer p` → Klasse + Tag → stärker, gewinnt
 
+----
+### Vortragsseite – Anna
+
+- Sechs Speaker-Karten mit Portraitbildern und Biografien umgesetzt.
+- Flip-Effekt mit CSS: Karten drehen sich beim Hover um 180°.
+- Lange Beschreibungstexte sind auf der Rückseite scrollbar.
+- Responsive Design mit CSS Grid und Media Queries.
+- Gemeinsame style.css sowie Header und Footer eingebunden.
+- CSS-Fehler behoben und Darstellung lokal getestet.
+
+  ---
+
 Erst wenn zwei Regeln gleich genau sind, gewinnt die, die **später** geladen wird.
 
 ---
