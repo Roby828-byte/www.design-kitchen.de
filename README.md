@@ -78,7 +78,7 @@ Jede Seite bindet **zwei** CSS-Dateien ein: `assets/css/style.css` (gemeinsam: F
 | Startseite | `index.html` | `startseite.css` | Eva |
 | Vorträge | `vortraege.html` | `vortraege.css` |Anna |
 | Workshops | `workshops.html` | `workshops.css` | |
-| Programm | `programm.html` | `programm.css` | |
+| Programm | `programm.html` | `programm.css` |Anna|
 | Showtime | `showtime.html` | `showtime.css` | |
 | Anmelden | `anmelden.html` | `anmelden.css` | |
 | Impressum + Datenschutz | `impressum.html`, `datenschutz.html` | – | |
