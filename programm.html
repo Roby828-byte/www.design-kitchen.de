@@ -38,85 +38,223 @@
     <!-- #region INHALT – hier wird gearbeitet -->
     <main>
 
-        <!-- #region SEITENKOPF – Überschrift und Sprung zu den Tagen -->
-        <section class="seitenkopf">
-            <h1>Programm</h1>
-            <p>Zwei Tage voller Vorträge, Workshops und Showtime. Jeweils 9 bis 17 Uhr in der Alten Kongresshalle München.</p>
-            <a href="#samstag">Samstag, 13.3.</a>   <!-- ⬅ springt zur Stelle mit id="samstag" -->
-            <a href="#sonntag">Sonntag, 14.3.</a>
+       <main class="programm-seite">
+
+    <!-- #region SEITENKOPF -->
+    <section class="programm-hero">
+
+        <p class="programm-eyebrow">
+            DESIGN KITCHEN 2027
+        </p>
+
+        <h1>Unser Programm</h1>
+
+        <p class="programm-einleitung">
+            Zwei Tage voller kreativer Ideen, spannender Vorträge,
+            inspirierender Workshops und Showtime!
+        </p>
+
+        <p class="programm-ort">
+            13. & 14. März 2027 · Alte Kongresshalle München
+        </p>
+
+    </section>
+    <!-- #endregion -->
+
+
+    <!-- #region TAGESAUSWAHL -->
+    <section class="programm-inhalt">
+
+        <div class="programm-heading">
+
+            <p class="programm-eyebrow">
+                ZWEI TAGE. VIELE ZUTATEN.
+            </p>
+
+            <h2>Was steht auf dem Menü?</h2>
+
+            <p>
+                Entdecke unser Programm und finde deine
+                persönliche Portion Inspiration.
+            </p>
+
+        </div>
+
+
+        <!-- Tagesbuttons -->
+        <nav class="programm-tabs" aria-label="Programmtage">
+
+            <a href="#tag1" class="programm-tab">
+                <span>TAG 1</span>
+                <strong>13. MÄRZ</strong>
+                <small>Samstag</small>
+            </a>
+
+            <a href="#tag2" class="programm-tab">
+                <span>TAG 2</span>
+                <strong>14. MÄRZ</strong>
+                <small>Sonntag</small>
+            </a>
+
+        </nav>
+
+
+        <!-- #region TAG 1 -->
+        <section class="programm-tag" id="tag1">
+
+            <div class="programm-tag-header">
+
+                <div>
+                    <p>TAG 1 · SAMSTAG</p>
+                    <h2>13. März 2027</h2>
+                </div>
+
+                <span class="programm-uhrzeit">
+                    09:00 – 17:00
+                </span>
+
+            </div>
+
+
+            <div class="programm-liste">
+
+                <div class="programm-punkt">
+                    <span class="zeit">09:00</span>
+                    <span class="aktivitaet">Ankommen</span>
+                    <span class="programm-symbol">✦</span>
+                </div>
+
+                <div class="programm-punkt">
+                    <span class="zeit">09:30</span>
+                    <span class="aktivitaet">
+                        Begrüßung durch das Designteam
+                    </span>
+                    <span class="programm-symbol">✦</span>
+                </div>
+
+                <div class="programm-punkt highlight-gelb">
+                    <span class="zeit">10:00 – 12:00</span>
+                    <span class="aktivitaet">Vorträge</span>
+                    <span class="programm-symbol">✷</span>
+                </div>
+
+                <div class="programm-punkt">
+                    <span class="zeit">12:00 – 13:00</span>
+                    <span class="aktivitaet">Mittagessen</span>
+                    <span class="programm-symbol">✦</span>
+                </div>
+
+                <div class="programm-punkt highlight-minze">
+                    <span class="zeit">13:00 – 15:00</span>
+                    <span class="aktivitaet">Workshops</span>
+                    <span class="programm-symbol">✳</span>
+                </div>
+
+                <div class="programm-punkt highlight-rot">
+                    <span class="zeit">15:00 – 17:00</span>
+                    <span class="aktivitaet">
+                        Bühne frei: It's Showtime!
+                    </span>
+                    <span class="programm-symbol">★</span>
+                </div>
+
+            </div>
+
         </section>
         <!-- #endregion -->
 
 
-        <!-- #region SAMSTAG, 13.3.2027 -->
-        <section class="programm-tag" id="samstag">
-            <h2>Samstag, 13.3.2027</h2>
-            <ul class="programm-liste">
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">9 Uhr</span>
-                    <span class="programm-titel">Ankommen</span>
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">9.30 Uhr</span>
-                    <span class="programm-titel">Begrüßung durch das Designteam</span>
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">10 bis 12 Uhr</span>
-                    <span class="programm-titel">Vorträge</span>
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">12 bis 13 Uhr</span>
-                    <span class="programm-titel">Mittagessen</span>
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">13 bis 15 Uhr</span>
-                    <span class="programm-titel">Workshops</span>
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">15 bis 17 Uhr</span>
-                    <span class="programm-titel">Bühne frei: It's Showtime</span>
-                </li>
-            </ul>
+        <!-- #region TAG 2 -->
+        <section class="programm-tag" id="tag2">
+
+            <div class="programm-tag-header">
+
+                <div>
+                    <p>TAG 2 · SONNTAG</p>
+                    <h2>14. März 2027</h2>
+                </div>
+
+                <span class="programm-uhrzeit">
+                    09:00 – 17:00
+                </span>
+
+            </div>
+
+
+            <div class="programm-liste">
+
+                <div class="programm-punkt">
+                    <span class="zeit">09:00</span>
+                    <span class="aktivitaet">Ankommen</span>
+                    <span class="programm-symbol">✦</span>
+                </div>
+
+                <div class="programm-punkt">
+                    <span class="zeit">09:30</span>
+                    <span class="aktivitaet">
+                        Begrüßung und Rückblick auf Tag 1
+                    </span>
+                    <span class="programm-symbol">✦</span>
+                </div>
+
+                <div class="programm-punkt highlight-gelb">
+                    <span class="zeit">10:00 – 12:00</span>
+                    <span class="aktivitaet">Vorträge</span>
+                    <span class="programm-symbol">✷</span>
+                </div>
+
+                <div class="programm-punkt">
+                    <span class="zeit">12:00 – 13:00</span>
+                    <span class="aktivitaet">Mittagessen</span>
+                    <span class="programm-symbol">✦</span>
+                </div>
+
+                <div class="programm-punkt highlight-minze">
+                    <span class="zeit">13:00 – 15:00</span>
+                    <span class="aktivitaet">Workshops</span>
+                    <span class="programm-symbol">✳</span>
+                </div>
+
+                <div class="programm-punkt highlight-rot">
+                    <span class="zeit">15:00 – 16:30</span>
+                    <span class="aktivitaet">
+                        Bühne frei: It's Showtime!
+                    </span>
+                    <span class="programm-symbol">★</span>
+                </div>
+
+                <div class="programm-punkt">
+                    <span class="zeit">16:30</span>
+                    <span class="aktivitaet">
+                        Time to say goodbye – Verabschiedung
+                    </span>
+                    <span class="programm-symbol">✦</span>
+                </div>
+
+            </div>
+
         </section>
         <!-- #endregion -->
 
 
-        <!-- #region SONNTAG, 14.3.2027 -->
-        <section class="programm-tag" id="sonntag">
-            <h2>Sonntag, 14.3.2027</h2>
-            <ul class="programm-liste">
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">9 Uhr</span>
-                    <span class="programm-titel">Ankommen</span>
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">9.30 Uhr</span>
-                    <span class="programm-titel">Begrüßung durch das Designteam – Was bisher geschah</span>
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">10 bis 12 Uhr</span>
-                    <span class="programm-titel">Vorträge</span>
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">12 bis 13 Uhr</span>
-                    <span class="programm-titel">Mittagessen</span>
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">13 bis 15 Uhr</span>
-                    <span class="programm-titel">Workshops</span>
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">15 bis 16.30 Uhr</span>
-                    <span class="programm-titel">Bühne frei: It's Showtime</span>
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">16.30 Uhr</span>
-                    <span class="programm-titel">Time to say goodbye – Verabschiedung durch das Designteam</span>
-                </li>
-            </ul>
-        </section>
-        <!-- #endregion -->
+        <!-- ANMELDUNG -->
+        <div class="programm-abschluss">
 
+            <h2>Du bist dabei?</h2>
+
+            <p>
+                Sichere dir deinen Platz bei der Design Kitchen 2027!
+            </p>
+
+            <a href="anmelden.html" class="programm-button">
+                Jetzt anmelden
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
     </main>
     <!-- #endregion -->
 
