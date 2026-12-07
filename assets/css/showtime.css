@@ -3,19 +3,518 @@
    Farben bitte über die Variablen aus style.css, z. B. var(--tomate)
    ========================================================= */
 
-
-/* #region SEITENKOPF – Überschrift und Einleitung */
-
-/* #endregion */
-
-
-/* #region INHALT – die Abschnitte dieser Seite */
-
-/* #endregion */
+/* =========================================
+   DESIGN KITCHEN - SHOWTIME
+   Scrollgesteuerter Bühnenvorhang
+   ========================================= */
 
 
-/* #region HANDY – Anpassungen für kleine Bildschirme */
+/* GRUNDLAYOUT */
+
+.showtime-seite {
+    --sahne: #FFF4DF;
+    --blaubeere: #4A69B3;
+    --kakao: #4A3428;
+    --tomate: #E8604C;
+    --butter: #FFC857;
+
+    background-color: var(--sahne);
+    font-family: "Nunito", sans-serif;
+}
+
+.showtime-seite * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   SCROLLBEREICH
+   ========================================= */
+
+/*
+   Der Scrollbereich ist höher als der Bildschirm.
+   Dadurch bleibt die Bühne beim Scrollen stehen.
+*/
+
+.showtime-scroll {
+    min-height: 100vh;
+    position: relative;
+}
+
+
+/* =========================================
+   BÜHNE
+   ========================================= */
+
+.showtime-stage {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+
+    background-color: var(--kakao);
+    overflow: hidden;
+
+    isolation: isolate;
+
+    --curtain-progress: 0;
+}
+
+
+/* =========================================
+   BÜHNENINHALT
+   ========================================= */
+
+.showtime-content {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 145px 14% 100px;
+
+    color: var(--sahne);
+    text-align: center;
+}
+
+.showtime-heading {
+    width: 100%;
+    max-width: 950px;
+    position: relative;
+    z-index: 3;
+}
+
+.showtime-label {
+    display: inline-block;
+
+    background-color: var(--tomate);
+    color: white;
+
+    border: 3px solid var(--kakao);
+    border-radius: 12px;
+
+    padding: 8px 20px;
+
+    font-size: 16px;
+    font-weight: 900;
+
+    box-shadow: 3px 3px 0 #2d2019;
+}
+
+.showtime-heading h1 {
+    font-size: clamp(48px, 7vw, 110px);
+    line-height: 1.1;
+    font-weight: 900;
+
+    color: var(--butter);
+
+    margin: 35px 0 25px;
+
+    text-shadow: 5px 5px 0 #2d2019;
+}
+
+.showtime-heading p {
+    font-size: clamp(16px, 1.8vw, 24px);
+    line-height: 1.6;
+
+    max-width: 900px;
+    margin: 0 auto 35px;
+}
+
+
+/* BUTTON */
+
+.showtime-button {
+    display: inline-block;
+
+    background-color: var(--butter);
+    color: var(--kakao);
+
+    padding: 15px 35px;
+
+    border: 4px solid var(--kakao);
+    border-radius: 18px;
+
+    box-shadow: 5px 5px 0 #2d2019;
+
+    font-size: 22px;
+    font-weight: 900;
+    text-decoration: none;
+
+    transition: transform 0.2s;
+}
+
+.showtime-button:hover {
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   FOTO / VIDEO-BEREICH
+   ========================================= */
+
+.showtime-media {
+    position: relative;
+
+    width: 100%;
+    max-width: 750px;
+
+    margin: 90px auto 35px;
+
+    border: 5px solid var(--kakao);
+    border-radius: 35px;
+
+    background-color: #2d2019;
+
+    box-shadow: 8px 8px 0 #2d2019;
+}
+
+.showtime-media .showtime-label {
+    position: absolute;
+    top: -25px;
+    left: 25px;
+
+    transform: rotate(-4deg);
+    z-index: 2;
+}
+
+.showtime-media img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+
+    border-radius: 29px;
+}
+
+
+/* =========================================
+   SOCIAL MEDIA
+   ========================================= */
+
+.showtime-social {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 50px;
+    margin-top: 30px;
+}
+
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    text-align: left;
+}
+
+.social-item strong {
+    font-size: 17px;
+}
+
+.social-item p {
+    font-size: 15px;
+    margin: 5px 0 0;
+}
+
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    background-color: var(--butter);
+    color: var(--kakao);
+
+    border: 3px solid var(--kakao);
+    border-radius: 15px;
+
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.showtime-zeiten {
+    margin-top: 45px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   BÜHNENBELEUCHTUNG
+   ========================================= */
+
+.spotlight {
+    position: absolute;
+    top: 12%;
+
+    width: 38%;
+    height: 90%;
+
+    background: rgba(255, 200, 87, 0.12);
+
+    clip-path: polygon(
+        45% 0,
+        55% 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+.spotlight-left {
+    left: 5%;
+    transform: rotate(-15deg);
+}
+
+.spotlight-right {
+    right: 5%;
+    transform: rotate(15deg);
+}
+
+
+/* =========================================
+   VORHANG - GRUNDLAYOUT
+   ========================================= */
+
+.curtain {
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 52%;
+
+    background-color: var(--tomate);
+
+    z-index: 10;
+
+    pointer-events: none;
+
+    will-change: transform;
+}
+
+
+/* LINKE VORHANGHÄLFTE */
+
+.curtain-left {
+    left: 0;
+
+    transform: translateX(
+        calc(-90% * var(--curtain-progress))
+    );
+
+    border-right: 4px solid var(--kakao);
+}
+
+
+/* RECHTE VORHANGHÄLFTE */
+
+.curtain-right {
+    right: 0;
+
+    transform: translateX(
+        calc(90% * var(--curtain-progress))
+    );
+
+    border-left: 4px solid var(--kakao);
+}
+
+
+/* =========================================
+   VORHANGFALTEN
+   ========================================= */
+
+.curtain-folds {
+    position: absolute;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0%,
+        transparent 12%,
+        rgba(74, 52, 40, 0.15) 13%,
+        transparent 15%,
+        transparent 25%
+    );
+}
+
+
+/* GOLDFARBENE VORHANGBÄNDER */
+
+.curtain-tie {
+    position: absolute;
+
+    top: 45%;
+
+    width: 85px;
+    height: 32px;
+
+    background-color: var(--butter);
+
+    border: 4px solid var(--kakao);
+    border-radius: 25px;
+}
+
+.curtain-left .curtain-tie {
+    right: 8%;
+    transform: rotate(-8deg);
+}
+
+.curtain-right .curtain-tie {
+    left: 8%;
+    transform: rotate(8deg);
+}
+
+
+/* =========================================
+   OBERER VORHANG
+   ========================================= */
+
+.curtain-top {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 75px;
+
+    background-color: var(--tomate);
+
+    z-index: 12;
+
+    pointer-events: none;
+
+    border-bottom: 4px solid var(--kakao);
+}
+
+/* Dekorative Bogenkante */
+
+.curtain-top::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -38px;
+
+    height: 40px;
+
+    background:
+        radial-gradient(
+            circle at 50% 0,
+            var(--tomate) 38px,
+            transparent 39px
+        );
+
+    background-size: 80px 40px;
+    background-repeat: repeat-x;
+}
+
+
+/* =========================================
+   UNTERE BÜHNENKANTE
+   ========================================= */
+
+.stage-bottom {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 50px;
+
+    background-color: var(--blaubeere);
+
+    z-index: 12;
+
+    pointer-events: none;
+
+    border-top: 4px solid var(--kakao);
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
 @media (max-width: 768px) {
 
+    .showtime-scroll {
+        height: 220vh;
+    }
+
+    .showtime-content {
+        padding: 110px 12% 85px;
+    }
+
+    .showtime-heading h1 {
+        font-size: clamp(38px, 9vw, 65px);
+    }
+
+    .showtime-heading p {
+        font-size: 16px;
+    }
+
+    .showtime-button {
+        font-size: 17px;
+        padding: 12px 22px;
+    }
+
+    .showtime-media {
+        margin-top: 70px;
+    }
+
+    .showtime-social {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .curtain-top {
+        height: 50px;
+    }
+
+    .curtain-top::after {
+        bottom: -25px;
+        height: 27px;
+        background-size: 54px 27px;
+    }
+
+    .stage-bottom {
+        height: 30px;
+    }
+
+    .curtain-tie {
+        width: 45px;
+        height: 23px;
+    }
+
 }
-/* #endregion */
+
+
+/* WENIGER BEWEGUNG */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .curtain-left {
+        transform: translateX(-100%);
+    }
+
+    .curtain-right {
+        transform: translateX(100%);
+    }
+
+}
