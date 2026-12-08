@@ -150,46 +150,90 @@
                 <!-- #endregion -->
 
 
-                <!-- #region SCHRITT 3 – Workshop als Karte mit Bild -->
+                <!-- #region SCHRITT 3 – Workshops: pro Tag eine eigene Auswahl.
+                     Welche Tage sichtbar sind, steuert das CSS je nach Auswahl in Schritt 2 (:has) -->
                 <fieldset class="schritt">
                     <legend class="schritt__titel">
-                        <span class="schritt__nr">3</span> Welcher Workshop?
+                        <span class="schritt__nr">3</span> Welche Workshops?
                     </legend>
-                    <p class="schritt__hinweis">Jeweils 13 bis 15 Uhr, an dem Tag, den du oben gewählt hast.</p>
+                    <p class="schritt__hinweis">Pro Tag ein Workshop. Jeden Workshop kannst du nur einmal buchen.</p>
 
-                    <div class="auswahl auswahl--workshops">
-                        <label class="option option--karte">
-                            <input type="radio" name="workshop" value="schrift">
-                            <img src="assets/img/fotos/dk_foto_workshop-schrift_web.jpg" alt="">   <!-- ⬅ alt="" = nur Deko, der Name steht ja daneben -->
-                            <span class="option__inhalt">
-                                <strong>Schriften designen</strong>
-                                <small>mit Carmen Draxler</small>
-                            </span>
-                        </label>
-                        <label class="option option--karte">
-                            <input type="radio" name="workshop" value="illustration">
-                            <img src="assets/img/fotos/dk_foto_workshop-illustration_web.jpg" alt="">
-                            <span class="option__inhalt">
-                                <strong>Illustrieren für Duolingo</strong>
-                                <small>mit Megan Baker</small>
-                            </span>
-                        </label>
-                        <label class="option option--karte">
-                            <input type="radio" name="workshop" value="logo">
-                            <img src="assets/img/fotos/dk_foto_workshop-logo_web.jpg" alt="">
-                            <span class="option__inhalt">
-                                <strong>Logos prompten</strong>
-                                <small>mit exex aus Wien</small>
-                            </span>
-                        </label>
-                        <label class="option option--karte">
-                            <input type="radio" name="workshop" value="keiner" checked>
-                            <img class="option__sticker" src="assets/img/sticker/dk_sticker_tasse_web.svg" alt="">
-                            <span class="option__inhalt">
-                                <strong>Kein Workshop</strong>
-                                <small>lieber Kaffee und Vorträge</small>
-                            </span>
-                        </label>
+                    <!-- ▼ Samstag: eigener name="workshop_sa", damit man an jedem Tag einen eigenen Workshop wählen kann -->
+                    <div class="workshop-tag workshop-tag--sa">
+                        <p class="workshop-tag__titel">Samstag <small>13. März, 13 bis 15 Uhr</small></p>
+                        <div class="auswahl auswahl--workshops">
+                            <label class="option option--karte">
+                                <input type="radio" name="workshop_sa" value="schrift">
+                                <img src="assets/img/fotos/dk_foto_workshop-schrift_web.jpg" alt="">   <!-- ⬅ alt="" = nur Deko, der Name steht ja daneben -->
+                                <span class="option__inhalt">
+                                    <strong>Schriften designen</strong>
+                                    <small>mit Carmen Draxler</small>
+                                </span>
+                            </label>
+                            <label class="option option--karte">
+                                <input type="radio" name="workshop_sa" value="illustration">
+                                <img src="assets/img/fotos/dk_foto_workshop-illustration_web.jpg" alt="">
+                                <span class="option__inhalt">
+                                    <strong>Illustrieren für Duolingo</strong>
+                                    <small>mit Megan Baker</small>
+                                </span>
+                            </label>
+                            <label class="option option--karte">
+                                <input type="radio" name="workshop_sa" value="logo">
+                                <img src="assets/img/fotos/dk_foto_workshop-logo_web.jpg" alt="">
+                                <span class="option__inhalt">
+                                    <strong>Logos prompten</strong>
+                                    <small>mit exex aus Wien</small>
+                                </span>
+                            </label>
+                            <label class="option option--karte">
+                                <input type="radio" name="workshop_sa" value="keiner" checked>
+                                <img class="option__sticker" src="assets/img/sticker/dk_sticker_tasse_web.svg" alt="">
+                                <span class="option__inhalt">
+                                    <strong>Kein Workshop</strong>
+                                    <small>lieber Kaffee und Vorträge</small>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- ▼ Sonntag: eigener name="workshop_so", damit man an jedem Tag einen eigenen Workshop wählen kann -->
+                    <div class="workshop-tag workshop-tag--so">
+                        <p class="workshop-tag__titel">Sonntag <small>14. März, 13 bis 15 Uhr</small></p>
+                        <div class="auswahl auswahl--workshops">
+                            <label class="option option--karte">
+                                <input type="radio" name="workshop_so" value="schrift">
+                                <img src="assets/img/fotos/dk_foto_workshop-schrift_web.jpg" alt="">
+                                <span class="option__inhalt">
+                                    <strong>Schriften designen</strong>
+                                    <small>mit Carmen Draxler</small>
+                                </span>
+                            </label>
+                            <label class="option option--karte">
+                                <input type="radio" name="workshop_so" value="illustration">
+                                <img src="assets/img/fotos/dk_foto_workshop-illustration_web.jpg" alt="">
+                                <span class="option__inhalt">
+                                    <strong>Illustrieren für Duolingo</strong>
+                                    <small>mit Megan Baker</small>
+                                </span>
+                            </label>
+                            <label class="option option--karte">
+                                <input type="radio" name="workshop_so" value="logo">
+                                <img src="assets/img/fotos/dk_foto_workshop-logo_web.jpg" alt="">
+                                <span class="option__inhalt">
+                                    <strong>Logos prompten</strong>
+                                    <small>mit exex aus Wien</small>
+                                </span>
+                            </label>
+                            <label class="option option--karte">
+                                <input type="radio" name="workshop_so" value="keiner" checked>
+                                <img class="option__sticker" src="assets/img/sticker/dk_sticker_tasse_web.svg" alt="">
+                                <span class="option__inhalt">
+                                    <strong>Kein Workshop</strong>
+                                    <small>lieber Kaffee und Vorträge</small>
+                                </span>
+                            </label>
+                        </div>
                     </div>
                 </fieldset>
                 <!-- #endregion -->

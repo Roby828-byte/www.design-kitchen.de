@@ -123,6 +123,8 @@ Erst wenn zwei Regeln gleich genau sind, gewinnt die, die **später** geladen wi
 - **`required`** und **`type="email"`**: Der Browser prüft selbst, ob ein Pflichtfeld leer ist oder das @ fehlt.
 - **Radio-Buttons als Karten:** Die runden Kreise sind unsichtbar, sichtbar ist nur die Karte. Mit `input:checked ~ .option__inhalt` färbt CSS die ausgewählte Karte dunkel, ganz ohne JavaScript.
 - **`:has()`**: `.option--karte:has(input:checked)` heißt „die Karte, in der ein angehakter Knopf steckt“. Ein ziemlich neuer CSS-Selektor.
+- **Workshops je nach Tag:** Wer beide Tage kommt, wählt zwei Workshops (Samstag und Sonntag), wer nur einen Tag kommt, sieht nur diesen Tag. Gesteuert mit `.formular:has(input[value="samstag"]:checked) .workshop-tag--so { display: none; }`.
+- **Doppelt buchen verhindern:** Ist ein Workshop am Samstag gewählt, wird er am Sonntag grau und nicht mehr anklickbar (`pointer-events: none`). Dafür stehen zwei `:has()` hintereinander: „beide Tage gewählt“ **und** „dieser Workshop am anderen Tag gewählt“.
 - **Aufklappen ohne JavaScript:** Das Textfeld für die Showtime-Idee erscheint erst, wenn man den Haken setzt: `.schritt--showtime:has(input:checked) .feld--idee { display: block; }`
 
 ---

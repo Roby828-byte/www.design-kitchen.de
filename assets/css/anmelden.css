@@ -300,6 +300,55 @@
 /* #endregion */
 
 
+/* #region WORKSHOP-TAGE – je nach Tag aus Schritt 2 eine oder zwei Workshop-Auswahlen */
+
+/* ▼ Kleine Überschrift über jeder Tages-Auswahl */
+.workshop-tag__titel {
+  margin: 0 0 12px;
+  font: 900 20px/26px Nunito, sans-serif;
+}
+.workshop-tag__titel small {
+  display: block;                      /* ⬅ Datum am Handy in eigener Zeile */
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 20px;
+}
+.workshop-tag + .workshop-tag {        /* ⬅ "+" = der zweite Tag direkt nach dem ersten */
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: var(--kontur-fein) dashed var(--kontur);
+}
+
+/* ▼ Nur EIN Tag gewählt? Dann die Auswahl für den anderen Tag ausblenden.
+     Lies: "Wenn das Formular einen angehakten Samstag-Knopf hat, verstecke den Sonntag." */
+.formular:has(input[name="tag"][value="samstag"]:checked) .workshop-tag--so,
+.formular:has(input[name="tag"][value="sonntag"]:checked) .workshop-tag--sa {
+  display: none;
+}
+/* ▼ Wenn nur ein Tag sichtbar ist, braucht er keine Trennlinie oben */
+.formular:has(input[name="tag"][value="sonntag"]:checked) .workshop-tag--so {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ▼ Doppelt buchen verhindern: Ist ein Workshop am Samstag gewählt,
+     wird er am Sonntag grau und nicht mehr anklickbar (und umgekehrt).
+     Gilt nur, wenn "Beide Tage" gewählt ist. Zwei :has() hintereinander = beide Bedingungen müssen stimmen. */
+.formular:has(input[name="tag"][value="beide"]:checked):has(input[name="workshop_sa"][value="schrift"]:checked)      .workshop-tag--so .option:has(input[value="schrift"]),
+.formular:has(input[name="tag"][value="beide"]:checked):has(input[name="workshop_sa"][value="illustration"]:checked) .workshop-tag--so .option:has(input[value="illustration"]),
+.formular:has(input[name="tag"][value="beide"]:checked):has(input[name="workshop_sa"][value="logo"]:checked)         .workshop-tag--so .option:has(input[value="logo"]),
+.formular:has(input[name="tag"][value="beide"]:checked):has(input[name="workshop_so"][value="schrift"]:checked)      .workshop-tag--sa .option:has(input[value="schrift"]),
+.formular:has(input[name="tag"][value="beide"]:checked):has(input[name="workshop_so"][value="illustration"]:checked) .workshop-tag--sa .option:has(input[value="illustration"]),
+.formular:has(input[name="tag"][value="beide"]:checked):has(input[name="workshop_so"][value="logo"]:checked)         .workshop-tag--sa .option:has(input[value="logo"]) {
+  opacity: .4;
+  filter: grayscale(1);                /* ⬅ Bild schwarz-weiß */
+  pointer-events: none;                /* ⬅ Klicks gehen ins Leere */
+  box-shadow: none;
+}
+/* #endregion */
+
+
 /* #region AB 600 PX – großes Handy quer und Tablet */
 @media (min-width: 600px) {
 
@@ -327,6 +376,9 @@
 
   /* ▼ Eckdaten im Ticket nebeneinander */
   .ticket__daten { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  /* ▼ Datum neben den Tag statt darunter */
+  .workshop-tag__titel small { display: inline; margin-left: 6px; }
 
   /* ▼ Knopf wieder normal breit */
   .abschluss__button { width: auto; justify-self: start; }
