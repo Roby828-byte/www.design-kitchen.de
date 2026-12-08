@@ -1,520 +1,370 @@
 /* =========================================================
    SHOWTIME – CSS nur für showtime.html
-   Farben bitte über die Variablen aus style.css, z. B. var(--tomate)
+   Idee und Gestaltung: Anna. Überarbeitet für alle Geräte (mobile first).
+   Farben über die Variablen aus style.css, z. B. var(--tomate)
+
+   Aufbau:
+   1. Oben die Regeln fürs Handy (gelten immer)
+   2. Unten @media (min-width: …) für größere Bildschirme
+   3. Ganz unten: Sonderfälle (Handy quer, weniger Bewegung)
    ========================================================= */
 
-/* =========================================
-   DESIGN KITCHEN - SHOWTIME
-   Scrollgesteuerter Bühnenvorhang
-   ========================================= */
 
-
-/* GRUNDLAYOUT */
-
+/* #region GRUNDLAGEN – Werte, die mehrere Teile benutzen */
 .showtime-seite {
-    --sahne: #FFF4DF;
-    --blaubeere: #4A69B3;
-    --kakao: #4A3428;
-    --tomate: #E8604C;
-    --butter: #FFC857;
+  --rest: clamp(28px, 7vw, 96px);      /* ⬅ so breit bleibt vom offenen Vorhang an jeder Seite sichtbar */
+  --dunkel: #2d2019;                   /* ⬅ noch dunkleres Kakao für Schatten auf der Bühne */
 
-    background-color: var(--sahne);
-    font-family: "Nunito", sans-serif;
+  background: var(--kakao);            /* ⬅ Bühnenboden, damit zwischen Vorhang und Infos keine helle Lücke ist */
 }
+/* #endregion */
 
-.showtime-seite * {
-    box-sizing: border-box;
+
+/* #region SCROLLSTRECKE – nur aktiv, wenn showtime.js läuft (Klasse "vorhang-an") */
+/* Ohne JavaScript ist der Vorhang einfach offen und die Seite trotzdem lesbar. */
+.showtime-scroll { position: relative; }
+
+.showtime-scroll.vorhang-an {
+  height: calc(100vh + 110vh);         /* ⬅ Ersatz für ältere Browser */
+  height: calc(100svh + 110svh);       /* ⬅ svh = kleine Bildschirmhöhe am Handy (ohne die Browser-Leiste) */
 }
+/* #endregion */
 
 
-/* =========================================
-   SCROLLBEREICH
-   ========================================= */
-
-/*
-   Der Scrollbereich ist höher als der Bildschirm.
-   Dadurch bleibt die Bühne beim Scrollen stehen.
-*/
-
-.showtime-scroll {
-    min-height: 100vh;
-    position: relative;
-}
-
-
-/* =========================================
-   BÜHNE
-   ========================================= */
-
+/* #region BÜHNE – klebt unter dem Header fest, solange man durch die Strecke scrollt */
 .showtime-stage {
-    position: relative;
+  --curtain-progress: 1;               /* ⬅ 0 = zu, 1 = offen. Ohne JS: offen */
 
-    width: 100%;
-    min-height: 100vh;
-    height: auto;
-
-    background-color: var(--kakao);
-    overflow: hidden;
-
-    isolation: isolate;
-
-    --curtain-progress: 0;
+  position: relative;
+  display: grid;
+  place-items: center;                 /* ⬅ Inhalt genau in die Mitte */
+  min-height: 100vh;
+  min-height: 100svh;                  /* ⬅ svh = Bildschirmhöhe am Handy ohne die Browser-Leiste */
+  padding: 76px calc(var(--rest) + 16px) 64px;   /* ⬅ links/rechts mehr Platz als der offene Vorhang breit ist */
+  background: var(--kakao);
+  color: var(--sahne);
+  text-align: center;
+  overflow: hidden;                    /* ⬅ zur Seite geschobene Vorhänge nicht anzeigen */
+  isolation: isolate;                  /* ⬅ eigene Stapel-Ebene für die z-index-Werte */
 }
 
-
-/* =========================================
-   BÜHNENINHALT
-   ========================================= */
-
-.showtime-content {
-    position: relative;
-    z-index: 3;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    padding: 145px 14% 100px;
-
-    color: var(--sahne);
-    text-align: center;
+.vorhang-an .showtime-stage {
+  position: sticky;                    /* ⬅ bleibt stehen, während man weiterscrollt */
+  top: 0;                              /* ⬅ klebt oben am Bildschirmrand */
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
 }
+/* #endregion */
 
+
+/* #region BÜHNENINHALT – Schild, Überschrift, Text, Knopf */
 .showtime-heading {
-    width: 100%;
-    max-width: 950px;
-    position: relative;
-    z-index: 3;
+  position: relative;
+  z-index: 3;
+  max-width: 820px;
 }
 
 .showtime-label {
-    display: inline-block;
-
-    background-color: var(--tomate);
-    color: white;
-
-    border: 3px solid var(--kakao);
-    border-radius: 12px;
-
-    padding: 8px 20px;
-
-    font-size: 16px;
-    font-weight: 900;
-
-    box-shadow: 3px 3px 0 #2d2019;
+  display: inline-block;
+  padding: 6px 16px;
+  border: var(--kontur-fein) solid var(--kakao);
+  border-radius: 12px;
+  background: var(--tomate);
+  color: #fff;
+  font: 900 15px/20px Nunito, sans-serif;
+  box-shadow: 3px 3px 0 var(--dunkel);
 }
 
 .showtime-heading h1 {
-    font-size: clamp(48px, 7vw, 110px);
-    line-height: 1.1;
-    font-weight: 900;
-
-    color: var(--butter);
-
-    margin: 35px 0 25px;
-
-    text-shadow: 5px 5px 0 #2d2019;
+  margin: 18px 0 14px;
+  color: var(--butter);
+  font: 900 clamp(40px, 11vw, 110px)/1.05 Nunito, sans-serif;   /* ⬅ wächst mit der Breite: Handy 40 px, Desktop bis 110 px */
+  text-shadow: 4px 4px 0 var(--dunkel);
 }
 
 .showtime-heading p {
-    font-size: clamp(16px, 1.8vw, 24px);
-    line-height: 1.6;
-
-    max-width: 900px;
-    margin: 0 auto 35px;
+  max-width: 680px;
+  margin: 0 auto 24px;
+  font-size: clamp(16px, 2vw, 22px);
+  line-height: 1.55;
 }
 
-
-/* BUTTON */
-
+/* ▼ Gelber Knopf (gibt es oben auf der Bühne und unten bei den Infos) */
 .showtime-button {
-    display: inline-block;
-
-    background-color: var(--butter);
-    color: var(--kakao);
-
-    padding: 15px 35px;
-
-    border: 4px solid var(--kakao);
-    border-radius: 18px;
-
-    box-shadow: 5px 5px 0 #2d2019;
-
-    font-size: 22px;
-    font-weight: 900;
-    text-decoration: none;
-
-    transition: transform 0.2s;
+  display: inline-block;
+  padding: 12px 26px;
+  border: var(--kontur-normal) solid var(--kakao);
+  border-radius: var(--radius-klein);
+  background: var(--butter);
+  color: var(--kakao);
+  font: 900 18px/24px Nunito, sans-serif;
+  text-decoration: none;
+  box-shadow: 5px 5px 0 var(--dunkel);
+  transition: transform .2s;
 }
-
-.showtime-button:hover {
-    transform: translateY(-4px);
-}
+.showtime-button:hover { transform: translateY(-4px); }
+/* #endregion */
 
 
-/* =========================================
-   FOTO / VIDEO-BEREICH
-   ========================================= */
-
-.showtime-media {
-    position: relative;
-
-    width: 100%;
-    max-width: 750px;
-
-    margin: 90px auto 35px;
-
-    border: 5px solid var(--kakao);
-    border-radius: 35px;
-
-    background-color: #2d2019;
-
-    box-shadow: 8px 8px 0 #2d2019;
-}
-
-.showtime-media .showtime-label {
-    position: absolute;
-    top: -25px;
-    left: 25px;
-
-    transform: rotate(-4deg);
-    z-index: 2;
-}
-
-.showtime-media img {
-    display: block;
-
-    width: 100%;
-    height: auto;
-
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-
-    border-radius: 29px;
-}
-
-
-/* =========================================
-   SOCIAL MEDIA
-   ========================================= */
-
-.showtime-social {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-
-    gap: 50px;
-    margin-top: 30px;
-}
-
-.social-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-
-    text-align: left;
-}
-
-.social-item strong {
-    font-size: 17px;
-}
-
-.social-item p {
-    font-size: 15px;
-    margin: 5px 0 0;
-}
-
-.social-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 55px;
-    height: 55px;
-
-    background-color: var(--butter);
-    color: var(--kakao);
-
-    border: 3px solid var(--kakao);
-    border-radius: 15px;
-
-    font-size: 24px;
-    font-weight: 900;
-}
-
-.showtime-zeiten {
-    margin-top: 45px;
-    font-weight: 800;
-}
-
-
-/* =========================================
-   BÜHNENBELEUCHTUNG
-   ========================================= */
-
+/* #region BÜHNENLICHT – zwei schräge Lichtkegel hinter dem Text */
 .spotlight {
-    position: absolute;
-    top: 12%;
-
-    width: 38%;
-    height: 90%;
-
-    background: rgba(255, 200, 87, 0.12);
-
-    clip-path: polygon(
-        45% 0,
-        55% 0,
-        100% 100%,
-        0 100%
-    );
-
-    z-index: 1;
-    pointer-events: none;
+  position: absolute;
+  top: 8%;
+  z-index: 1;
+  width: 45%;
+  height: 100%;
+  background: rgba(255, 200, 87, .12);   /* ⬅ Butter, fast durchsichtig */
+  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);   /* ⬅ schneidet ein Dreieck (Lichtkegel) aus */
+  pointer-events: none;
 }
-
-.spotlight-left {
-    left: 5%;
-    transform: rotate(-15deg);
-}
-
-.spotlight-right {
-    right: 5%;
-    transform: rotate(15deg);
-}
+.spotlight-left  { left: 2%;  transform: rotate(-15deg); }
+.spotlight-right { right: 2%; transform: rotate(15deg); }
+/* #endregion */
 
 
-/* =========================================
-   VORHANG - GRUNDLAYOUT
-   ========================================= */
-
+/* #region VORHANG – zwei Hälften, die zur Seite gleiten */
 .curtain {
-    position: absolute;
-
-    top: 0;
-    bottom: 0;
-
-    width: 52%;
-
-    background-color: var(--tomate);
-
-    z-index: 10;
-
-    pointer-events: none;
-
-    will-change: transform;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 10;
+  width: 50.5%;                        /* ⬅ etwas mehr als die Hälfte: in der Mitte keine Lücke */
+  background-color: var(--tomate);
+  /* ▼ Falten: dunkle Streifen, die sich wiederholen */
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 22px,
+    rgba(74, 52, 40, .18) 22px 26px,
+    transparent 26px 44px
+  );
+  pointer-events: none;
+  will-change: transform;              /* ⬅ Browser bereitet die Bewegung vor = flüssiger */
 }
 
-
-/* LINKE VORHANGHÄLFTE */
-
+/* ▼ Die Rechnung: Fortschritt × (Vorhangbreite minus dem Rest, der sichtbar bleibt)
+     Bei 0 bewegt sich nichts, bei 1 ist der Vorhang bis auf "--rest" zur Seite geschoben. */
 .curtain-left {
-    left: 0;
-
-    transform: translateX(
-        calc(-90% * var(--curtain-progress))
-    );
-
-    border-right: 4px solid var(--kakao);
+  left: 0;
+  border-right: var(--kontur-normal) solid var(--kakao);
+  transform: translateX(calc(var(--curtain-progress) * (var(--rest) - 100%)));
 }
-
-
-/* RECHTE VORHANGHÄLFTE */
-
 .curtain-right {
-    right: 0;
-
-    transform: translateX(
-        calc(90% * var(--curtain-progress))
-    );
-
-    border-left: 4px solid var(--kakao);
+  right: 0;
+  border-left: var(--kontur-normal) solid var(--kakao);
+  transform: translateX(calc(var(--curtain-progress) * (100% - var(--rest))));
 }
 
-
-/* =========================================
-   VORHANGFALTEN
-   ========================================= */
-
-.curtain-folds {
-    position: absolute;
-    inset: 0;
-
-    background: repeating-linear-gradient(
-        90deg,
-        transparent 0%,
-        transparent 12%,
-        rgba(74, 52, 40, 0.15) 13%,
-        transparent 15%,
-        transparent 25%
-    );
-}
-
-
-/* GOLDFARBENE VORHANGBÄNDER */
-
+/* ▼ Gelbe Raffbänder. Sitzen an der Innenkante, damit man sie auch beim offenen Vorhang sieht */
 .curtain-tie {
-    position: absolute;
-
-    top: 45%;
-
-    width: 85px;
-    height: 32px;
-
-    background-color: var(--butter);
-
-    border: 4px solid var(--kakao);
-    border-radius: 25px;
+  position: absolute;
+  top: 74%;                            /* ⬅ unterhalb der Überschrift, damit es sie nicht verdeckt */
+  width: clamp(40px, 8vw, 90px);
+  height: clamp(20px, 3vw, 32px);
+  border: var(--kontur-normal) solid var(--kakao);
+  border-radius: 25px;
+  background: var(--butter);
 }
+.curtain-left  .curtain-tie { right: -6px; transform: rotate(-8deg); }
+.curtain-right .curtain-tie { left: -6px;  transform: rotate(8deg); }
 
-.curtain-left .curtain-tie {
-    right: 8%;
-    transform: rotate(-8deg);
+/* ▼ Schild auf dem geschlossenen Vorhang: "Scrollen ↓". Wird beim Öffnen schnell durchsichtig */
+.curtain-hinweis {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 18px;
+  border: var(--kontur-fein) solid var(--kakao);
+  border-radius: 999px;
+  background: var(--sahne);
+  color: var(--kakao);
+  font: 900 16px/20px Nunito, sans-serif;
+  box-shadow: var(--schatten-s);
+  transform: translateX(-50%);
+  opacity: calc(1 - var(--curtain-progress) * 5);   /* ⬅ schon nach 20 % Öffnung unsichtbar */
+  pointer-events: none;
 }
-
-.curtain-right .curtain-tie {
-    left: 8%;
-    transform: rotate(8deg);
+.curtain-hinweis__pfeil { animation: hinweis-huepfen 1.2s ease-in-out infinite; }
+@keyframes hinweis-huepfen {           /* ⬅ Pfeil hüpft leicht auf und ab */
+  50% { transform: translateY(4px); }
 }
+/* #endregion */
 
 
-/* =========================================
-   OBERER VORHANG
-   ========================================= */
-
+/* #region OBERER VORHANG UND BÜHNENKANTE */
 .curtain-top {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 75px;
-
-    background-color: var(--tomate);
-
-    z-index: 12;
-
-    pointer-events: none;
-
-    border-bottom: 4px solid var(--kakao);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 12;
+  height: 40px;
+  border-bottom: var(--kontur-normal) solid var(--kakao);
+  background: var(--tomate);
+  pointer-events: none;
 }
-
-/* Dekorative Bogenkante */
-
+/* ▼ Bogenkante: viele Halbkreise nebeneinander (radial-gradient, wiederholt) */
 .curtain-top::after {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    right: 0;
-    bottom: -38px;
-
-    height: 40px;
-
-    background:
-        radial-gradient(
-            circle at 50% 0,
-            var(--tomate) 38px,
-            transparent 39px
-        );
-
-    background-size: 80px 40px;
-    background-repeat: repeat-x;
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -22px;
+  height: 22px;
+  background: radial-gradient(circle at 50% 0, var(--tomate) 20px, var(--kakao) 21px 24px, transparent 25px);
+  background-size: 48px 24px;
 }
-
-
-/* =========================================
-   UNTERE BÜHNENKANTE
-   ========================================= */
 
 .stage-bottom {
-    position: absolute;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 12;
+  height: 28px;
+  border-top: var(--kontur-normal) solid var(--kakao);
+  background: var(--blaubeere);
+  pointer-events: none;
+}
+/* #endregion */
 
-    bottom: 0;
-    left: 0;
 
-    width: 100%;
-    height: 50px;
-
-    background-color: var(--blaubeere);
-
-    z-index: 12;
-
-    pointer-events: none;
-
-    border-top: 4px solid var(--kakao);
+/* #region INFOS – Foto, Zeiten, Social Media nach dem Vorhang */
+.showtime-infos {
+  display: grid;
+  justify-items: center;
+  gap: 32px;
+  padding: 56px 16px 72px;
+  background: var(--kakao);
+  color: var(--sahne);
+  text-align: center;
 }
 
-
-/* =========================================
-   RESPONSIVE
-   ========================================= */
-
-@media (max-width: 768px) {
-
-    .showtime-scroll {
-        height: 220vh;
-    }
-
-    .showtime-content {
-        padding: 110px 12% 85px;
-    }
-
-    .showtime-heading h1 {
-        font-size: clamp(38px, 9vw, 65px);
-    }
-
-    .showtime-heading p {
-        font-size: 16px;
-    }
-
-    .showtime-button {
-        font-size: 17px;
-        padding: 12px 22px;
-    }
-
-    .showtime-media {
-        margin-top: 70px;
-    }
-
-    .showtime-social {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .curtain-top {
-        height: 50px;
-    }
-
-    .curtain-top::after {
-        bottom: -25px;
-        height: 27px;
-        background-size: 54px 27px;
-    }
-
-    .stage-bottom {
-        height: 30px;
-    }
-
-    .curtain-tie {
-        width: 45px;
-        height: 23px;
-    }
-
+.showtime-media {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  border: var(--kontur-kraeftig) solid var(--dunkel);
+  border-radius: var(--radius-gross);
+  background: var(--dunkel);
+  box-shadow: 8px 8px 0 var(--dunkel);
+}
+.showtime-media .showtime-label {
+  position: absolute;
+  top: -18px;
+  left: 16px;
+  z-index: 2;
+  transform: rotate(-4deg);
+}
+.showtime-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;                   /* ⬅ füllt das 16:9-Feld, ohne zu verzerren */
+  border-radius: 24px;
 }
 
-
-/* WENIGER BEWEGUNG */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .curtain-left {
-        transform: translateX(-100%);
-    }
-
-    .curtain-right {
-        transform: translateX(100%);
-    }
-
+/* ▼ Zeiten als zwei gelbe Schilder */
+.showtime-zeiten {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
 }
+.showtime-zeiten p {
+  margin: 0;
+  padding: 12px 16px;
+  border: var(--kontur-fein) solid var(--dunkel);
+  border-radius: 16px;
+  background: var(--butter);
+  color: var(--kakao);
+  font: 700 18px/24px Nunito, sans-serif;
+  box-shadow: 4px 4px 0 var(--dunkel);
+}
+.showtime-zeiten strong { font-weight: 900; margin-right: 6px; }
+
+/* ▼ Social Media: Handy untereinander */
+.showtime-social {
+  display: grid;
+  gap: 18px;
+}
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+.social-item strong { font-size: 17px; }
+.social-item p { margin: 2px 0 0; font-size: 15px; line-height: 20px; overflow-wrap: anywhere; }   /* ⬅ langer @-Name darf umbrechen */
+.social-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border: var(--kontur-fein) solid var(--dunkel);
+  border-radius: 14px;
+  background: var(--butter);
+  color: var(--kakao);
+  font: 900 22px/1 Nunito, sans-serif;
+}
+/* #endregion */
+
+
+/* #region AB 600 PX – Tablet */
+@media (min-width: 600px) {
+  .showtime-stage { padding-top: 96px; }
+  .curtain-top { height: 56px; }
+  .curtain-top::after {
+    bottom: -30px;
+    height: 30px;
+    background: radial-gradient(circle at 50% 0, var(--tomate) 28px, var(--kakao) 29px 32px, transparent 33px);
+    background-size: 64px 32px;
+  }
+  .stage-bottom { height: 40px; }
+  .curtain-hinweis { font-size: 18px; padding: 10px 22px; }
+
+  .showtime-button { padding: 14px 32px; font-size: 22px; line-height: 26px; }
+
+  .showtime-infos  { padding: 80px 24px 96px; gap: 40px; }
+  .showtime-zeiten { grid-template-columns: 1fr 1fr; }            /* ⬅ Samstag und Sonntag nebeneinander */
+  .showtime-social { grid-auto-flow: column; gap: 48px; }         /* ⬅ YouTube und Instagram nebeneinander */
+  .showtime-media .showtime-label { top: -24px; left: 28px; }
+}
+/* #endregion */
+
+
+/* #region AB 1024 PX – Desktop */
+@media (min-width: 1024px) {
+  .showtime-stage { padding-top: 120px; }
+  .curtain-top { height: 72px; }
+  .curtain-top::after {
+    bottom: -38px;
+    height: 38px;
+    background: radial-gradient(circle at 50% 0, var(--tomate) 36px, var(--kakao) 37px 40px, transparent 41px);
+    background-size: 80px 40px;
+  }
+  .stage-bottom { height: 50px; }
+  .showtime-heading h1 { text-shadow: 6px 6px 0 var(--dunkel); }
+}
+/* #endregion */
+
+
+/* #region SONDERFÄLLE – Handy quer (wenig Höhe) und "weniger Bewegung" */
+/* Wenn der Bildschirm sehr flach ist, passt die Bühne nicht in die Höhe.
+   Dann: kein Kleben, Vorhang offen. showtime.js prüft dieselbe Bedingung. */
+@media (max-height: 520px), (prefers-reduced-motion: reduce) {
+  .showtime-scroll.vorhang-an { height: auto; }
+  .vorhang-an .showtime-stage {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 0;
+  }
+  .curtain-hinweis__pfeil { animation: none; }
+}
+/* #endregion */

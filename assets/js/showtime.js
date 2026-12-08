@@ -1,80 +1,80 @@
-/* =========================================
-   DESIGN KITCHEN - SHOWTIME
-   Scrollgesteuerter Vorhang
-   ========================================= */
+// =========================================================
+// SHOWTIME – Vorhang, der sich beim Scrollen öffnet
+// Idee: Anna. Überarbeitet für alle Geräte.
+//
+// Ablauf:
+// 1. Klasse "vorhang-an" setzen → erst dann wird die Scrollstrecke lang
+//    und die Bühne klebt (ohne JavaScript bleibt der Vorhang einfach offen).
+// 2. Beim Scrollen ausrechnen, wie weit man in der Strecke ist (0 bis 1).
+// 3. Die Zahl als CSS-Variable --curtain-progress an die Bühne geben.
+//    Das CSS schiebt damit die Vorhänge.
+// =========================================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const scrollSection = document.querySelector(".showtime-scroll");
-    const stage = document.querySelector(".showtime-stage");
+    // #region ELEMENTE SUCHEN
+    const strecke = document.querySelector(".showtime-scroll");   // ⬅ die lange Scrollstrecke
+    const buehne  = document.querySelector(".showtime-stage");    // ⬅ die klebende Bühne
 
-    if (!scrollSection || !stage) {
-        return;
+    if (!strecke || !buehne) {
+        return;   // ⬅ nicht auf dieser Seite? Dann nichts tun
     }
+    // #endregion
 
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
+
+    // #region SONDERFÄLLE – wann der Vorhang einfach offen bleibt
+    // ▼ Gleiche Bedingung wie unten in showtime.css:
+    //   sehr flacher Bildschirm (Handy quer) oder "weniger Bewegung" im System eingestellt
+    const ohneAnimation = window.matchMedia(
+        "(max-height: 520px), (prefers-reduced-motion: reduce)"
     );
+    // #endregion
 
-    let ticking = false;
 
-    function updateCurtain() {
+    // #region VORHANG BERECHNEN
+    let wartet = false;   // ⬅ verhindert, dass wir öfter rechnen, als der Bildschirm zeichnet
 
-        if (reducedMotion.matches) {
-            stage.style.setProperty("--curtain-progress", "1");
+    function vorhangSetzen() {
+
+        if (ohneAnimation.matches) {
+            buehne.style.setProperty("--curtain-progress", "1");   // ⬅ ganz offen
             return;
         }
 
-        // Position der Sektion im Browser
-        const rect = scrollSection.getBoundingClientRect();
+        // ▼ Wie weit ist der Anfang der Strecke schon über den oberen Bildschirmrand gescrollt?
+        const gescrollt = -strecke.getBoundingClientRect().top;
 
-        // Scrollstrecke innerhalb der Sektion
-        const scrollDistance = Math.max(
-    1,
-    window.innerHeight * 0.35
-);
+        // ▼ Wie lang ist die Strecke, in der die Bühne klebt?
+        const laenge = strecke.offsetHeight - buehne.offsetHeight;
 
-        if (scrollDistance <= 0) {
-            stage.style.setProperty("--curtain-progress", "1");
-            return;
-        }
+        // ▼ Vorhang ist schon nach 75 % der Strecke ganz offen, danach kurz stehen bleiben
+        let fortschritt = gescrollt / (laenge * 0.75);
 
-        // Bereits gescrollte Strecke
-        const scrolled = -rect.top;
+        // ▼ Auf den Bereich 0 bis 1 begrenzen
+        fortschritt = Math.max(0, Math.min(1, fortschritt));
 
-       // Vorhang öffnet sich bereits nach 15 % der Scrollstrecke
-let progress = scrolled / scrollDistance;
-
-        progress = Math.max(0, Math.min(1, progress));
-
-        // Fortschritt an CSS übergeben
-        stage.style.setProperty(
-            "--curtain-progress",
-            progress.toFixed(4)
-        );
+        buehne.style.setProperty("--curtain-progress", fortschritt.toFixed(4));
     }
 
-    function requestUpdate() {
-
-        if (!ticking) {
+    function beimScrollen() {
+        if (!wartet) {
+            wartet = true;
             window.requestAnimationFrame(function () {
-                updateCurtain();
-                ticking = false;
+                vorhangSetzen();
+                wartet = false;
             });
-
-            ticking = true;
         }
     }
+    // #endregion
 
-    window.addEventListener("scroll", requestUpdate, {
-        passive: true
-    });
 
-    window.addEventListener("resize", requestUpdate);
+    // #region START
+    strecke.classList.add("vorhang-an");   // ⬅ ab jetzt: lange Strecke + klebende Bühne
+    vorhangSetzen();
 
-    reducedMotion.addEventListener("change", requestUpdate);
-
-    // Anfangszustand
-    updateCurtain();
+    window.addEventListener("scroll", beimScrollen, { passive: true });   // ⬅ passive = Scrollen bleibt flüssig
+    window.addEventListener("resize", vorhangSetzen);   // ⬅ Handy gedreht? Neu rechnen
+    ohneAnimation.addEventListener("change", vorhangSetzen);
+    // #endregion
 
 });

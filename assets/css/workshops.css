@@ -4,6 +4,10 @@
    Regeln aus dem Stylescape: Konturen immer Kakao, harte
    Schatten nach unten, Bilder leicht gedreht, Bogenkanten.
    Seitenkopf, Label, heller Button, Sticker: siehe style.css
+
+   MOBILE FIRST (wie bei der Anmeldeseite):
+   Oben die Regeln fürs Handy, unten @media (min-width: …)
+   für Tablet (ab 600 px) und Desktop (ab 900 px).
    ========================================================= */
 
 
@@ -11,48 +15,44 @@
 .eckdaten {
   position: relative;
   z-index: 1;                            /* ⬅ liegt über dem blauen Kopf */
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+  display: grid;                         /* ⬅ Handy: untereinander, alle gleich breit */
+  gap: 10px;
+  max-width: 340px;
   margin: -26px auto 0;                  /* ⬅ negativ = nach oben in den Kopf schieben */
-  padding: 0 24px;
+  padding: 0 16px;
   list-style: none;                      /* ⬅ keine Aufzählungspunkte */
+  text-align: center;
 }
 .eckdaten li {
-  padding: 8px 18px;
+  padding: 8px 16px;
   border: var(--kontur-fein) solid var(--kontur);
   border-radius: 12px;
   background: var(--butter);
   box-shadow: var(--schatten-xs);
-  font: 800 17px/22px Nunito, sans-serif;
+  font: 800 16px/22px Nunito, sans-serif;
 }
 /* #endregion */
 
 
-/* #region WORKSHOPS – drei große Karten */
+/* #region WORKSHOPS – drei große Karten. Handy: Bild über dem Text */
 .workshops {
   display: grid;
-  gap: 56px;                             /* ⬅ Abstand zwischen den Karten */
+  gap: 40px;                             /* ⬅ Abstand zwischen den Karten */
   max-width: 1100px;
-  margin: 64px auto 0;
-  padding: 0 24px;
+  margin: 48px auto 0;
+  padding: 0 16px;
 }
 
-/* ▼ Eine Karte: Bild und Text nebeneinander (CSS Grid, 2 Spalten) */
 .workshop {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;      /* ⬅ Textspalte etwas breiter als das Bild */
-  align-items: center;
-  gap: 40px;
-  padding: 32px;
+  gap: 20px;
+  padding: 18px 18px 24px;
   border: var(--kontur-normal) solid var(--kontur);
   border-radius: var(--radius-gross);
   box-shadow: var(--schatten-l);
+  font-size: 18px;                       /* ⬅ am Handy kleinere Grundschrift als die 22 px aus style.css */
+  line-height: 27px;
 }
-
-/* ▼ Jede zweite Karte spiegeln: Bild rechts */
-.workshop:nth-child(even) .workshop__bild { order: 2; }   /* ⬅ order = Reihenfolge im Grid */
 
 /* ▼ Kartenfarben */
 .workshop--butter { background: var(--butter); }
@@ -62,30 +62,35 @@
 /* ▼ Foto: Rahmen, Schatten, leicht gedreht. Beim Hovern gerade (Animationskonzept) */
 .workshop__bild {
   width: 100%;
-  aspect-ratio: 1;                       /* ⬅ quadratisch */
-  object-fit: cover;                     /* ⬅ füllt das Quadrat, ohne zu verzerren */
-  border: var(--kontur-kraeftig) solid var(--kontur);
-  border-radius: var(--radius-gross);
+  aspect-ratio: 4 / 3;                   /* ⬅ am Handy flacher als quadratisch, spart Höhe */
+  object-fit: cover;                     /* ⬅ füllt die Fläche, ohne zu verzerren */
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 22px;
   box-shadow: var(--schatten-m);
-  transform: rotate(-3deg);
+  transform: rotate(-2deg);
   transition: transform .25s;
 }
-.workshop:nth-child(even) .workshop__bild { transform: rotate(3deg); }
+.workshop:nth-child(even) .workshop__bild { transform: rotate(2deg); }
 .workshop__bild:hover,
 .workshop:nth-child(even) .workshop__bild:hover {
   transform: rotate(0) translateY(-6px); /* ⬅ richtet sich gerade aus und hebt sich an */
 }
 
-.workshop__text h2 { margin: 14px 0 6px; }
+.workshop__text h2 {
+  margin: 12px 0 4px;
+  font-size: 26px;
+  line-height: 31px;
+  hyphens: auto;                         /* ⬅ lange Wörter am Handy trennen */
+}
 .workshop__text p  { margin: 0 0 14px; }
-.workshop__leitung { font-weight: 800; }
+.workshop__leitung { font-weight: 800; line-height: 24px; }
 
 /* ▼ Kleine Zeit-Schilder */
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 24px;
+  margin: 0 0 22px;
   padding: 0;
   list-style: none;
 }
@@ -95,54 +100,97 @@
   border-radius: 12px;
   background: var(--sahne);
   box-shadow: var(--schatten-xs);
-  font: 800 16px/22px Nunito, sans-serif;
+  font: 800 15px/22px Nunito, sans-serif;
 }
 .workshop--sahne .tags li { background: var(--butter); }   /* ⬅ auf Sahne sonst unsichtbar */
+
+.workshop .button { width: 100%; justify-content: center; }   /* ⬅ am Handy über die ganze Breite */
 /* #endregion */
 
 
-/* #region AUFRUF – Kasten am Ende */
+/* #region AUFRUF – blauer Kasten am Ende */
 .aufruf {
   position: relative;
   max-width: 720px;
-  margin: 80px auto 0;
-  padding: 40px 24px;
+  margin: 64px 16px 0;
+  padding: 36px 20px;
   border: var(--kontur-normal) solid var(--kontur);
   border-radius: var(--radius-gross);
   background: var(--blaubeere);
   color: var(--sahne);
   box-shadow: var(--schatten-l);
   text-align: center;
+  font-size: 18px;
+  line-height: 27px;
 }
-.aufruf h2 { margin: 0 0 8px; }
+.aufruf h2 { margin: 0 0 8px; font-size: 26px; line-height: 31px; }
 .aufruf p  { margin: 0 0 24px; }
 
 .aufruf__sticker {
   position: absolute;
-  top: -48px;
-  right: -20px;
-  width: 110px;
+  top: -34px;
+  right: 8px;                            /* ⬅ bleibt innerhalb des Bildschirms */
+  width: 68px;
   transform: rotate(14deg);
 }
 
 .aufruf__knoepfe {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
+  display: grid;                         /* ⬅ Handy: Knöpfe untereinander, gleich breit */
+  gap: 14px;
+}
+.aufruf__knoepfe .button { justify-content: center; }
+/* #endregion */
+
+
+/* #region AB 600 PX – Tablet */
+@media (min-width: 600px) {
+
+  /* ▼ Eckdaten wieder als Reihe */
+  .eckdaten {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: none;
+    gap: 12px;
+  }
+  .eckdaten li { font-size: 17px; padding: 8px 18px; }
+
+  .workshops { gap: 48px; margin-top: 64px; padding: 0 24px; }
+  .workshop  { padding: 28px; font-size: 20px; line-height: 30px; }
+  .workshop__bild { aspect-ratio: 16 / 10; }
+  .workshop__text h2 { font-size: 30px; line-height: 36px; }
+  .workshop .button { width: auto; }
+
+  .aufruf { margin: 80px auto 0; padding: 40px 32px; font-size: 20px; line-height: 30px; }
+  .aufruf h2 { font-size: 30px; line-height: 36px; }
+  .aufruf__sticker { width: 96px; top: -44px; right: -16px; }
+  .aufruf__knoepfe { display: flex; justify-content: center; gap: 16px; }
 }
 /* #endregion */
 
 
-/* #region HANDY – Anpassungen für kleine Bildschirme */
-@media (max-width: 768px) {
+/* #region AB 900 PX – Desktop: Bild und Text nebeneinander, abwechselnd */
+@media (min-width: 900px) {
 
-  /* ▼ Karten: Bild über dem Text statt daneben */
-  .workshops { gap: 40px; padding: 0 16px; }
-  .workshop  { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
-  .workshop:nth-child(even) .workshop__bild { order: 0; }   /* ⬅ auch hier Bild zuerst */
+  .workshops { gap: 56px; }
+  .workshop {
+    grid-template-columns: 1fr 1.2fr;    /* ⬅ Textspalte etwas breiter als das Bild */
+    align-items: center;
+    gap: 40px;
+    padding: 32px;
+    font-size: 22px;
+    line-height: 32px;
+  }
+  .workshop:nth-child(even) .workshop__bild { order: 2; }   /* ⬅ jede zweite Karte gespiegelt: Bild rechts */
 
-  .aufruf { margin: 64px 16px 0; }
-  .aufruf__sticker { width: 72px; top: -36px; right: -8px; }
+  .workshop__bild {
+    aspect-ratio: 1;                     /* ⬅ quadratisch */
+    border-width: var(--kontur-kraeftig);
+    border-radius: var(--radius-gross);
+    transform: rotate(-3deg);
+  }
+  .workshop:nth-child(even) .workshop__bild { transform: rotate(3deg); }
+
+  .aufruf__sticker { width: 110px; top: -48px; right: -20px; }
 }
 /* #endregion */

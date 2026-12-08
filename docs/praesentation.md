@@ -153,4 +153,18 @@ Seitenkopf mit Bogenkante, Label-Schild, heller Button und Deko-Sticker stehen *
 
 ---
 
+## 9. Showtime-Vorhang für alle Geräte (Anna + Robin)
+
+**Problem vorher:** Der Vorhang lag über dem ganzen, sehr langen Inhalt. Am Handy sah man beim Laden nur rote Fläche, der Vorhang ging erst auf, als die Überschrift schon weggescrollt war, und Reste des Vorhangs verdeckten den Text am Rand.
+
+**Lösung:**
+- **Scrollstrecke + `position: sticky`:** Die Bühne klebt oben am Bildschirm, während man durch eine extra lange Strecke scrollt. Erst danach geht die Seite normal weiter.
+- **JavaScript rechnet nur eine Zahl aus** (0 = zu, 1 = offen) und gibt sie als CSS-Variable `--curtain-progress` weiter. Das CSS schiebt damit die Vorhänge: `translateX(calc(var(--curtain-progress) * (var(--rest) - 100%)))`.
+- **Auf der Bühne steht nur Überschrift, Text und Knopf**, damit es auf jeden Bildschirm passt. Foto, Zeiten und Social Media kommen danach.
+- **Schild „Scrollen ↓“** auf dem geschlossenen Vorhang, damit man weiß, was zu tun ist.
+- **Sonderfälle:** Ohne JavaScript, bei Handy quer (wenig Höhe) und bei der Systemeinstellung „Bewegung reduzieren“ bleibt der Vorhang einfach offen.
+- Getestet von 320 px bis 1920 px Breite und im Querformat.
+
+---
+
 *(Hier weitere Punkte ergänzen, sobald wir etwas Spannendes lösen.)*

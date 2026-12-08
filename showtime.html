@@ -1,161 +1,142 @@
 <!DOCTYPE html>
 <html lang="de">
 
+<!-- =========================================================
+     IT'S SHOWTIME  (showtime.html)
+     Zuständig: Anna (Vorhang-Idee und Gestaltung)
+     Überarbeitet: Vorhang funktioniert jetzt auf allen Geräten
+
+     So funktioniert der Vorhang:
+     1. Der Bereich .showtime-scroll ist höher als der Bildschirm (Scrollstrecke).
+     2. Darin "klebt" die Bühne (position: sticky) und bleibt stehen.
+     3. Während man scrollt, rechnet showtime.js aus, wie weit man ist (0 bis 1)
+        und gibt die Zahl als --curtain-progress an das CSS.
+     4. Das CSS schiebt damit die Vorhänge zur Seite.
+     Danach geht es ganz normal mit den Infos weiter.
+
+     Tipp: Mit den Pfeilen links neben den Zeilennummern
+     kannst du jeden #region-Abschnitt ein- und ausklappen.
+     ========================================================= -->
+
+<!-- #region HEAD – unsichtbare Infos für Browser und Google -->
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">                                                    <!-- ⬅ Umlaute richtig anzeigen -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">   <!-- ⬅ wichtig fürs Handy -->
+    <title>It's Showtime – design kitchen</title>                             <!-- ⬅ Text im Browser-Tab -->
+    <meta name="description" content="Bühne frei bei der design kitchen 2027: Präsentiere deine Idee live vor Publikum.">   <!-- ⬅ Text bei Google -->
 
-    <title>It's Showtime – design kitchen</title>
-
-    <meta name="description"
-          content="Bühne frei bei der design kitchen 2027.">
-
-    <!-- Schriftart -->
+    <!-- ▼ Schrift Nunito von Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
-          rel="stylesheet">
+    <!-- ▼ CSS: erst das gemeinsame, dann das für diese Seite -->
+    <link rel="stylesheet" href="assets/css/style.css">      <!-- ⬅ gemeinsam für alle Seiten -->
+    <link rel="stylesheet" href="assets/css/showtime.css">   <!-- ⬅ nur für diese Seite -->
 
-    <!-- Gemeinsames CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
-
-    <!-- Showtime CSS -->
-    <link rel="stylesheet" href="assets/css/showtime.css">
-
-    <!-- Gemeinsamer Header und Footer -->
+    <!-- ▼ Header und Footer für alle Seiten (baut <dk-header> und <dk-footer>) -->
     <script src="assets/js/layout.js"></script>
 </head>
+<!-- #endregion -->
 
 <body>
 
-    <!-- HEADER -->
+    <!-- #region HEADER – kommt aus assets/js/layout.js -->
     <dk-header></dk-header>
+    <!-- #endregion -->
 
+
+    <!-- #region INHALT -->
     <main class="showtime-seite">
 
-        <!-- #region VORHANG ANIMATION -->
+        <!-- #region VORHANG – Scrollstrecke mit klebender Bühne -->
         <section class="showtime-scroll" id="showtime">
 
-            <div class="showtime-stage">
+            <div class="showtime-stage">   <!-- ⬅ klebt beim Scrollen fest (sticky) -->
 
-                <!-- BÜHNENINHALT -->
-                <div class="showtime-content">
+                <!-- ▼ Bühnenlicht: zwei schräge, halb durchsichtige Lichtkegel -->
+                <div class="spotlight spotlight-left" aria-hidden="true"></div>
+                <div class="spotlight spotlight-right" aria-hidden="true"></div>
 
-                    <div class="showtime-heading">
-
-                        <span class="showtime-label">
-                            Bühne frei
-                        </span>
-
-                        <h1>It's Showtime!</h1>
-
-                        <p>
-                            Du bist kreativ? Du suchst Partnerschaften?
-                            Ein neues Projekt? Hast einen ungewöhnlichen
-                            Gestaltungsansatz und frische Ideen?
-
-                            Dann her damit und ab auf die große Bühne!
-                            Präsentiere Dich Deinem Publikum.
-                        </p>
-
-                        <a href="anmelden.html"
-                           class="showtime-button">
-                            Jetzt mitmachen
-                        </a>
-
-                    </div>
-
-
-                    <!-- VIDEO / BILD -->
-                    <div class="showtime-media">
-
-                        <span class="showtime-label">
-                            Live auf YouTube
-                        </span>
-
-                        <img
-                            src="assets/img/fotos/dk_foto_showtime_web.jpg"
-                            alt="Person auf der Bühne vor Publikum">
-
-                    </div>
-
-
-                    <!-- SOCIAL MEDIA -->
-                    <div class="showtime-social">
-
-                        <div class="social-item">
-                            <span class="social-icon">▶</span>
-
-                            <div>
-                                <strong>YouTube</strong>
-                                <p>Livestream @designteam_muenchen</p>
-                            </div>
-                        </div>
-
-                        <div class="social-item">
-                            <span class="social-icon">♥</span>
-
-                            <div>
-                                <strong>Instagram</strong>
-                                <p>@designteam_muenchen</p>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- ZEITEN -->
-                    <p class="showtime-zeiten">
-                        Samstag 15–17 Uhr · Sonntag 15–16:30 Uhr
-                    </p>
-
+                <!-- ▼ Was hinter dem Vorhang steht (nur Überschrift, Text, Knopf, damit es auf jeden Bildschirm passt) -->
+                <div class="showtime-heading">
+                    <span class="showtime-label">Bühne frei</span>
+                    <h1>It's Showtime!</h1>
+                    <p>Du bist kreativ? Du suchst Partnerschaften? Ein neues Projekt? Hast einen ungewöhnlichen Gestaltungsansatz und frische Ideen? Dann her damit und ab auf die große Bühne! Präsentiere Dich Deinem Publikum.</p>
+                    <a href="anmelden.html" class="showtime-button">Jetzt mitmachen</a>
                 </div>
 
+                <!-- ▼ Vorhang links. aria-hidden = Screenreader ignorieren die Deko -->
+                <div class="curtain curtain-left" aria-hidden="true">
+                    <span class="curtain-tie"></span>   <!-- ⬅ gelbes Raffband -->
+                </div>
 
-                <!-- BÜHNENBELEUCHTUNG -->
-                <div class="spotlight spotlight-left"></div>
-                <div class="spotlight spotlight-right"></div>
-
-
-                <!-- VORHANG LINKS -->
-                <div class="curtain curtain-left"
-                     aria-hidden="true">
-                    <div class="curtain-folds"></div>
+                <!-- ▼ Vorhang rechts -->
+                <div class="curtain curtain-right" aria-hidden="true">
                     <span class="curtain-tie"></span>
                 </div>
 
+                <!-- ▼ Schild auf dem geschlossenen Vorhang. Verschwindet, sobald er aufgeht -->
+                <p class="curtain-hinweis" aria-hidden="true">
+                    <span>Scrollen</span>
+                    <span class="curtain-hinweis__pfeil">↓</span>
+                </p>
 
-                <!-- VORHANG RECHTS -->
-                <div class="curtain curtain-right"
-                     aria-hidden="true">
-                    <div class="curtain-folds"></div>
-                    <span class="curtain-tie"></span>
-                </div>
-
-
-                <!-- OBERER BÜHNENVORHANG -->
-                <div class="curtain-top"
-                     aria-hidden="true"></div>
-
-
-                <!-- UNTERE BÜHNENKANTE -->
-                <div class="stage-bottom"
-                     aria-hidden="true"></div>
+                <!-- ▼ Oberer Bühnenvorhang mit Bogenkante und untere Bühnenkante -->
+                <div class="curtain-top" aria-hidden="true"></div>
+                <div class="stage-bottom" aria-hidden="true"></div>
 
             </div>
+        </section>
+        <!-- #endregion -->
 
+
+        <!-- #region INFOS – nach dem Vorhang, ganz normal untereinander -->
+        <section class="showtime-infos">
+
+            <!-- ▼ Foto mit Schild -->
+            <div class="showtime-media">
+                <span class="showtime-label">Live auf YouTube</span>
+                <img src="assets/img/fotos/dk_foto_showtime_web.jpg" alt="Person auf der Bühne vor Publikum">
+            </div>
+
+            <!-- ▼ Zeiten als zwei Kärtchen -->
+            <div class="showtime-zeiten">
+                <p><strong>Samstag</strong> 15 bis 17 Uhr</p>
+                <p><strong>Sonntag</strong> 15 bis 16:30 Uhr</p>
+            </div>
+
+            <!-- ▼ Social Media -->
+            <div class="showtime-social">
+                <div class="social-item">
+                    <span class="social-icon" aria-hidden="true">▶</span>
+                    <div>
+                        <strong>YouTube</strong>
+                        <p>Livestream @designteam_muenchen</p>
+                    </div>
+                </div>
+                <div class="social-item">
+                    <span class="social-icon" aria-hidden="true">♥</span>
+                    <div>
+                        <strong>Instagram</strong>
+                        <p>@designteam_muenchen</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="anmelden.html" class="showtime-button">Jetzt mitmachen</a>
         </section>
         <!-- #endregion -->
 
     </main>
+    <!-- #endregion -->
 
-    <!-- GEMEINSAMER FOOTER -->
+
+    <!-- #region FOOTER – kommt aus assets/js/layout.js -->
     <dk-footer></dk-footer>
+    <!-- #endregion -->
 
     <script src="assets/js/main.js"></script>
-
-    <!-- JavaScript nur für Showtime -->
-    <script src="assets/js/showtime.js" defer></script>
-
+    <script src="assets/js/showtime.js" defer></script>   <!-- ⬅ nur für diese Seite: steuert den Vorhang -->
 </body>
 </html>
