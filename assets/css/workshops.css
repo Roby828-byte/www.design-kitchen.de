@@ -1,21 +1,148 @@
 /* =========================================================
    WORKSHOPS – CSS nur für workshops.html
-   Farben bitte über die Variablen aus style.css, z. B. var(--tomate)
+   Farben über die Variablen aus style.css, z. B. var(--tomate)
+   Regeln aus dem Stylescape: Konturen immer Kakao, harte
+   Schatten nach unten, Bilder leicht gedreht, Bogenkanten.
+   Seitenkopf, Label, heller Button, Sticker: siehe style.css
    ========================================================= */
 
 
-/* #region SEITENKOPF – Überschrift und Einleitung */
-
+/* #region ECKDATEN – drei Schilder, ragen in die Bogenkante hinein */
+.eckdaten {
+  position: relative;
+  z-index: 1;                            /* ⬅ liegt über dem blauen Kopf */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: -26px auto 0;                  /* ⬅ negativ = nach oben in den Kopf schieben */
+  padding: 0 24px;
+  list-style: none;                      /* ⬅ keine Aufzählungspunkte */
+}
+.eckdaten li {
+  padding: 8px 18px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 12px;
+  background: var(--butter);
+  box-shadow: var(--schatten-xs);
+  font: 800 17px/22px Nunito, sans-serif;
+}
 /* #endregion */
 
 
-/* #region INHALT – die Abschnitte dieser Seite */
+/* #region WORKSHOPS – drei große Karten */
+.workshops {
+  display: grid;
+  gap: 56px;                             /* ⬅ Abstand zwischen den Karten */
+  max-width: 1100px;
+  margin: 64px auto 0;
+  padding: 0 24px;
+}
 
+/* ▼ Eine Karte: Bild und Text nebeneinander (CSS Grid, 2 Spalten) */
+.workshop {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;      /* ⬅ Textspalte etwas breiter als das Bild */
+  align-items: center;
+  gap: 40px;
+  padding: 32px;
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: var(--radius-gross);
+  box-shadow: var(--schatten-l);
+}
+
+/* ▼ Jede zweite Karte spiegeln: Bild rechts */
+.workshop:nth-child(even) .workshop__bild { order: 2; }   /* ⬅ order = Reihenfolge im Grid */
+
+/* ▼ Kartenfarben */
+.workshop--butter { background: var(--butter); }
+.workshop--minze  { background: var(--minze); }
+.workshop--sahne  { background: var(--sahne); }
+
+/* ▼ Foto: Rahmen, Schatten, leicht gedreht. Beim Hovern gerade (Animationskonzept) */
+.workshop__bild {
+  width: 100%;
+  aspect-ratio: 1;                       /* ⬅ quadratisch */
+  object-fit: cover;                     /* ⬅ füllt das Quadrat, ohne zu verzerren */
+  border: var(--kontur-kraeftig) solid var(--kontur);
+  border-radius: var(--radius-gross);
+  box-shadow: var(--schatten-m);
+  transform: rotate(-3deg);
+  transition: transform .25s;
+}
+.workshop:nth-child(even) .workshop__bild { transform: rotate(3deg); }
+.workshop__bild:hover,
+.workshop:nth-child(even) .workshop__bild:hover {
+  transform: rotate(0) translateY(-6px); /* ⬅ richtet sich gerade aus und hebt sich an */
+}
+
+.workshop__text h2 { margin: 14px 0 6px; }
+.workshop__text p  { margin: 0 0 14px; }
+.workshop__leitung { font-weight: 800; }
+
+/* ▼ Kleine Zeit-Schilder */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 4px 12px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 12px;
+  background: var(--sahne);
+  box-shadow: var(--schatten-xs);
+  font: 800 16px/22px Nunito, sans-serif;
+}
+.workshop--sahne .tags li { background: var(--butter); }   /* ⬅ auf Sahne sonst unsichtbar */
+/* #endregion */
+
+
+/* #region AUFRUF – Kasten am Ende */
+.aufruf {
+  position: relative;
+  max-width: 720px;
+  margin: 80px auto 0;
+  padding: 40px 24px;
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: var(--radius-gross);
+  background: var(--blaubeere);
+  color: var(--sahne);
+  box-shadow: var(--schatten-l);
+  text-align: center;
+}
+.aufruf h2 { margin: 0 0 8px; }
+.aufruf p  { margin: 0 0 24px; }
+
+.aufruf__sticker {
+  position: absolute;
+  top: -48px;
+  right: -20px;
+  width: 110px;
+  transform: rotate(14deg);
+}
+
+.aufruf__knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
 /* #endregion */
 
 
 /* #region HANDY – Anpassungen für kleine Bildschirme */
 @media (max-width: 768px) {
 
+  /* ▼ Karten: Bild über dem Text statt daneben */
+  .workshops { gap: 40px; padding: 0 16px; }
+  .workshop  { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+  .workshop:nth-child(even) .workshop__bild { order: 0; }   /* ⬅ auch hier Bild zuerst */
+
+  .aufruf { margin: 64px 16px 0; }
+  .aufruf__sticker { width: 72px; top: -36px; right: -8px; }
 }
 /* #endregion */

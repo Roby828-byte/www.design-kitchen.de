@@ -3,9 +3,12 @@
 
 <!-- =========================================================
      WORKSHOPS  (workshops.html)
-     Zuständig: (noch offen)
+     Zuständig: Robin
      Tipp: Mit den Pfeilen links neben den Zeilennummern
      kannst du jeden #region-Abschnitt ein- und ausklappen.
+
+     Texte: Titel, Leitung und Zeiten aus dem Designkonzept.
+     Die kurzen Beschreibungen sind von uns (frei änderbar).
      ========================================================= -->
 
 <!-- #region HEAD – unsichtbare Infos für Browser und Google -->
@@ -38,40 +41,94 @@
     <!-- #region INHALT – hier wird gearbeitet -->
     <main>
 
-        <!-- #region SEITENKOPF – Überschrift und Einleitung -->
+        <!-- #region SEITENKOPF – blaue Fläche mit Bogenkante, Überschrift und Stickern -->
         <section class="seitenkopf">
-            <h1>Workshops</h1>
-            <p>In Praxis-Workshops probierst du selbst aus, was du in den Vorträgen gehört hast.</p>
+
+            <p class="label">Hauptgang · 3 Kurse</p>                  <!-- ⬅ kleines dunkles Schild über der Überschrift -->
+            <h1 class="schriftzug">Hände an die Ideen!</h1>          <!-- ⬅ Schrift This Blog mit Kontur (aus style.css) -->
+            <p class="seitenkopf__text">In Praxis-Workshops probierst du selbst aus, was du in den Vorträgen gehört hast.</p>
+
+            <!-- ▼ Deko-Sticker. alt="" = rein dekorativ, Screenreader überspringen sie -->
+            <img class="sticker sticker--links" src="assets/img/sticker/dk_sticker_stift_web.svg" alt="">
+            <img class="sticker sticker--rechts" src="assets/img/sticker/dk_sticker_palette_web.svg" alt="">
+
         </section>
         <!-- #endregion -->
 
 
-        <!-- #region WORKSHOPS – 3 Karten -->
-        <section class="workshops">
-            <!-- ▼ Workshop: Schriften designen -->
-            <article class="workshop">
-                <img src="assets/img/fotos/dk_foto_workshop-schrift_web.jpg" alt="Workshop Schriften designen">
-                <h3>Schriften designen</h3>
-                <p>mit Carmen Draxler (@silberring)</p>
-                <p>Samstag und Sonntag, 13 bis 15 Uhr</p>
-                <a class="button" href="anmelden.html">Platz buchen</a>   <!-- ⬅ führt zur Anmeldung -->
+        <!-- #region ECKDATEN – drei Schilder: wann, wo, wie buchen -->
+        <ul class="eckdaten">
+            <li>Samstag und Sonntag, 13 bis 15 Uhr</li>
+            <li>Alte Kongresshalle München</li>
+            <li>Platz vorher buchen</li>
+        </ul>
+        <!-- #endregion -->
+
+
+        <!-- #region WORKSHOPS – 3 Karten, abwechselnd Bild links und rechts -->
+        <section class="workshops" aria-label="Alle Workshops">
+
+            <!-- ▼ Workshop 1: Schriften designen (Butter) -->
+            <article class="workshop workshop--butter" id="schrift">   <!-- ⬅ id = Sprungziel, z. B. workshops.html#schrift -->
+                <img class="workshop__bild" src="assets/img/fotos/dk_foto_workshop-schrift_web.jpg" alt="Hand schreibt mit einem Pinselstift Buchstaben auf Papier">
+                <div class="workshop__text">
+                    <p class="label">Workshop 1</p>
+                    <h2>Schriften designen</h2>
+                    <p class="workshop__leitung">mit Carmen Draxler (@silberring)</p>
+                    <p>Vom ersten Strich zum eigenen Buchstaben: Du skizzierst, probierst und gestaltest deine eigenen Lettern.</p>   <!-- ⬅ Text von uns -->
+                    <ul class="tags">
+                        <li>Sa 13–15 Uhr</li>
+                        <li>So 13–15 Uhr</li>
+                    </ul>
+                    <a class="button" href="anmelden.html">Platz buchen</a>
+                </div>
             </article>
-            <!-- ▼ Workshop: Illustrieren für die Duolingo-App -->
-            <article class="workshop">
-                <img src="assets/img/fotos/dk_foto_workshop-illustration_web.jpg" alt="Workshop Illustrieren für die Duolingo-App">
-                <h3>Illustrieren für die Duolingo-App</h3>
-                <p>mit Megan Baker, Illustratorin bei Duolingo</p>
-                <p>Samstag und Sonntag, 13 bis 15 Uhr</p>
-                <a class="button" href="anmelden.html">Platz buchen</a>   <!-- ⬅ führt zur Anmeldung -->
+
+            <!-- ▼ Workshop 2: Illustrieren für die Duolingo-App (Minze) -->
+            <article class="workshop workshop--minze" id="illustration">
+                <img class="workshop__bild" src="assets/img/fotos/dk_foto_workshop-illustration_web.jpg" alt="Hände zeichnen mit einem Stift auf einem Tablet">
+                <div class="workshop__text">
+                    <p class="label">Workshop 2</p>
+                    <h2>Illustrieren für die Duolingo-App</h2>
+                    <p class="workshop__leitung">mit Megan Baker, Illustratorin bei Duolingo</p>
+                    <p>Figuren, die man sofort mag: Du lernst, wie Illustrationen für eine App entstehen, und zeichnest selbst.</p>   <!-- ⬅ Text von uns -->
+                    <ul class="tags">
+                        <li>Sa 13–15 Uhr</li>
+                        <li>So 13–15 Uhr</li>
+                    </ul>
+                    <a class="button" href="anmelden.html">Platz buchen</a>
+                </div>
             </article>
-            <!-- ▼ Workshop: Logos prompten -->
-            <article class="workshop">
-                <img src="assets/img/fotos/dk_foto_workshop-logo_web.jpg" alt="Workshop Logos prompten">
-                <h3>Logos prompten</h3>
-                <p>mit exex, Branding- und Designagentur aus Wien</p>
-                <p>Samstag und Sonntag, 13 bis 15 Uhr</p>
-                <a class="button" href="anmelden.html">Platz buchen</a>   <!-- ⬅ führt zur Anmeldung -->
+
+            <!-- ▼ Workshop 3: Logos prompten (Sahne) -->
+            <article class="workshop workshop--sahne" id="logo">
+                <img class="workshop__bild" src="assets/img/fotos/dk_foto_workshop-logo_web.jpg" alt="Laptop und Skizzenbuch mit Logo-Entwürfen auf einem Schreibtisch">
+                <div class="workshop__text">
+                    <p class="label">Workshop 3</p>
+                    <h2>Logos prompten</h2>
+                    <p class="workshop__leitung">mit exex, Branding- und Designagentur aus Wien</p>
+                    <p>Mit KI zur Marke: Du schreibst Prompts, wertest die Ergebnisse aus und entwickelst daraus ein eigenes Logo.</p>   <!-- ⬅ Text von uns -->
+                    <ul class="tags">
+                        <li>Sa 13–15 Uhr</li>
+                        <li>So 13–15 Uhr</li>
+                    </ul>
+                    <a class="button" href="anmelden.html">Platz buchen</a>
+                </div>
             </article>
+
+        </section>
+        <!-- #endregion -->
+
+
+        <!-- #region AUFRUF – Kasten am Ende mit Weg zur Anmeldung und zum Programm -->
+        <section class="aufruf">
+            <img class="aufruf__sticker" src="assets/img/sticker/dk_sticker_ticket_web.svg" alt="">
+            <h2>Noch nicht dabei?</h2>
+            <p>Melde dich an und wähle deinen Workshop direkt dazu.</p>
+            <div class="aufruf__knoepfe">
+                <a class="button" href="anmelden.html">Jetzt anmelden</a>
+                <a class="button button--hell" href="programm.html">Zum Programm</a>
+            </div>
         </section>
         <!-- #endregion -->
 

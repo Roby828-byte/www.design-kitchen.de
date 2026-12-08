@@ -78,4 +78,23 @@ Erst wenn zwei Regeln gleich genau sind, gewinnt die, die **später** geladen wi
 
 ---
 
+## 6. Formular ohne Server, aber gut bedienbar
+
+**Problem:** Die Anmeldeseite soll wie ein echtes Formular aussehen und sich so anfühlen, verschicken muss sie aber nichts.
+
+**Lösung (nur HTML und CSS, kein JavaScript):**
+- **`<fieldset>` und `<legend>`** gliedern das Formular in vier Schritte.
+- **`<label for="…">`** gehört zu einem Feld. Klick auf den Text setzt den Cursor ins Feld, und Screenreader lesen die Beschriftung vor.
+- **`required`** und **`type="email"`**: Der Browser prüft selbst, ob ein Pflichtfeld leer ist oder das @ fehlt.
+- **Radio-Buttons als Karten:** Die runden Kreise sind unsichtbar, sichtbar ist nur die Karte. Mit `input:checked + span` färbt CSS die ausgewählte Karte dunkel, ganz ohne JavaScript.
+- **`:has()`**: `.option--karte:has(input:checked)` heißt „die Karte, in der ein angehakter Knopf steckt“. Ein ziemlich neuer CSS-Selektor.
+
+---
+
+## 7. Gemeinsame Bausteine statt doppeltem Code
+
+Seitenkopf mit Bogenkante, Label-Schild, heller Button und Deko-Sticker stehen **einmal** in `style.css`. Jede Seite mit `<section class="seitenkopf">` bekommt automatisch den blauen Kopf. Das ist dasselbe Prinzip wie bei den CSS-Variablen: einmal festlegen, überall benutzen.
+
+---
+
 *(Hier weitere Punkte ergänzen, sobald wir etwas Spannendes lösen.)*

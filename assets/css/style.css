@@ -118,6 +118,63 @@ h3 { font: 800 22px/28px Nunito, sans-serif; }       /* ⬅ H3 */
 /* #endregion */
 
 
+/* #region SEITENKOPF – blauer Kopf mit Bogenkante für alle Unterseiten */
+/* Benutzt von jeder Seite, die <section class="seitenkopf"> hat. */
+.seitenkopf {
+  position: relative;                    /* ⬅ damit Sticker sich hier ausrichten können */
+  padding: 56px 24px 96px;
+  background: var(--blaubeere);
+  color: var(--sahne);
+  text-align: center;
+  border-bottom: var(--kontur-kraeftig) solid var(--kontur);
+  border-radius: 0 0 50% 50% / 0 0 64px 64px;   /* ⬅ Bogenkante unten statt gerader Linie */
+  hyphens: auto;                         /* ⬅ lange Wörter wie "Datenschutzerklärung" trennen (geht dank lang="de") */
+  overflow-wrap: break-word;             /* ⬅ notfalls hart umbrechen, nie über den Rand */
+}
+.seitenkopf .schriftzug {
+  margin: 16px 0;
+  font-size: clamp(56px, 9vw, 104px);    /* ⬅ wächst mit der Bildschirmbreite, aber nicht unendlich */
+}
+.seitenkopf__text {
+  max-width: 560px;
+  margin: 0 auto;
+}
+/* #endregion */
+
+
+/* #region LABEL – kleines dunkles Schild, z. B. "Hauptgang · 3 Kurse" */
+.label {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--kakao);
+  color: var(--sahne);
+  font: 900 15px/18px Nunito, sans-serif;
+  letter-spacing: .08em;                 /* ⬅ 8 % Laufweite */
+  text-transform: uppercase;             /* ⬅ Versalien */
+}
+/* #endregion */
+
+
+/* #region STICKER – Deko-Sticker im Seitenkopf, leicht gedreht */
+.sticker {
+  position: absolute;
+  width: 120px;
+}
+.sticker--links  { left: 6%;  top: 40px;  transform: rotate(-12deg); }
+.sticker--rechts { right: 6%; top: 110px; transform: rotate(10deg); }
+/* #endregion */
+
+
+/* #region BUTTON HELL – Sahne statt Tomate, für den zweiten Knopf */
+.button--hell {
+  background: var(--sahne);
+  color: var(--text);
+}
+/* #endregion */
+
+
 /* #region HEADER – kommt aus assets/js/layout.js (<dk-header>) */
 
 /* ▼ Eigene Tags sind standardmäßig "inline" – wir machen sie zu Blöcken */
@@ -272,7 +329,7 @@ dk-header, dk-footer { display: block; }
 /* #endregion */
 
 
-/* #region HANDY – Header und Footer auf kleinen Bildschirmen (bis 768 px) */
+/* #region HANDY – gemeinsame Teile auf kleinen Bildschirmen (bis 768 px) */
 @media (max-width: 768px) {
 
   /* ▼ Header: etwas kompakter, damit Logo und Knopf in eine Zeile passen */
@@ -291,6 +348,12 @@ dk-header, dk-footer { display: block; }
   }
   /* ▼ Wenn der Knopf aria-expanded="true" hat, wird das Menü danach (~) sichtbar */
   .site-header__menueknopf[aria-expanded="true"] ~ .site-header__nav { display: flex; }
+
+  /* ▼ Seitenkopf und Sticker kleiner */
+  .seitenkopf { padding: 40px 16px 80px; border-radius: 0 0 50% 50% / 0 0 32px 32px; }
+  .sticker    { width: 64px; }
+  .sticker--links  { top: 16px; left: 4%; }
+  .sticker--rechts { top: auto; bottom: 8px; right: 6%; }   /* ⬅ unten in die Bogenkante, nicht auf den Text */
 
   /* ▼ Footer: Spalten untereinander */
   .site-footer__inhalt { grid-template-columns: 1fr; gap: 28px; }

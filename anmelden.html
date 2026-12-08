@@ -3,9 +3,12 @@
 
 <!-- =========================================================
      ANMELDEN  (anmelden.html)
-     Zuständig: (noch offen)
+     Zuständig: Robin
      Tipp: Mit den Pfeilen links neben den Zeilennummern
      kannst du jeden #region-Abschnitt ein- und ausklappen.
+
+     Das Formular ist nur Optik: Es verschickt nichts
+     (dafür bräuchte man einen Server).
      ========================================================= -->
 
 <!-- #region HEAD – unsichtbare Infos für Browser und Google -->
@@ -38,48 +41,124 @@
     <!-- #region INHALT – hier wird gearbeitet -->
     <main>
 
-        <!-- #region SEITENKOPF – Überschrift -->
+        <!-- #region SEITENKOPF – blaue Fläche mit Bogenkante (Styles in style.css) -->
         <section class="seitenkopf">
-            <h1>Anmelden</h1>
-            <p>Sichere dir deinen Platz für die design kitchen.</p>
+            <p class="label">Ticket sichern</p>
+            <h1 class="schriftzug">Anmelden</h1>
+            <p class="seitenkopf__text">Sichere dir deinen Platz für die design kitchen und wähle deinen Workshop gleich dazu.</p>
+
+            <img class="sticker sticker--links" src="assets/img/sticker/dk_sticker_ticket_web.svg" alt="">
+            <img class="sticker sticker--rechts" src="assets/img/sticker/dk_sticker_kochmuetze_web.svg" alt="">
         </section>
         <!-- #endregion -->
 
 
-        <!-- #region FORMULAR – nur Optik, verschickt noch nichts (dafür bräuchte man einen Server) -->
-        <section class="anmeldung">
-            <form>
+        <!-- #region BEREICH – links das Formular, rechts das Ticket mit den Eckdaten -->
+        <div class="anmeldung">
 
-                <label for="name">Name</label>                       <!-- ⬅ for="name" gehört zu id="name" -->
-                <input type="text" id="name" name="name" required>  <!-- ⬅ required = Pflichtfeld -->
+            <!-- #region FORMULAR – nur Optik, verschickt nichts -->
+            <form class="formular" action="#">   <!-- ⬅ action="#" = bleibt auf dieser Seite -->
 
-                <label for="email">E-Mail</label>
-                <input type="email" id="email" name="email" required>
+                <!-- ▼ Teil 1: Kontaktdaten. fieldset = Gruppe von Feldern, legend = ihre Überschrift -->
+                <fieldset>
+                    <legend>1. Wer bist du?</legend>
 
-                <label for="tag">Welcher Tag?</label>
-                <select id="tag" name="tag">                          <!-- ⬅ Aufklapp-Liste -->
-                    <option>Beide Tage</option>
-                    <option>Samstag, 13.3.2027</option>
-                    <option>Sonntag, 14.3.2027</option>
-                </select>
+                    <label for="name">Name</label>                       <!-- ⬅ for="name" gehört zu id="name" -->
+                    <input type="text" id="name" name="name" placeholder="Vorname Nachname" required>   <!-- ⬅ required = Pflichtfeld -->
 
-                <label for="workshop">Workshop</label>
-                <select id="workshop" name="workshop">
-                    <option>Kein Workshop</option>
-                    <option>Schriften designen</option>
-                    <option>Illustrieren für die Duolingo-App</option>
-                    <option>Logos prompten</option>
-                </select>
+                    <label for="email">E-Mail</label>
+                    <input type="email" id="email" name="email" placeholder="name@beispiel.de" required>   <!-- ⬅ type="email" prüft auf @ -->
+                </fieldset>
 
-                <label>
-                    <input type="checkbox" name="showtime">            <!-- ⬅ Häkchen -->
-                    Ich möchte bei It's Showtime auf die Bühne
+                <!-- ▼ Teil 2: Tag. Radio-Buttons = nur EINE Auswahl möglich (gleicher name) -->
+                <fieldset>
+                    <legend>2. Welcher Tag?</legend>
+                    <div class="auswahl auswahl--tage">
+                        <label class="option">
+                            <input type="radio" name="tag" value="beide" checked>   <!-- ⬅ checked = vorausgewählt -->
+                            <span>Beide Tage</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="tag" value="samstag">
+                            <span>Sa, 13.3.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="tag" value="sonntag">
+                            <span>So, 14.3.</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- ▼ Teil 3: Workshop, als Karten mit Bild -->
+                <fieldset>
+                    <legend>3. Welcher Workshop? <small>(13 bis 15 Uhr)</small></legend>
+                    <div class="auswahl auswahl--workshops">
+                        <label class="option option--karte">
+                            <input type="radio" name="workshop" value="schrift">
+                            <img src="assets/img/fotos/dk_foto_workshop-schrift_web.jpg" alt="">
+                            <span>Schriften designen</span>
+                        </label>
+                        <label class="option option--karte">
+                            <input type="radio" name="workshop" value="illustration">
+                            <img src="assets/img/fotos/dk_foto_workshop-illustration_web.jpg" alt="">
+                            <span>Illustrieren für die Duolingo-App</span>
+                        </label>
+                        <label class="option option--karte">
+                            <input type="radio" name="workshop" value="logo">
+                            <img src="assets/img/fotos/dk_foto_workshop-logo_web.jpg" alt="">
+                            <span>Logos prompten</span>
+                        </label>
+                        <label class="option option--karte">
+                            <input type="radio" name="workshop" value="keiner" checked>
+                            <img src="assets/img/sticker/dk_sticker_tasse_web.svg" alt="" class="option__sticker">
+                            <span>Kein Workshop</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- ▼ Teil 4: Showtime. Checkbox = an/aus, textarea = mehrzeiliges Textfeld -->
+                <fieldset>
+                    <legend>4. Auf die Bühne?</legend>
+                    <label class="haken">
+                        <input type="checkbox" name="showtime">
+                        <span>Ich möchte bei <strong>It's Showtime</strong> meine Idee präsentieren.</span>
+                    </label>
+                    <label for="idee">Deine Idee in ein, zwei Sätzen <small>(freiwillig)</small></label>
+                    <textarea id="idee" name="idee" rows="3" placeholder="Worum geht es bei deinem Projekt?"></textarea>
+                </fieldset>
+
+                <!-- ▼ Datenschutz und Absenden -->
+                <label class="haken">
+                    <input type="checkbox" name="datenschutz" required>
+                    <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen.</span>
                 </label>
 
-                <button class="button" type="submit">Anmelden</button>
+                <button class="button" type="submit">Verbindlich anmelden</button>
 
             </form>
-        </section>
+            <!-- #endregion -->
+
+
+            <!-- #region TICKET – Eckdaten als Karte daneben -->
+            <aside class="ticket">   <!-- ⬅ aside = Zusatzinfo neben dem Hauptinhalt -->
+                <img class="ticket__sticker" src="assets/img/sticker/dk_sticker_kalender_web.svg" alt="">
+                <p class="label">Dein Ticket</p>
+                <h2>design kitchen 2027</h2>
+
+                <dl class="ticket__daten">   <!-- ⬅ dl = Liste aus Begriff (dt) und Erklärung (dd) -->
+                    <dt>Wann</dt>
+                    <dd>13. bis 14. März 2027<br>9 bis 17 Uhr</dd>
+                    <dt>Wo</dt>
+                    <dd>Alte Kongresshalle München<br>Am Bavariapark 14, 80339 München</dd>
+                    <dt>Dabei</dt>
+                    <dd>6 Vorträge, 3 Workshops und It's Showtime</dd>
+                </dl>
+
+                <a class="button button--hell" href="programm.html">Programm ansehen</a>
+            </aside>
+            <!-- #endregion -->
+
+        </div>
         <!-- #endregion -->
 
     </main>

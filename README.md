@@ -9,7 +9,7 @@ Abgabe ca. **01.12.2026**.
 | Datei / Ordner | Inhalt |
 |---|---|
 | `index.html` | Die Startseite |
-| `assets/css/style.css` | Gemeinsames CSS: Farb-Variablen, Schrift, Button |
+| `assets/css/style.css` | Gemeinsames CSS: Farb-Variablen, Schrift, Button, Seitenkopf, Label, Sticker, Header, Footer |
 | `assets/fonts/` | Schrift This Blog |
 | `assets/img/logo/` | Logos von Eva (`logo-zeile.png` im Header, `logo-gross.png` im Footer und auf der Startseite) |
 | `assets/img/startseite/` | Bilder nur für die Startseite (von Eva) |
@@ -77,10 +77,10 @@ Jede Seite bindet **zwei** CSS-Dateien ein: `assets/css/style.css` (gemeinsam: F
 |---|---|---|---|
 | Startseite | `index.html` | `startseite.css` | Eva |
 | Vorträge | `vortraege.html` | `vortraege.css` |Anna |
-| Workshops | `workshops.html` | `workshops.css` | |
+| Workshops | `workshops.html` | `workshops.css` | Robin (fertig) |
 | Programm | `programm.html` | `programm.css` | |
 | Showtime | `showtime.html` | `showtime.css` | |
-| Anmelden | `anmelden.html` | `anmelden.css` | |
+| Anmelden | `anmelden.html` | `anmelden.css` | Robin (fertig) |
 | Impressum + Datenschutz | `impressum.html`, `datenschutz.html` | – | |
 | Header, Footer, `style.css` | alle Seiten | `style.css` | gemeinsam |
 

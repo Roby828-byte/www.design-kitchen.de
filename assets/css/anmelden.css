@@ -1,21 +1,221 @@
 /* =========================================================
    ANMELDEN – CSS nur für anmelden.html
-   Farben bitte über die Variablen aus style.css, z. B. var(--tomate)
+   Farben über die Variablen aus style.css, z. B. var(--tomate)
+   Seitenkopf, Label, heller Button, Sticker: siehe style.css
    ========================================================= */
 
 
-/* #region SEITENKOPF – Überschrift und Einleitung */
-
+/* #region BEREICH – Formular und Ticket nebeneinander */
+.anmeldung {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;      /* ⬅ Formular breiter als das Ticket */
+  align-items: start;                    /* ⬅ beide oben bündig */
+  gap: 40px;
+  max-width: 1100px;
+  margin: 64px auto 0;
+  padding: 0 24px;
+}
 /* #endregion */
 
 
-/* #region INHALT – die Abschnitte dieser Seite */
+/* #region FORMULAR – helle Karte mit Kontur und Schatten */
+.formular {
+  padding: 32px;
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: var(--radius-gross);
+  background: var(--sahne);
+  box-shadow: var(--schatten-l);
+}
 
+/* ▼ fieldset: Browser-Rahmen weg, nur Abstand nach unten */
+.formular fieldset {
+  margin: 0 0 32px;
+  padding: 0;
+  border: 0;
+}
+.formular legend {
+  margin-bottom: 12px;
+  font: 900 30px/36px Nunito, sans-serif;   /* ⬅ H2-Stil */
+}
+.formular small { font-weight: 600; font-size: 16px; }
+
+/* ▼ Beschriftung über den Feldern */
+.formular label[for] {
+  display: block;
+  margin: 16px 0 6px;
+  font: 800 17px/22px Nunito, sans-serif;
+}
+
+/* ▼ Eingabefelder (Suchfeld-Stil aus dem Stylescape) */
+.formular input[type="text"],
+.formular input[type="email"],
+.formular textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--text);
+  font: 400 18px/26px Nunito, sans-serif;
+  box-shadow: var(--schatten-xs);
+}
+.formular textarea { resize: vertical; }   /* ⬅ nur in der Höhe ziehbar */
+
+/* ▼ Fokus: wo man gerade tippt, wird gelb umrandet */
+.formular input:focus-visible,
+.formular textarea:focus-visible,
+.option input:focus-visible + span {
+  outline: 4px solid var(--butter);
+  outline-offset: 2px;
+}
+/* #endregion */
+
+
+/* #region AUSWAHL – Tage und Workshops als anklickbare Karten */
+.auswahl {
+  display: grid;
+  gap: 12px;
+}
+.auswahl--tage      { grid-template-columns: repeat(3, 1fr); }
+.auswahl--workshops { grid-template-columns: repeat(2, 1fr); }
+
+/* ▼ Die echten Radio-Kreise verstecken, aber für Tastatur und Screenreader behalten */
+.option input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* ▼ Die sichtbare "Karte" ist der span (bzw. das ganze label) */
+.option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.option span {
+  display: block;
+  padding: 12px 14px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--schatten-s);
+  font: 800 17px/22px Nunito, sans-serif;
+  text-align: center;
+  transition: transform .08s, box-shadow .08s, background .15s;
+}
+.option:hover span { background: var(--butter); }
+
+/* ▼ Ausgewählt: ":checked + span" = der span direkt NACH einem angehakten input */
+.option input:checked + span,
+.option input:checked ~ span {
+  background: var(--kakao);
+  color: var(--sahne);
+  transform: translateY(3px);            /* ⬅ wie ein gedrückter Knopf */
+  box-shadow: var(--schatten-xs);
+}
+
+/* ▼ Workshop-Karten: Bild oben, Name darunter */
+.option--karte {
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 18px;
+  overflow: hidden;                      /* ⬅ Bild bekommt die runden Ecken der Karte */
+  background: #fff;
+  box-shadow: var(--schatten-s);
+}
+.option--karte img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.option--karte .option__sticker {
+  object-fit: contain;
+  padding: 12px;
+  background: var(--minze);
+}
+.option--karte span {
+  border: 0;
+  border-top: var(--kontur-fein) solid var(--kontur);
+  border-radius: 0;
+  box-shadow: none;
+}
+.option--karte:has(input:checked) {     /* ⬅ :has() = "Karte, die einen angehakten input enthält" */
+  outline: 4px solid var(--tomate);
+  outline-offset: 2px;
+}
+/* #endregion */
+
+
+/* #region HAKEN – Checkboxen mit Text daneben */
+.haken {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 16px;
+  cursor: pointer;
+}
+.haken input {
+  flex: none;                            /* ⬅ Kästchen nicht zusammendrücken */
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  accent-color: var(--tomate);           /* ⬅ Farbe des Häkchens */
+}
+.haken a { color: var(--blaubeere); font-weight: 800; }
+
+.formular .button {
+  margin-top: 16px;
+  border: var(--kontur-normal) solid var(--kontur);
+  cursor: pointer;
+}
+/* #endregion */
+
+
+/* #region TICKET – Butter-Karte mit Eckdaten, bleibt beim Scrollen stehen */
+.ticket {
+  position: sticky;                      /* ⬅ bleibt sichtbar, während man das Formular ausfüllt */
+  top: 140px;                            /* ⬅ Abstand unter dem Header */
+  padding: 32px 28px;
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: var(--radius-gross);
+  background: var(--butter);
+  box-shadow: var(--schatten-l);
+  transform: rotate(1.5deg);             /* ⬅ leicht schräg wie ein echtes Ticket */
+}
+.ticket h2 { margin: 14px 0 20px; }
+
+.ticket__sticker {
+  position: absolute;
+  top: -40px;
+  right: -24px;
+  width: 96px;
+  transform: rotate(12deg);
+}
+
+.ticket__daten { margin: 0 0 28px; }
+.ticket__daten dt {
+  font: 900 15px/18px Nunito, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.ticket__daten dd {
+  margin: 4px 0 16px;
+  padding-bottom: 16px;
+  border-bottom: var(--kontur-fein) dashed var(--kontur);   /* ⬅ gestrichelt wie ein Abreiß-Ticket */
+  font: 700 18px/26px Nunito, sans-serif;
+}
+.ticket__daten dd:last-child { border-bottom: 0; padding-bottom: 0; }
 /* #endregion */
 
 
 /* #region HANDY – Anpassungen für kleine Bildschirme */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
 
+  /* ▼ Ticket über das Formular statt daneben */
+  .anmeldung { grid-template-columns: 1fr; padding: 0 16px; }
+  .ticket    { position: static; order: -1; transform: none; }   /* ⬅ order: -1 = nach vorne */
+  .formular  { padding: 20px; }
+
+  .auswahl--tage      { grid-template-columns: 1fr; }
+  .auswahl--workshops { grid-template-columns: 1fr; }
+  .ticket__sticker    { width: 72px; top: -30px; right: -6px; }
 }
 /* #endregion */
