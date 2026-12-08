@@ -74,6 +74,41 @@ Jeder Abschnitt im Code ist mit `#region … #endregion` markiert. In VS Code ka
 - `p` → nur ein Tag → schwach
 - `.site-footer p` → Klasse + Tag → stärker, gewinnt
 
+----
+### Vortragsseite – Anna
+
+- Sechs Speaker-Karten mit Portraitbildern und Biografien umgesetzt.
+- Flip-Effekt mit CSS: Karten drehen sich beim Hover um 180°.
+- Lange Beschreibungstexte sind auf der Rückseite scrollbar.
+- Responsive Design mit CSS Grid und Media Queries.
+- Gemeinsame style.css sowie Header und Footer eingebunden.
+- CSS-Fehler behoben und Darstellung lokal getestet.
+
+  ---
+
+  ### Programmseite – Gestaltung
+
+- Programmübersicht für beide Veranstaltungstage gestaltet.
+- Tagesauswahl mit anklickbaren Karten umgesetzt.
+- Programmpunkte mit Uhrzeiten und farbigen Karten dargestellt.
+- Design-Kitchen-Farbpalette, Rahmen und Schatten verwendet.
+- Responsive Design mit CSS Grid und Media Queries.
+- Gemeinsamen Header und Footer beibehalten.
+- CSS-Verknüpfung korrigiert und Darstellung lokal getestet.
+
+  ---
+  ### Showtime-Seite – Vorhanganimation
+
+- Showtime-Seite passend zum Design-Kitchen-Stil gestaltet.
+- Zweiteiligen Bühnenvorhang mit HTML und CSS umgesetzt.
+- Scrollgesteuerte Öffnung mit JavaScript programmiert.
+- Vorhangbewegung an die Scrollposition gekoppelt.
+- Scrollverhalten optimiert und Abschneiden der Inhalte behoben.
+- Responsive Gestaltung für verschiedene Bildschirmgrößen.
+- Gemeinsamen Header und Footer beibehalten.
+
+  ---
+
 Erst wenn zwei Regeln gleich genau sind, gewinnt die, die **später** geladen wird.
 
 ---

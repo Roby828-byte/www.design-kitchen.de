@@ -1,21 +1,440 @@
-/* =========================================================
-   VORTRÄGE – CSS nur für vortraege.html
-   Farben bitte über die Variablen aus style.css, z. B. var(--tomate)
-   ========================================================= */
+/* =========================================
+   DESIGN KITCHEN - VORTRAEGE
+   Zuständig: Anna
+   ========================================= */
 
 
-/* #region SEITENKOPF – Überschrift und Einleitung */
+/* GRUNDLAYOUT */
 
-/* #endregion */
+.vortraege-seite {
+    --sahne: #FFF4DF;
+    --blaubeere: #4A69B3;
+    --kakao: #4A3428;
+    --tomate: #E8604C;
+    --butter: #FFC857;
+    --minze: #8FC9A3;
+
+    background-color: var(--sahne);
+    color: var(--kakao);
+    font-family: "Nunito", sans-serif;
+}
+
+.vortraege-seite * {
+    box-sizing: border-box;
+}
 
 
-/* #region INHALT – die Abschnitte dieser Seite */
+/* SEITENKOPF */
 
-/* #endregion */
+.vortraege-seite .seitenkopf {
+    background-color: var(--blaubeere);
+    color: var(--sahne);
+    padding: 100px 24px 120px;
+    text-align: center;
+    border-bottom: 5px solid var(--kakao);
+    border-radius: 0 0 50% 50% / 0 0 8% 8%;
+}
+
+.vortraege-seite .seitenkopf-inhalt {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.vortraege-seite .eyebrow {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.vortraege-seite .seitenkopf h1 {
+    font-size: clamp(50px, 9vw, 110px);
+    line-height: 1.1;
+    font-weight: 900;
+    color: var(--sahne);
+    margin: 0 0 30px;
+    text-shadow: 5px 5px 0 var(--kakao);
+}
+
+.vortraege-seite .einleitung {
+    font-size: 22px;
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
 
 
-/* #region HANDY – Anpassungen für kleine Bildschirme */
-@media (max-width: 768px) {
+/* BUTTONS */
+
+.vortraege-seite .vortraege-button {
+    display: inline-block;
+    background-color: var(--tomate);
+    color: white;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: 900;
+    text-decoration: none;
+    border: 4px solid var(--kakao);
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--kakao);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.vortraege-seite .vortraege-button:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--kakao);
+}
+
+.vortraege-seite .vortraege-button:focus-visible {
+    outline: 3px solid var(--butter);
+    outline-offset: 5px;
+}
+
+
+/* REFERENTEN-BEREICH */
+
+.vortraege-seite .referenten {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 100px 30px;
+}
+
+.vortraege-seite .section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.vortraege-seite .section-heading h2 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.2;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.vortraege-seite .section-heading p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+/* KARTEN-RASTER */
+
+.vortraege-seite .referenten-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+}
+
+
+/* =========================================
+   FLIP CARDS
+   ========================================= */
+
+
+/* Äußerer Kartenbereich */
+
+.vortraege-seite .flip-card {
+    height: 480px;
+    min-width: 0;
+    perspective: 1000px;
+    position: relative;
+
+    border: 4px solid var(--kakao);
+    border-radius: 25px;
+
+    background-color: transparent;
+    box-shadow: 7px 7px 0 var(--kakao);
+}
+
+
+/* Innerer Bereich, der gedreht wird */
+
+.vortraege-seite .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+}
+
+
+/* Drehung beim Hover */
+
+.vortraege-seite .flip-card:hover .flip-card-inner,
+.vortraege-seite .flip-card:focus-within .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+
+/* Vorder- und Rückseite */
+
+.vortraege-seite .flip-card-front,
+.vortraege-seite .flip-card-back {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+
+/* =========================================
+   VORDERSEITE
+   ========================================= */
+
+.vortraege-seite .flip-card-front {
+    background-color: white;
+}
+
+.vortraege-seite .flip-card-front img {
+    display: block;
+    width: 100%;
+    height: 280px;
+
+    object-fit: cover;
+    border-bottom: 4px solid var(--kakao);
+}
+
+.vortraege-seite .referent-inhalt {
+    padding: 20px;
+}
+
+.vortraege-seite .referent-tag {
+    display: inline-block;
+
+    background-color: var(--butter);
+    color: var(--kakao);
+
+    padding: 7px 12px;
+    border: 2px solid var(--kakao);
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.vortraege-seite .flip-card-front h3 {
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 900;
+    margin: 0 0 10px;
+}
+
+.vortraege-seite .referent-name {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--blaubeere);
+    margin: 0 0 10px;
+}
+
+.vortraege-seite .flip-hinweis {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--tomate);
+    margin: 0;
+}
+
+
+/* =========================================
+   RÜCKSEITE
+   ========================================= */
+
+.vortraege-seite .flip-card-back {
+    background-color: var(--butter);
+    color: var(--kakao);
+
+    transform: rotateY(180deg);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 25px;
+}
+
+
+/* Überschriften */
+
+.vortraege-seite .flip-card-back h3 {
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 900;
+    margin: 0 0 8px;
+}
+
+.vortraege-seite .flip-card-back h4 {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 20px;
+}
+
+
+/* =========================================
+   SCROLLBAR UND TEXTE
+   ========================================= */
+
+.vortraege-seite .flip-text {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+
+    padding-right: 12px;
+}
+
+.vortraege-seite .flip-text p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 15px;
+}
+
+.vortraege-seite .flip-text a {
+    display: inline-block;
+
+    color: var(--kakao);
+    font-weight: 900;
+    text-decoration: underline;
+
+    margin-top: 10px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Scrollbar gestalten */
+
+.vortraege-seite .flip-text::-webkit-scrollbar {
+    width: 7px;
+}
+
+.vortraege-seite .flip-text::-webkit-scrollbar-track {
+    background-color: rgba(74, 52, 40, 0.1);
+    border-radius: 10px;
+}
+
+.vortraege-seite .flip-text::-webkit-scrollbar-thumb {
+    background-color: var(--kakao);
+    border-radius: 10px;
+}
+
+
+/* Tastaturbedienung */
+
+.vortraege-seite .flip-card:focus-visible {
+    outline: 3px solid var(--tomate);
+    outline-offset: 8px;
+}
+
+
+/* =========================================
+   ANMELDEBEREICH
+   ========================================= */
+
+.vortraege-seite .vortraege-cta {
+    background-color: var(--minze);
+    padding: 90px 24px;
+    text-align: center;
+    border-top: 5px solid var(--kakao);
+}
+
+.vortraege-seite .vortraege-cta h2 {
+    font-size: clamp(40px, 6vw, 65px);
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.vortraege-seite .vortraege-cta p {
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    .vortraege-seite .referenten-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vortraege-seite .referenten {
+        padding: 70px 25px;
+    }
 
 }
-/* #endregion */
+
+
+/* SMARTPHONE */
+
+@media (max-width: 600px) {
+
+    .vortraege-seite .seitenkopf {
+        padding: 70px 20px 90px;
+    }
+
+    .vortraege-seite .einleitung {
+        font-size: 18px;
+    }
+
+    .vortraege-seite .referenten-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vortraege-seite .referenten {
+        padding: 60px 20px;
+    }
+
+    .vortraege-seite .flip-card {
+        height: 480px;
+    }
+
+    .vortraege-seite .flip-card-front img {
+        height: 280px;
+    }
+
+    .vortraege-seite .flip-card-back {
+        padding: 20px;
+    }
+
+    .vortraege-seite .flip-text p {
+        font-size: 14px;
+    }
+
+    .vortraege-seite .vortraege-cta {
+        padding: 70px 20px;
+    }
+
+}
+
+
+/* Weniger Animation bei entsprechender Systemeinstellung */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vortraege-seite .flip-card-inner {
+        transition: none;
+    }
+
+}
+/* Mehr-erfahren-Hinweis ausblenden */
+
+.vortraege-seite .flip-hinweis {
+    display: none;
+}

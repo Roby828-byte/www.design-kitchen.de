@@ -1,118 +1,722 @@
 <!DOCTYPE html>
 <html lang="de">
 
-<!-- =========================================================
-     VORTRÄGE  (vortraege.html)
-     Zuständig: (noch offen)
-     Tipp: Mit den Pfeilen links neben den Zeilennummern
-     kannst du jeden #region-Abschnitt ein- und ausklappen.
-     ========================================================= -->
-
-<!-- #region HEAD – unsichtbare Infos für Browser und Google -->
 <head>
-    <meta charset="UTF-8">                                                    <!-- ⬅ Umlaute richtig anzeigen -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">   <!-- ⬅ wichtig fürs Handy -->
-    <title>Vorträge – design kitchen</title>                                  <!-- ⬅ Text im Browser-Tab -->
-    <meta name="description" content="Sechs Vorträge von führenden Designerinnen und Designern bei der design kitchen 2027.">                       <!-- ⬅ Text bei Google -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- ▼ Schrift Nunito von Google Fonts -->
+    <title>Vorträge – design kitchen</title>
+
+    <meta name="description"
+          content="Sechs inspirierende Vorträge von Designerinnen und Designern bei der design kitchen 2027 in München.">
+
+    <!-- Schriftart Nunito -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- ▼ CSS: erst das gemeinsame, dann das für diese Seite -->
-    <link rel="stylesheet" href="assets/css/style.css">   <!-- ⬅ gemeinsam für alle Seiten -->
-    <link rel="stylesheet" href="assets/css/vortraege.css">   <!-- ⬅ nur für diese Seite -->
-    <!-- ▼ Header und Footer für alle Seiten (baut <dk-header> und <dk-footer>) -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <!-- Gemeinsames CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- CSS für die Vortragsseite -->
+    <link rel="stylesheet" href="assets/css/vortraege.css">
+
+    <!-- Gemeinsamer Header und Footer -->
     <script src="assets/js/layout.js"></script>
 </head>
-<!-- #endregion -->
+
 
 <body>
 
-    <!-- #region HEADER – kommt aus assets/js/layout.js (dort EINMAL für alle Seiten ändern!) -->
+    <!-- #region HEADER -->
     <dk-header></dk-header>
     <!-- #endregion -->
 
 
-    <!-- #region INHALT – hier wird gearbeitet -->
-    <main>
+    <!-- #region HAUPTINHALT -->
+    <main class="vortraege-seite">
 
-        <!-- #region SEITENKOPF – Überschrift und Einleitung -->
+        <!-- #region SEITENKOPF -->
         <section class="seitenkopf">
-            <h1>Vorträge</h1>
-            <p>In inspirierenden Vorträgen teilen führende Designerinnen und Designer ihre persönlichen Erfahrungen.</p>
+
+            <div class="seitenkopf-inhalt">
+
+                <p class="eyebrow">DESIGN KITCHEN 2027</p>
+
+                <h1>Vorträge</h1>
+
+                <p class="einleitung">
+                    Neue Blickwinkel, spannende Geschichten und kreative
+                    Impulse von sechs Designpersönlichkeiten.
+                </p>
+
+                <a href="#sprecher" class="vortraege-button">
+                    Speaker entdecken ↓
+                </a>
+
+            </div>
+
         </section>
         <!-- #endregion -->
 
 
-        <!-- #region REFERENTEN – 6 Karten (Tag-Zuordnung ist eine Annahme aus dem Mockup) -->
-        <section class="referenten">
-            <!-- ▼ Charlotte Rohde -->
-            <article class="referent">
-                <img src="assets/img/fotos/dk_portrait_rohde_web.jpg" alt="Portrait von Charlotte Rohde">
-                <p class="referent-tag">Samstag, 10 bis 12 Uhr</p>
-                <h3>Serifbabe</h3>                                  <!-- ⬅ Titel des Vortrags -->
-                <p class="referent-name">Charlotte Rohde</p>
-                <p>Typografin, Künstlerin und Autorin, Berlin</p>
-                <!-- Längerer Text steht im Designkonzept in Figma -->
-            </article>
-            <!-- ▼ Chris Campe -->
-            <article class="referent">
-                <img src="assets/img/fotos/dk_portrait_campe_web.jpg" alt="Portrait von Chris Campe">
-                <p class="referent-tag">Samstag, 10 bis 12 Uhr</p>
-                <h3>All things letters</h3>                                  <!-- ⬅ Titel des Vortrags -->
-                <p class="referent-name">Chris Campe</p>
-                <p>Designerin und Autorin, Hamburg (Lettering)</p>
-                <!-- Längerer Text steht im Designkonzept in Figma -->
-            </article>
-            <!-- ▼ Christoph Niemann -->
-            <article class="referent">
-                <img src="assets/img/fotos/dk_portrait_niemann_web.jpg" alt="Portrait von Christoph Niemann">
-                <p class="referent-tag">Samstag, 10 bis 12 Uhr</p>
-                <h3>Abstract Sunday</h3>                                  <!-- ⬅ Titel des Vortrags -->
-                <p class="referent-name">Christoph Niemann</p>
-                <p>Illustrator, Berlin</p>
-                <!-- Längerer Text steht im Designkonzept in Figma -->
-            </article>
-            <!-- ▼ Stefan Sagmeister -->
-            <article class="referent">
-                <img src="assets/img/fotos/dk_portrait_sagmeister_web.jpg" alt="Portrait von Stefan Sagmeister">
-                <p class="referent-tag">Sonntag, 10 bis 12 Uhr</p>
-                <h3>Heute ist besser</h3>                                  <!-- ⬅ Titel des Vortrags -->
-                <p class="referent-name">Stefan Sagmeister</p>
-                <p>Grafikdesigner und Typograf, New York</p>
-                <!-- Längerer Text steht im Designkonzept in Figma -->
-            </article>
-            <!-- ▼ Paula Scher -->
-            <article class="referent">
-                <img src="assets/img/fotos/dk_portrait_scher_web.jpg" alt="Portrait von Paula Scher">
-                <p class="referent-tag">Sonntag, 10 bis 12 Uhr</p>
-                <h3>Type is image</h3>                                  <!-- ⬅ Titel des Vortrags -->
-                <p class="referent-name">Paula Scher</p>
-                <p>Grafikdesignerin, Pentagram New York</p>
-                <!-- Längerer Text steht im Designkonzept in Figma -->
-            </article>
-            <!-- ▼ Marvin Kren -->
-            <article class="referent">
-                <img src="assets/img/fotos/dk_portrait_kren_web.jpg" alt="Portrait von Marvin Kren">
-                <p class="referent-tag">Sonntag, 10 bis 12 Uhr</p>
-                <h3>Filmmeister</h3>                                  <!-- ⬅ Titel des Vortrags -->
-                <p class="referent-name">Marvin Kren</p>
-                <p>Regisseur, Wien (4 Blocks, Freud)</p>
-                <!-- Längerer Text steht im Designkonzept in Figma -->
-            </article>
+        <!-- #region REFERENTEN -->
+        <section class="referenten" id="sprecher">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">MEET THE SPEAKERS</p>
+
+                <h2>Die Köpfe hinter den Ideen</h2>
+
+                <p>
+                    Sechs kreative Persönlichkeiten teilen ihre
+                    Erfahrungen, Ideen und Inspirationen.
+                </p>
+
+            </div>
+
+
+            <!-- #region SPEAKER GRID -->
+            <div class="referenten-grid">
+
+
+                <!-- =====================================
+                     SPEAKER 1 - CHARLOTTE ROHDE
+                     ===================================== -->
+
+                <article class="referent flip-card" tabindex="0">
+
+                    <div class="flip-card-inner">
+
+                        <!-- Vorderseite -->
+                        <div class="flip-card-front">
+
+                            <img src="assets/img/fotos/dk_portrait_rohde_web.jpg"
+                                 alt="Portrait von Charlotte Rohde">
+
+                            <div class="referent-inhalt">
+
+                                <span class="referent-tag">
+                                    13. März 2027
+                                </span>
+
+                                <h3>Serifbabe</h3>
+
+                                <p class="referent-name">
+                                    Charlotte Rohde
+                                </p>
+
+                                <p class="flip-hinweis">
+                                    Mehr erfahren ↻
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Rückseite -->
+                        <div class="flip-card-back">
+
+                            <h3>Serifbabe</h3>
+                            <h4>Charlotte Rohde</h4>
+
+                            <div class="flip-text">
+
+                                <p>
+                                    Charlotte Rohde (geb. 1992 in Aachen,
+                                    lebt und arbeitet in Berlin) ist eine
+                                    der stilprägenden Gestalterinnen
+                                    ihrer Generation.
+                                </p>
+
+                                <p>
+                                    Als Künstlerin, Typografin und Autorin
+                                    untersucht sie, wie Schrift als
+                                    Schnittstelle zwischen image und
+                                    language feministische Diskurse in
+                                    unseren Gesellschaften formt.
+                                </p>
+
+                                <p>
+                                    Überlegungen zu Popkultur, Macht und
+                                    Hyperfeminität, die Überzeichnung
+                                    von Weiblichkeit, verknüpfen ihre
+                                    multidisziplinären, aber stets
+                                    sprachbasierten Arbeiten.
+                                </p>
+
+                                <p>
+                                    Derzeit ist sie als
+                                    Vertretungsprofessorin für Typografie
+                                    und Schriftgestaltung an der
+                                    Bauhaus-Universität Weimar
+                                    (2022–2024) tätig.
+                                </p>
+
+                                <a href="https://www.instagram.com/charlotte__rohde/?hl=de"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Mehr über Charlotte Rohde ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- =====================================
+                     SPEAKER 2 - CHRIS CAMPE
+                     ===================================== -->
+
+                <article class="referent flip-card" tabindex="0">
+
+                    <div class="flip-card-inner">
+
+                        <!-- Vorderseite -->
+                        <div class="flip-card-front">
+
+                            <img src="assets/img/fotos/dk_portrait_campe_web.jpg"
+                                 alt="Portrait von Chris Campe">
+
+                            <div class="referent-inhalt">
+
+                                <span class="referent-tag">
+                                    13. März 2027
+                                </span>
+
+                                <h3>All things letters</h3>
+
+                                <p class="referent-name">
+                                    Chris Campe
+                                </p>
+
+                                <p class="flip-hinweis">
+                                    Mehr erfahren ↻
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Rückseite -->
+                        <div class="flip-card-back">
+
+                            <h3>All things letters</h3>
+                            <h4>Chris Campe</h4>
+
+                            <div class="flip-text">
+
+                                <p>
+                                    Chris Campe (geb. 1979 in Walsrode)
+                                    ist Designerin und Autorin in Hamburg.
+                                    Sie arbeitet an der Schnittstelle
+                                    von Text und Bild sowie Kunst und
+                                    Design und entwickelt Ideen mit Schrift.
+                                </p>
+
+                                <p>
+                                    In ihren freien Arbeiten mit
+                                    experimentellem Lettering lotet sie
+                                    die Grenzen von Schriftkonventionen aus.
+                                </p>
+
+                                <p>
+                                    Nach einer Ausbildung zur Buchhändlerin
+                                    studierte Chris Campe Illustration
+                                    an der Hochschule für Angewandte
+                                    Wissenschaften Hamburg (HAW) und an
+                                    der École nationale supérieure des
+                                    Arts Décoratifs (EnsAD) in Paris,
+                                    anschließend als Fulbright-Stipendiatin
+                                    Visual and Critical Studies an der
+                                    School of the Art Institute of Chicago.
+                                </p>
+
+                                <p>
+                                    Nach ihrem Masterabschluss arbeitet
+                                    sie als freie Grafikerin in Unternehmen
+                                    und Verlagen.
+                                </p>
+
+                                <p>
+                                    Seit 2014 spezialisiert sie sich mit
+                                    ihrem eigenen Büro All Things Letters
+                                    auf Lettering, Schriftgestaltung und
+                                    die Ausdrucksmöglichkeiten von Schrift.
+                                </p>
+
+                                <a href="https://de.wikipedia.org/wiki/Chris_Campe"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Mehr über Chris Campe ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- =====================================
+                     SPEAKER 3 - CHRISTOPH NIEMANN
+                     ===================================== -->
+
+                <article class="referent flip-card" tabindex="0">
+
+                    <div class="flip-card-inner">
+
+                        <!-- Vorderseite -->
+                        <div class="flip-card-front">
+
+                            <img src="assets/img/fotos/dk_portrait_niemann_web.jpg"
+                                 alt="Portrait von Christoph Niemann">
+
+                            <div class="referent-inhalt">
+
+                                <span class="referent-tag">
+                                    13. März 2027
+                                </span>
+
+                                <h3>Abstract Sunday</h3>
+
+                                <p class="referent-name">
+                                    Christoph Niemann
+                                </p>
+
+                                <p class="flip-hinweis">
+                                    Mehr erfahren ↻
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Rückseite -->
+                        <div class="flip-card-back">
+
+                            <h3>Abstract Sunday</h3>
+                            <h4>Christoph Niemann</h4>
+
+                            <div class="flip-text">
+
+                                <p>
+                                    Christoph Niemann (geb. 1970 in
+                                    Waiblingen) ist ein deutscher
+                                    Illustrator, Grafiker und
+                                    (Mit-)Autor verschiedener Bücher.
+                                </p>
+
+                                <p>
+                                    Niemann ist in Ludwigsburg aufgewachsen.
+                                    Er studierte an der Staatlichen Akademie
+                                    der Bildenden Künste Stuttgart bei
+                                    Heinz Edelmann.
+                                </p>
+
+                                <p>
+                                    Im Jahr 1997 zog Niemann nach
+                                    New York City. Elf Jahre später
+                                    kehrte er mit Lisa Zeitz und drei
+                                    Söhnen nach Deutschland zurück und
+                                    lebt seither in Berlin.
+                                </p>
+
+                                <p>
+                                    Seine Arbeiten erschienen unter anderem
+                                    auf den Titelseiten von The New Yorker,
+                                    Atlantic Monthly, The New York Times
+                                    Magazine und American Illustration.
+                                </p>
+
+                                <p>
+                                    Seit 2008 schreibt und illustriert
+                                    Niemann den Blog der New York Times
+                                    Abstract City, der seit 2011 vom
+                                    New York Times Magazine unter dem
+                                    Titel Abstract Sunday verwaltet wird.
+                                </p>
+
+                                <a href="https://de.wikipedia.org/wiki/Christoph_Niemann_(Illustrator)"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Mehr über Christoph Niemann ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- =====================================
+                     SPEAKER 4 - STEFAN SAGMEISTER
+                     ===================================== -->
+
+                <article class="referent flip-card" tabindex="0">
+
+                    <div class="flip-card-inner">
+
+                        <!-- Vorderseite -->
+                        <div class="flip-card-front">
+
+                            <img src="assets/img/fotos/dk_portrait_sagmeister_web.jpg"
+                                 alt="Portrait von Stefan Sagmeister">
+
+                            <div class="referent-inhalt">
+
+                                <span class="referent-tag">
+                                    14. März 2027
+                                </span>
+
+                                <h3>Heute ist besser</h3>
+
+                                <p class="referent-name">
+                                    Stefan Sagmeister
+                                </p>
+
+                                <p class="flip-hinweis">
+                                    Mehr erfahren ↻
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Rückseite -->
+                        <div class="flip-card-back">
+
+                            <h3>Heute ist besser</h3>
+                            <h4>Stefan Sagmeister</h4>
+
+                            <div class="flip-text">
+
+                                <p>
+                                    Stefan Sagmeister (geb. 1962 in
+                                    Bregenz, lebt und arbeitet in
+                                    New York City) ist ein österreichischer
+                                    Grafikdesigner und Typograf.
+                                    Er gilt als Philosoph unter den Designern.
+                                </p>
+
+                                <p>
+                                    Als Produkt- und Grafikdesigner hat
+                                    sich Stefan Sagmeister bis an die
+                                    Spitze gearbeitet, indem er Typografie
+                                    und Bildsprache in frischer,
+                                    einzigartiger und manchmal sogar
+                                    provozierender Art und Weise
+                                    zerschmettert hat.
+                                </p>
+
+                                <p>
+                                    Seit 2012 leiten Stefan Sagmeister
+                                    und Jessica Walsh ihre New Yorker
+                                    Agentur Sagmeister &amp; Walsh.
+                                </p>
+
+                                <p>
+                                    Neben der Arbeit für Kunden auf der
+                                    ganzen Welt entwarf er Albumcover
+                                    für zahlreiche Bands wie
+                                    The Rolling Stones, Lou Reed
+                                    und Aerosmith.
+                                </p>
+
+                                <p>
+                                    Er gewann zweimal den Grammy,
+                                    schrieb mehrere Bücher und kuratierte
+                                    Kunstausstellungen von Zürich
+                                    bis Philadelphia.
+                                </p>
+
+                                <a href="https://de.wikipedia.org/wiki/Stefan_Sagmeister"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Mehr über Stefan Sagmeister ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- =====================================
+                     SPEAKER 5 - PAULA SCHER
+                     ===================================== -->
+
+                <article class="referent flip-card" tabindex="0">
+
+                    <div class="flip-card-inner">
+
+                        <!-- Vorderseite -->
+                        <div class="flip-card-front">
+
+                            <img src="assets/img/fotos/dk_portrait_scher_web.jpg"
+                                 alt="Portrait von Paula Scher">
+
+                            <div class="referent-inhalt">
+
+                                <span class="referent-tag">
+                                    14. März 2027
+                                </span>
+
+                                <h3>Type is image</h3>
+
+                                <p class="referent-name">
+                                    Paula Scher
+                                </p>
+
+                                <p class="flip-hinweis">
+                                    Mehr erfahren ↻
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Rückseite -->
+                        <div class="flip-card-back">
+
+                            <h3>Type is image</h3>
+                            <h4>Paula Scher</h4>
+
+                            <div class="flip-text">
+
+                                <p>
+                                    Paula Scher (geb. 1948 in
+                                    Washington, D.C.) ist eine
+                                    US-amerikanische Grafikdesignerin,
+                                    Malerin und Kunsterzieherin.
+                                </p>
+
+                                <p>
+                                    Sie ist seit 1991 die erste weibliche
+                                    Direktorin des New Yorker Büros
+                                    der Designberatung Pentagram.
+                                </p>
+
+                                <p>
+                                    Scher studierte an der Tyler School
+                                    of Art in Elkins Park, Pennsylvania,
+                                    und erhielt 1970 den Bachelor of Arts.
+                                    Sie zog nach New York City und nahm
+                                    ihre erste Anstellung als Layouterin
+                                    für die Random Houses
+                                    Kinderbuchabteilung an.
+                                </p>
+
+                                <p>
+                                    Ab 1972 arbeitete sie für acht Jahre
+                                    bei CBS Records und entwarf legendäre
+                                    Albumcover-Designs.
+                                    1991 wurde sie in New York die erste
+                                    Direktorin bei Pentagram.
+                                </p>
+
+                                <p>
+                                    Ihre Arbeiten werden im New Yorker
+                                    MoMA, im Museum für Gestaltung und
+                                    in der Library of Congress in
+                                    Washington, DC, gezeigt.
+                                </p>
+
+                                <p>
+                                    Sie designte unter anderem für das
+                                    Public Theatre, das MoMA, das
+                                    New York City Ballet und die
+                                    Metropolitan Opera.
+                                </p>
+
+                                <p>
+                                    Neben ihrer Arbeit als Designerin
+                                    malt und zeichnet Scher seit den
+                                    frühen 1990er Jahren Karten.
+                                    Mit diesen Werken, die als Kunstwerke
+                                    kartografisch nicht korrekt sind und
+                                    zusätzlich oft wie Infografiken
+                                    Themen aus dem Tagesgeschehen
+                                    aufgreifen, drückt sie ihre subjektive
+                                    Sicht auf die Welt aus.
+                                </p>
+
+                                <a href="https://de.wikipedia.org/wiki/Paula_Scher"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Mehr über Paula Scher ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- =====================================
+                     SPEAKER 6 - MARVIN KREN
+                     ===================================== -->
+
+                <article class="referent flip-card" tabindex="0">
+
+                    <div class="flip-card-inner">
+
+                        <!-- Vorderseite -->
+                        <div class="flip-card-front">
+
+                            <img src="assets/img/fotos/dk_portrait_kren_web.jpg"
+                                 alt="Portrait von Marvin Kren">
+
+                            <div class="referent-inhalt">
+
+                                <span class="referent-tag">
+                                    14. März 2027
+                                </span>
+
+                                <h3>Filmmeister</h3>
+
+                                <p class="referent-name">
+                                    Marvin Kren
+                                </p>
+
+                                <p class="flip-hinweis">
+                                    Mehr erfahren ↻
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Rückseite -->
+                        <div class="flip-card-back">
+
+                            <h3>Filmmeister</h3>
+                            <h4>Marvin Kren</h4>
+
+                            <div class="flip-text">
+
+                                <p>
+                                    Marvin Kren (geb. 1980 in Wien)
+                                    ist ein österreichischer Regisseur.
+                                    Er studierte Regie an der Hamburg
+                                    Media School und arbeitet seit 2000
+                                    in Kamera, Regie und Schauspiel.
+                                </p>
+
+                                <p>
+                                    Sein Abschlussfilm SCHAUTAG gewann
+                                    2009 den Max Ophüls Kurzfilmpreis,
+                                    2010 folgte RAMMBOCK, der ihm auch
+                                    den Max Ophüls und den Filmpreis
+                                    der Wiener Welt einbrachte.
+                                </p>
+
+                                <p>
+                                    Sein Horrorfilm BLUTGLETSCHER wurde
+                                    auf der TIFF 2012 uraufgeführt.
+                                </p>
+
+                                <p>
+                                    Nach der Regie von Tatort-Episoden
+                                    und dem preisgekrönten BERLIN-Einspiel
+                                    leitete er 2016 die erste Staffel
+                                    von 4 BLOCKS und gewann mit den
+                                    Grimme und den Deutschen Fernsehpreis
+                                    für die beste Regie.
+                                </p>
+
+                                <p>
+                                    2019 schuf Marvin die Netflix/ORF-Serie
+                                    FREUD, die die beste Regie bei den
+                                    New Yorker TV- und Filmpreisen gewann.
+                                </p>
+
+                                <p>
+                                    Später führte er Regie bei
+                                    DER WEISSE KOBOLD, das einen Romy
+                                    für den besten TV-Film gewann,
+                                    und arbeitet derzeit an der
+                                    Netflix-Serie CROOKS.
+                                </p>
+
+                                <a href="https://de.wikipedia.org/wiki/Marvin_Kren"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Mehr über Marvin Kren ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+            <!-- #endregion SPEAKER GRID -->
+
+        </section>
+        <!-- #endregion REFERENTEN -->
+
+
+        <!-- #region ANMELDUNG -->
+        <section class="vortraege-cta">
+
+            <h2>Sei dabei!</h2>
+
+            <p>
+                Zwei Tage voller Kreativität, Inspiration
+                und neuer Perspektiven.
+            </p>
+
+            <a href="anmelden.html" class="vortraege-button">
+                Jetzt anmelden
+            </a>
+
         </section>
         <!-- #endregion -->
 
     </main>
-    <!-- #endregion -->
+    <!-- #endregion HAUPTINHALT -->
 
 
-    <!-- #region FOOTER – kommt aus assets/js/layout.js (dort EINMAL für alle Seiten ändern!) -->
+    <!-- #region FOOTER -->
     <dk-footer></dk-footer>
     <!-- #endregion -->
 
-    <script src="assets/js/main.js"></script>   <!-- ⬅ JavaScript immer ganz unten laden -->
+    <!-- Gemeinsames JavaScript -->
+    <script src="assets/js/main.js"></script>
+
 </body>
 </html>

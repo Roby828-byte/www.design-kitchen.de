@@ -3,19 +3,445 @@
    Farben bitte über die Variablen aus style.css, z. B. var(--tomate)
    ========================================================= */
 
-
-/* #region SEITENKOPF – Überschrift und Einleitung */
-
-/* #endregion */
-
-
-/* #region INHALT – die Abschnitte dieser Seite */
-
-/* #endregion */
+/* =========================================
+   DESIGN KITCHEN - PROGRAMM
+   ========================================= */
 
 
-/* #region HANDY – Anpassungen für kleine Bildschirme */
-@media (max-width: 768px) {
+/* GRUNDLAYOUT */
+
+.programm-seite {
+    --sahne: #FFF4DF;
+    --blaubeere: #4A69B3;
+    --kakao: #4A3428;
+    --tomate: #E8604C;
+    --butter: #FFC857;
+    --minze: #8FC9A3;
+
+    background-color: var(--sahne);
+    color: var(--kakao);
+    font-family: "Nunito", sans-serif;
+}
+
+.programm-seite * {
+    box-sizing: border-box;
+}
+
+.programm-seite html {
+    scroll-behavior: smooth;
+}
+
+
+/* =========================================
+   SEITENKOPF
+   ========================================= */
+
+.programm-hero {
+    background-color: var(--blaubeere);
+    color: var(--sahne);
+
+    text-align: center;
+    padding: 100px 25px 110px;
+
+    border-bottom: 5px solid var(--kakao);
+    border-radius: 0 0 50% 50% / 0 0 8% 8%;
+}
+
+.programm-eyebrow {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.programm-hero h1 {
+    font-size: clamp(48px, 8vw, 95px);
+    line-height: 1.1;
+    font-weight: 900;
+
+    color: var(--sahne);
+    text-shadow: 5px 5px 0 var(--kakao);
+
+    margin: 25px 0;
+}
+
+.programm-einleitung {
+    font-size: 22px;
+    line-height: 1.6;
+
+    max-width: 700px;
+    margin: 0 auto 25px;
+}
+
+.programm-ort {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   PROGRAMM-INHALT
+   ========================================= */
+
+.programm-inhalt {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 90px 25px;
+}
+
+.programm-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.programm-heading h2 {
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1.2;
+    font-weight: 900;
+    margin: 15px 0;
+}
+
+.programm-heading > p:last-child {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   TAGESAUSWAHL
+   ========================================= */
+
+.programm-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+
+    margin-bottom: 70px;
+}
+
+.programm-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 25px;
+
+    background-color: var(--butter);
+    color: var(--kakao);
+
+    border: 4px solid var(--kakao);
+    border-radius: 22px;
+
+    box-shadow: 6px 6px 0 var(--kakao);
+
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.programm-tab:nth-child(2) {
+    background-color: var(--minze);
+}
+
+.programm-tab span {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.programm-tab strong {
+    font-size: 30px;
+    font-weight: 900;
+    margin: 8px 0;
+}
+
+.programm-tab small {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.programm-tab:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 var(--kakao);
+}
+
+
+/* =========================================
+   PROGRAMMTAGE
+   ========================================= */
+
+.programm-tag {
+    margin-bottom: 80px;
+    scroll-margin-top: 100px;
+}
+
+.programm-tag-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background-color: var(--blaubeere);
+    color: white;
+
+    padding: 25px 35px;
+
+    border: 4px solid var(--kakao);
+    border-radius: 25px;
+
+    box-shadow: 6px 6px 0 var(--kakao);
+
+    margin-bottom: 35px;
+}
+
+.programm-tag-header p {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 0 0 10px;
+}
+
+.programm-tag-header h2 {
+    font-size: 35px;
+    line-height: 1.2;
+    font-weight: 900;
+    color: white;
+    margin: 0;
+}
+
+.programm-uhrzeit {
+    background-color: var(--butter);
+    color: var(--kakao);
+
+    padding: 10px 15px;
+
+    border: 3px solid var(--kakao);
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   PROGRAMMZEILEN
+   ========================================= */
+
+.programm-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.programm-punkt {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) 35px;
+    align-items: center;
+    gap: 20px;
+
+    padding: 18px 25px;
+
+    background-color: white;
+
+    border: 3px solid var(--kakao);
+    border-radius: 15px;
+
+    box-shadow: 4px 4px 0 var(--kakao);
+
+    transition: transform 0.2s;
+}
+
+.programm-punkt:hover {
+    transform: translateY(-3px);
+}
+
+.programm-punkt .zeit {
+    display: inline-block;
+
+    background-color: var(--sahne);
+
+    padding: 8px 12px;
+
+    border: 2px solid var(--kakao);
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 900;
+    text-align: center;
+}
+
+.programm-punkt .aktivitaet {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.programm-symbol {
+    font-size: 24px;
+    font-weight: 900;
+    text-align: center;
+}
+
+
+/* =========================================
+   FARBIGE PROGRAMMPUNKTE
+   ========================================= */
+
+.programm-punkt.highlight-gelb {
+    background-color: var(--butter);
+}
+
+.programm-punkt.highlight-minze {
+    background-color: var(--minze);
+}
+
+.programm-punkt.highlight-rot {
+    background-color: var(--tomate);
+    color: white;
+}
+
+.programm-punkt.highlight-rot .zeit {
+    color: var(--kakao);
+}
+
+
+/* =========================================
+   ANMELDEBEREICH
+   ========================================= */
+
+.programm-abschluss {
+    background-color: var(--minze);
+
+    text-align: center;
+    padding: 60px 25px;
+
+    border: 4px solid var(--kakao);
+    border-radius: 30px;
+
+    box-shadow: 7px 7px 0 var(--kakao);
+}
+
+.programm-abschluss h2 {
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 900;
+    margin: 0 0 15px;
+}
+
+.programm-abschluss p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.programm-button {
+    display: inline-block;
+
+    background-color: var(--tomate);
+    color: white;
+
+    padding: 15px 30px;
+
+    border: 4px solid var(--kakao);
+    border-radius: 15px;
+
+    box-shadow: 5px 5px 0 var(--kakao);
+
+    font-size: 18px;
+    font-weight: 900;
+    text-decoration: none;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.programm-button:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--kakao);
+}
+
+.programm-seite a:focus-visible {
+    outline: 3px solid var(--tomate);
+    outline-offset: 5px;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .programm-punkt {
+        grid-template-columns: 130px minmax(0, 1fr) 30px;
+        gap: 12px;
+    }
+
+    .programm-inhalt {
+        padding: 70px 20px;
+    }
 
 }
-/* #endregion */
+
+
+/* =========================================
+   RESPONSIVE - SMARTPHONE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .programm-hero {
+        padding: 70px 20px 90px;
+    }
+
+    .programm-einleitung {
+        font-size: 18px;
+    }
+
+    .programm-tabs {
+        grid-template-columns: 1fr;
+    }
+
+    .programm-tag-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .programm-tag-header h2 {
+        font-size: 28px;
+    }
+
+    .programm-punkt {
+        grid-template-columns: 1fr 30px;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .programm-punkt .zeit {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .programm-punkt .aktivitaet {
+        font-size: 16px;
+    }
+
+    .programm-symbol {
+        grid-column: 2;
+    }
+
+    .programm-abschluss {
+        padding: 45px 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .programm-seite *,
+    .programm-seite *::before,
+    .programm-seite *::after {
+        transition: none;
+        scroll-behavior: auto;
+    }
+
+}
