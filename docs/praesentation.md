@@ -86,14 +86,33 @@ Erst wenn zwei Regeln gleich genau sind, gewinnt die, die **später** geladen wi
 - **`<fieldset>` und `<legend>`** gliedern das Formular in vier Schritte.
 - **`<label for="…">`** gehört zu einem Feld. Klick auf den Text setzt den Cursor ins Feld, und Screenreader lesen die Beschriftung vor.
 - **`required`** und **`type="email"`**: Der Browser prüft selbst, ob ein Pflichtfeld leer ist oder das @ fehlt.
-- **Radio-Buttons als Karten:** Die runden Kreise sind unsichtbar, sichtbar ist nur die Karte. Mit `input:checked + span` färbt CSS die ausgewählte Karte dunkel, ganz ohne JavaScript.
+- **Radio-Buttons als Karten:** Die runden Kreise sind unsichtbar, sichtbar ist nur die Karte. Mit `input:checked ~ .option__inhalt` färbt CSS die ausgewählte Karte dunkel, ganz ohne JavaScript.
 - **`:has()`**: `.option--karte:has(input:checked)` heißt „die Karte, in der ein angehakter Knopf steckt“. Ein ziemlich neuer CSS-Selektor.
+- **Aufklappen ohne JavaScript:** Das Textfeld für die Showtime-Idee erscheint erst, wenn man den Haken setzt: `.schritt--showtime:has(input:checked) .feld--idee { display: block; }`
 
 ---
 
 ## 7. Gemeinsame Bausteine statt doppeltem Code
 
 Seitenkopf mit Bogenkante, Label-Schild, heller Button und Deko-Sticker stehen **einmal** in `style.css`. Jede Seite mit `<section class="seitenkopf">` bekommt automatisch den blauen Kopf. Das ist dasselbe Prinzip wie bei den CSS-Variablen: einmal festlegen, überall benutzen.
+
+---
+
+## 8. Mobile First (Anmeldeseite)
+
+**Idee:** Erst fürs Handy bauen, dann für größere Bildschirme erweitern. Die meisten Besucher kommen übers Handy.
+
+**So ist `anmelden.css` aufgebaut:**
+- Oben stehen die Regeln fürs Handy: alles untereinander, großer Knopf über die ganze Breite (gut mit dem Daumen zu treffen).
+- `@media (min-width: 600px)`: **ab** Tablet-Breite Name und E-Mail nebeneinander, Workshops als 2 × 2 Karten.
+- `@media (min-width: 1024px)`: **ab** Laptop-Breite Formular links, Ticket rechts. Das Ticket bleibt beim Scrollen stehen (`position: sticky`).
+
+**Unterschied zu vorher:** Früher hieß es `max-width` („bis 900 px das hier ändern“), also Desktop zuerst und fürs Handy zurückbauen. Jetzt heißt es `min-width` („ab 600 px das hier dazu“). Das Handy bekommt nur, was es braucht.
+
+**Kleine Handy-Details:**
+- Eingabefelder mit mind. 16 px Schrift, sonst zoomt das iPhone beim Tippen rein.
+- `type="email"` und `autocomplete` zeigen die passende Tastatur und schlagen Name und Mail vor.
+- Getestet von 320 px bis 1440 px Breite: nichts ragt über den Rand.
 
 ---
 

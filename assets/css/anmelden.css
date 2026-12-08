@@ -1,70 +1,170 @@
 /* =========================================================
    ANMELDEN – CSS nur für anmelden.html
    Farben über die Variablen aus style.css, z. B. var(--tomate)
-   Seitenkopf, Label, heller Button, Sticker: siehe style.css
+   Seitenkopf, Label, Sticker, Button: siehe style.css
+
+   MOBILE FIRST – so ist diese Datei aufgebaut:
+   1. Oben stehen die Regeln fürs HANDY. Sie gelten immer.
+   2. Ganz unten kommen @media (min-width: …) Blöcke.
+      Die sagen: "AB dieser Breite zusätzlich das hier."
+      → ab 600 px  (großes Handy quer, Tablet)
+      → ab 1024 px (Laptop, Desktop)
+   Vorteil: Das Handy lädt nur, was es braucht, und
+   größere Bildschirme bekommen Schritt für Schritt mehr.
    ========================================================= */
 
 
-/* #region BEREICH – Formular und Ticket nebeneinander */
+/* #region BEREICH – Handy: eine Spalte untereinander */
 .anmeldung {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;      /* ⬅ Formular breiter als das Ticket */
-  align-items: start;                    /* ⬅ beide oben bündig */
-  gap: 40px;
-  max-width: 1100px;
-  margin: 64px auto 0;
-  padding: 0 24px;
+  gap: 32px;
+  max-width: 1140px;
+  margin: -24px auto 0;               /* ⬅ minus = Ticket ragt etwas in die blaue Bogenkante */
+  padding: 0 16px;
+  font-size: 18px;                    /* ⬅ am Handy etwas kleinere Grundschrift als die 22 px aus style.css */
+  line-height: 26px;
 }
 /* #endregion */
 
 
-/* #region FORMULAR – helle Karte mit Kontur und Schatten */
-.formular {
-  padding: 32px;
+/* #region TICKET – Butter-Karte im Stil eines Abreiß-Tickets */
+.ticket {
+  position: relative;                  /* ⬅ für Sticker und Abriss-Kerben */
+  z-index: 1;                          /* ⬅ liegt über der Bogenkante */
   border: var(--kontur-normal) solid var(--kontur);
   border-radius: var(--radius-gross);
-  background: var(--sahne);
-  box-shadow: var(--schatten-l);
+  background: var(--butter);
+  box-shadow: var(--schatten-m);
 }
 
-/* ▼ fieldset: Browser-Rahmen weg, nur Abstand nach unten */
-.formular fieldset {
-  margin: 0 0 32px;
+.ticket__kopf { position: relative; padding: 22px 20px 0; }
+.ticket__titel {
+  margin: 10px 0 0;
+  font: 900 26px/30px Nunito, sans-serif;
+}
+.ticket__sticker {
+  position: absolute;
+  top: -30px;
+  right: 8px;                          /* ⬅ bleibt INNERHALB der Seite, sonst kann man am Handy seitlich wischen */
+  display: none;                       /* ⬅ am Handy aus: oben liegt schon die Kochmütze aus dem Seitenkopf */
+  width: 88px;
+  transform: rotate(12deg);
+}
+
+/* ▼ Eckdaten: am Handy untereinander */
+.ticket__daten {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 18px 20px 22px;
+}
+.ticket__daten dt {
+  font: 900 13px/16px Nunito, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.ticket__daten dd { margin: 2px 0 0; font-weight: 700; }
+
+/* ▼ Abriss: gestrichelte Linie mit zwei halbrunden "Kerben" links und rechts */
+.ticket__abriss {
+  position: relative;
+  padding: 16px 20px 20px;
+  border-top: var(--kontur-fein) dashed var(--kontur);
+}
+.ticket__abriss::before,
+.ticket__abriss::after {               /* ⬅ ::before/::after = zwei Kreise, die das CSS selbst erzeugt */
+  content: "";
+  position: absolute;
+  top: -16px;
+  width: 28px;
+  height: 28px;
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: 50%;
+  background: var(--sahne);            /* ⬅ gleiche Farbe wie der Seitenhintergrund = sieht aus wie ein Loch */
+}
+.ticket__abriss::before { left: -18px; }
+.ticket__abriss::after  { right: -18px; }
+
+.ticket__link {
+  color: var(--text);
+  font-weight: 900;
+  text-decoration: none;
+}
+.ticket__link:hover { text-decoration: underline; }
+/* #endregion */
+
+
+/* #region FORMULAR – jeder Schritt ist eine eigene Karte */
+.formular {
+  display: grid;
+  gap: 24px;
+}
+
+/* ▼ fieldset als Karte (Browser-Rahmen ersetzen wir durch unseren) */
+.schritt {
+  min-width: 0;                        /* ⬅ wichtig: fieldset ist sonst nie schmaler als sein Inhalt */
+  margin: 0;
+  padding: 20px 16px 24px;
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: var(--radius-gross);
+  background: #fff;
+  box-shadow: var(--schatten-m);
+}
+
+/* ▼ Überschrift mit gelbem Nummern-Kreis */
+.schritt__titel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 0;
-  border: 0;
-}
-.formular legend {
-  margin-bottom: 12px;
-  font: 900 30px/36px Nunito, sans-serif;   /* ⬅ H2-Stil */
-}
-.formular small { font-weight: 600; font-size: 16px; }
-
-/* ▼ Beschriftung über den Feldern */
-.formular label[for] {
-  display: block;
-  margin: 16px 0 6px;
-  font: 800 17px/22px Nunito, sans-serif;
-}
-
-/* ▼ Eingabefelder (Suchfeld-Stil aus dem Stylescape) */
-.formular input[type="text"],
-.formular input[type="email"],
-.formular textarea {
+  margin-bottom: 16px;
+  float: left;                         /* ⬅ Trick: legend sitzt sonst AUF der Rahmenlinie. Mit float rutscht sie IN die Karte */
   width: 100%;
-  padding: 12px 16px;
+  font: 900 24px/30px Nunito, sans-serif;
+}
+.schritt__titel + * { clear: both; }   /* ⬅ alles danach fängt wieder unter der Überschrift an */
+.schritt__nr {
+  display: grid;
+  place-items: center;                 /* ⬅ Zahl genau in die Mitte */
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 50%;
+  background: var(--butter);
+  box-shadow: var(--schatten-xs);
+  font-size: 20px;
+}
+.schritt__hinweis { margin: -6px 0 16px; font-size: 16px; line-height: 22px; }
+/* #endregion */
+
+
+/* #region FELDER – Name, E-Mail, Idee */
+.felder { display: grid; gap: 16px; }
+
+.feld label {
+  display: block;
+  margin-bottom: 6px;
+  font: 800 16px/20px Nunito, sans-serif;
+}
+.feld input,
+.feld textarea {
+  width: 100%;
+  padding: 12px 14px;
   border: var(--kontur-fein) solid var(--kontur);
   border-radius: 14px;
-  background: #fff;
+  background: var(--sahne);
   color: var(--text);
-  font: 400 18px/26px Nunito, sans-serif;
+  font: 400 18px/26px Nunito, sans-serif;   /* ⬅ mind. 16 px, sonst zoomt das iPhone beim Tippen rein */
   box-shadow: var(--schatten-xs);
 }
-.formular textarea { resize: vertical; }   /* ⬅ nur in der Höhe ziehbar */
+.feld textarea { resize: vertical; }        /* ⬅ nur in der Höhe ziehbar */
 
 /* ▼ Fokus: wo man gerade tippt, wird gelb umrandet */
-.formular input:focus-visible,
-.formular textarea:focus-visible,
-.option input:focus-visible + span {
+.feld input:focus-visible,
+.feld textarea:focus-visible,
+.option input:focus-visible ~ .option__inhalt,
+.option--karte:has(input:focus-visible) {
   outline: 4px solid var(--butter);
   outline-offset: 2px;
 }
@@ -72,75 +172,98 @@
 
 
 /* #region AUSWAHL – Tage und Workshops als anklickbare Karten */
-.auswahl {
+.auswahl { display: grid; gap: 12px; }   /* ⬅ Handy: alles untereinander */
+
+/* ▼ Echte Radio-Kreise verstecken, aber für Tastatur und Screenreader behalten */
+.option { position: relative; display: block; cursor: pointer; }
+.option input { position: absolute; opacity: 0; }
+
+/* ▼ Die sichtbare Karte. Links ein selbst gemalter Kreis (::before) */
+.option__inhalt {
   display: grid;
-  gap: 12px;
-}
-.auswahl--tage      { grid-template-columns: repeat(3, 1fr); }
-.auswahl--workshops { grid-template-columns: repeat(2, 1fr); }
-
-/* ▼ Die echten Radio-Kreise verstecken, aber für Tastatur und Screenreader behalten */
-.option input {
-  position: absolute;
-  opacity: 0;
-}
-
-/* ▼ Die sichtbare "Karte" ist der span (bzw. das ganze label) */
-.option {
-  position: relative;
-  display: block;
-  cursor: pointer;
-}
-.option span {
-  display: block;
+  grid-template-columns: auto 1fr;     /* ⬅ Spalte 1: Kreis, Spalte 2: Text */
+  column-gap: 12px;
+  align-items: center;
   padding: 12px 14px;
   border: var(--kontur-fein) solid var(--kontur);
-  border-radius: 14px;
-  background: #fff;
+  border-radius: 16px;
+  background: var(--sahne);
   box-shadow: var(--schatten-s);
-  font: 800 17px/22px Nunito, sans-serif;
-  text-align: center;
   transition: transform .08s, box-shadow .08s, background .15s;
 }
-.option:hover span { background: var(--butter); }
+.option__inhalt::before {
+  content: "";
+  grid-row: span 2;                    /* ⬅ Kreis geht über beide Textzeilen */
+  width: 22px;
+  height: 22px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 50%;
+  background: #fff;
+}
+.option__inhalt strong { font-weight: 900; line-height: 22px; }
+.option__inhalt small  { font-size: 15px; line-height: 20px; }
 
-/* ▼ Ausgewählt: ":checked + span" = der span direkt NACH einem angehakten input */
-.option input:checked + span,
-.option input:checked ~ span {
+.option:hover .option__inhalt { background: var(--butter); }
+
+/* ▼ Ausgewählt: ":checked ~ .option__inhalt" = die Karte, die NACH einem angehakten input kommt
+     (~ statt +, weil bei den Workshops noch das Bild dazwischen liegt) */
+.option input:checked ~ .option__inhalt {
   background: var(--kakao);
   color: var(--sahne);
-  transform: translateY(3px);            /* ⬅ wie ein gedrückter Knopf */
+  transform: translateY(3px);          /* ⬅ wie ein gedrückter Knopf */
   box-shadow: var(--schatten-xs);
 }
+.option input:checked ~ .option__inhalt::before {
+  border-color: var(--sahne);
+  background: var(--tomate);           /* ⬅ Kreis wird rot gefüllt */
+  box-shadow: inset 0 0 0 4px var(--kakao);
+}
 
-/* ▼ Workshop-Karten: Bild oben, Name darunter */
+/* ▼ Workshop-Karten am Handy: kleines Bild links, Text rechts (spart Höhe) */
 .option--karte {
+  display: grid;
+  grid-template-columns: 84px 1fr;
   border: var(--kontur-fein) solid var(--kontur);
   border-radius: 18px;
-  overflow: hidden;                      /* ⬅ Bild bekommt die runden Ecken der Karte */
-  background: #fff;
+  overflow: hidden;                    /* ⬅ Bild bekommt die runden Ecken der Karte */
+  background: var(--sahne);
   box-shadow: var(--schatten-s);
+  transition: transform .08s, box-shadow .08s;
 }
 .option--karte img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: 100%;
+  min-height: 76px;
+  object-fit: cover;                   /* ⬅ Bild füllt die Fläche, ohne verzerrt zu werden */
+  border-right: var(--kontur-fein) solid var(--kontur);
 }
+.option--karte .option__inhalt::before { display: none; }
 .option--karte .option__sticker {
   object-fit: contain;
-  padding: 12px;
+  padding: 10px;
   background: var(--minze);
 }
-.option--karte span {
+.option--karte .option__inhalt {       /* ⬅ innen keine zweite Kontur, die Karte hat schon eine */
+  grid-template-columns: 1fr;          /* ⬅ kein Kreis bei Karten: die dunkle Farbe zeigt die Auswahl */
   border: 0;
-  border-top: var(--kontur-fein) solid var(--kontur);
   border-radius: 0;
   box-shadow: none;
 }
-.option--karte:has(input:checked) {     /* ⬅ :has() = "Karte, die einen angehakten input enthält" */
-  outline: 4px solid var(--tomate);
-  outline-offset: 2px;
+.option--karte:has(input:checked) {    /* ⬅ :has() = "Karte, die einen angehakten input enthält" */
+  transform: translateY(3px);
+  box-shadow: var(--schatten-xs);
 }
+.option--karte input:checked ~ .option__inhalt { transform: none; }   /* ⬅ nicht doppelt runterdrücken, die ganze Karte geht schon runter */
+/* #endregion */
+
+
+/* #region SHOWTIME – Textfeld nur zeigen, wenn der Haken gesetzt ist */
+.schritt--showtime { background: var(--minze); }
+.feld--idee { display: none; margin-top: 16px; }
+
+/* ▼ "Wenn der Schritt eine angehakte Checkbox enthält, zeig das Feld" – ganz ohne JavaScript */
+.schritt--showtime:has(input:checked) .feld--idee { display: block; }
+.schritt--showtime .feld textarea { background: #fff; }
 /* #endregion */
 
 
@@ -149,73 +272,96 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  margin: 0 0 16px;
   cursor: pointer;
 }
 .haken input {
-  flex: none;                            /* ⬅ Kästchen nicht zusammendrücken */
+  flex: none;                          /* ⬅ Kästchen nicht zusammendrücken */
   width: 24px;
   height: 24px;
-  margin-top: 4px;
-  accent-color: var(--tomate);           /* ⬅ Farbe des Häkchens */
+  margin: 2px 0 0;
+  accent-color: var(--tomate);         /* ⬅ Farbe des Häkchens */
 }
 .haken a { color: var(--blaubeere); font-weight: 800; }
+/* #endregion */
 
-.formular .button {
-  margin-top: 16px;
-  border: var(--kontur-normal) solid var(--kontur);
+
+/* #region ABSCHLUSS – Datenschutz und großer Knopf */
+.abschluss {
+  display: grid;
+  gap: 20px;
+  padding: 0 4px;
+}
+.abschluss__button {
+  justify-content: center;
+  width: 100%;                         /* ⬅ am Handy über die ganze Breite = leicht mit dem Daumen zu treffen */
   cursor: pointer;
 }
+.abschluss__hinweis { margin: -8px 0 0; font-size: 14px; text-align: center; opacity: .75; }
 /* #endregion */
 
 
-/* #region TICKET – Butter-Karte mit Eckdaten, bleibt beim Scrollen stehen */
-.ticket {
-  position: sticky;                      /* ⬅ bleibt sichtbar, während man das Formular ausfüllt */
-  top: 140px;                            /* ⬅ Abstand unter dem Header */
-  padding: 32px 28px;
-  border: var(--kontur-normal) solid var(--kontur);
-  border-radius: var(--radius-gross);
-  background: var(--butter);
-  box-shadow: var(--schatten-l);
-  transform: rotate(1.5deg);             /* ⬅ leicht schräg wie ein echtes Ticket */
-}
-.ticket h2 { margin: 14px 0 20px; }
+/* #region AB 600 PX – großes Handy quer und Tablet */
+@media (min-width: 600px) {
 
-.ticket__sticker {
-  position: absolute;
-  top: -40px;
-  right: -24px;
-  width: 96px;
-  transform: rotate(12deg);
-}
+  .anmeldung { padding: 0 24px; gap: 40px; }
+  .schritt   { padding: 24px 28px 28px; }
+  .schritt__titel { font-size: 28px; }
 
-.ticket__daten { margin: 0 0 28px; }
-.ticket__daten dt {
-  font: 900 15px/18px Nunito, sans-serif;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  /* ▼ Name und E-Mail nebeneinander */
+  .felder { grid-template-columns: 1fr 1fr; }
+
+  /* ▼ Tage als drei Knöpfe nebeneinander */
+  .auswahl--tage { grid-template-columns: repeat(3, 1fr); }
+  .auswahl--tage .option__inhalt { grid-template-columns: 1fr; text-align: center; row-gap: 4px; }
+  .auswahl--tage .option__inhalt::before { grid-row: auto; justify-self: center; }
+
+  /* ▼ Workshops als 2 × 2 Karten mit großem Bild oben */
+  .auswahl--workshops { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .option--karte      { grid-template-columns: 1fr; }
+  .option--karte img  {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-right: 0;
+    border-bottom: var(--kontur-fein) solid var(--kontur);
+  }
+
+  /* ▼ Eckdaten im Ticket nebeneinander */
+  .ticket__daten { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  /* ▼ Knopf wieder normal breit */
+  .abschluss__button { width: auto; justify-self: start; }
+  .abschluss__hinweis { text-align: left; }
 }
-.ticket__daten dd {
-  margin: 4px 0 16px;
-  padding-bottom: 16px;
-  border-bottom: var(--kontur-fein) dashed var(--kontur);   /* ⬅ gestrichelt wie ein Abreiß-Ticket */
-  font: 700 18px/26px Nunito, sans-serif;
-}
-.ticket__daten dd:last-child { border-bottom: 0; padding-bottom: 0; }
 /* #endregion */
 
 
-/* #region HANDY – Anpassungen für kleine Bildschirme */
-@media (max-width: 900px) {
+/* #region AB 1024 PX – Laptop und Desktop: Formular links, Ticket rechts */
+@media (min-width: 1024px) {
 
-  /* ▼ Ticket über das Formular statt daneben */
-  .anmeldung { grid-template-columns: 1fr; padding: 0 16px; }
-  .ticket    { position: static; order: -1; transform: none; }   /* ⬅ order: -1 = nach vorne */
-  .formular  { padding: 20px; }
+  .anmeldung {
+    grid-template-columns: 1fr 340px;  /* ⬅ Formular nimmt den Rest, Ticket feste 340 px */
+    align-items: start;                /* ⬅ sonst wird das Ticket so hoch wie das Formular */
+    margin-top: 56px;
+    font-size: 20px;
+    line-height: 30px;
+  }
 
-  .auswahl--tage      { grid-template-columns: 1fr; }
-  .auswahl--workshops { grid-template-columns: 1fr; }
-  .ticket__sticker    { width: 72px; top: -30px; right: -6px; }
+  /* ▼ Ticket nach rechts, bleibt beim Scrollen stehen und steht leicht schräg */
+  .ticket {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 130px;                        /* ⬅ Abstand unter dem Header */
+    transform: rotate(1.5deg);
+    box-shadow: var(--schatten-l);
+  }
+  .ticket__titel  { font-size: 30px; line-height: 34px; }
+  .ticket__daten  { grid-template-columns: 1fr; }   /* ⬅ in der schmalen Spalte wieder untereinander */
+  .ticket__sticker { display: block; top: -44px; right: -8px; }   /* ⬅ am Desktop ist Platz dafür */
+
+  .formular { grid-column: 1; grid-row: 1; gap: 32px; }
+  .schritt  { padding: 28px 36px 32px; box-shadow: var(--schatten-l); }
+  .schritt__titel { font-size: 30px; }
+  .schritt__nr { width: 46px; height: 46px; font-size: 22px; }
 }
 /* #endregion */

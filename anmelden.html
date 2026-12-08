@@ -4,11 +4,16 @@
 <!-- =========================================================
      ANMELDEN  (anmelden.html)
      Zuständig: Robin
-     Tipp: Mit den Pfeilen links neben den Zeilennummern
-     kannst du jeden #region-Abschnitt ein- und ausklappen.
+
+     MOBILE FIRST: Die Seite ist zuerst fürs Handy gebaut.
+     Erst bei breiteren Bildschirmen kommen in anmelden.css
+     weitere Spalten dazu (@media min-width).
 
      Das Formular ist nur Optik: Es verschickt nichts
      (dafür bräuchte man einen Server).
+
+     Tipp: Mit den Pfeilen links neben den Zeilennummern
+     kannst du jeden #region-Abschnitt ein- und ausklappen.
      ========================================================= -->
 
 <!-- #region HEAD – unsichtbare Infos für Browser und Google -->
@@ -16,7 +21,7 @@
     <meta charset="UTF-8">                                                    <!-- ⬅ Umlaute richtig anzeigen -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">   <!-- ⬅ wichtig fürs Handy -->
     <title>Anmelden – design kitchen</title>                                  <!-- ⬅ Text im Browser-Tab -->
-    <meta name="description" content="Melde dich für die design kitchen 2027 an: Ticket, Workshop oder Showtime.">                       <!-- ⬅ Text bei Google -->
+    <meta name="description" content="Melde dich für die design kitchen 2027 an: Tag wählen, Workshop sichern, auf die Bühne.">   <!-- ⬅ Text bei Google -->
 
     <!-- ▼ Schrift Nunito von Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,8 +29,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- ▼ CSS: erst das gemeinsame, dann das für diese Seite -->
-    <link rel="stylesheet" href="assets/css/style.css">   <!-- ⬅ gemeinsam für alle Seiten -->
+    <link rel="stylesheet" href="assets/css/style.css">      <!-- ⬅ gemeinsam für alle Seiten -->
     <link rel="stylesheet" href="assets/css/anmelden.css">   <!-- ⬅ nur für diese Seite -->
+
     <!-- ▼ Header und Footer für alle Seiten (baut <dk-header> und <dk-footer>) -->
     <script src="assets/js/layout.js"></script>
 </head>
@@ -45,7 +51,7 @@
         <section class="seitenkopf">
             <p class="label">Ticket sichern</p>
             <h1 class="schriftzug">Anmelden</h1>
-            <p class="seitenkopf__text">Sichere dir deinen Platz für die design kitchen und wähle deinen Workshop gleich dazu.</p>
+            <p class="seitenkopf__text">In vier kleinen Schritten zu deinem Platz bei der design kitchen 2027.</p>
 
             <img class="sticker sticker--links" src="assets/img/sticker/dk_sticker_ticket_web.svg" alt="">
             <img class="sticker sticker--rechts" src="assets/img/sticker/dk_sticker_kochmuetze_web.svg" alt="">
@@ -53,109 +59,175 @@
         <!-- #endregion -->
 
 
-        <!-- #region BEREICH – links das Formular, rechts das Ticket mit den Eckdaten -->
+        <!-- #region BEREICH – Handy: alles untereinander. Desktop: Formular links, Ticket rechts -->
         <div class="anmeldung">
 
-            <!-- #region FORMULAR – nur Optik, verschickt nichts -->
+            <!-- #region TICKET – Eckdaten als Abreiß-Ticket. Steht im HTML zuerst, damit es am Handy oben ist -->
+            <aside class="ticket">   <!-- ⬅ aside = Zusatzinfo neben dem Hauptinhalt -->
+                <div class="ticket__kopf">
+                    <p class="label">Dein Ticket</p>
+                    <p class="ticket__titel">design kitchen 2027</p>
+                    <img class="ticket__sticker" src="assets/img/sticker/dk_sticker_kalender_web.svg" alt="">
+                </div>
+
+                <dl class="ticket__daten">   <!-- ⬅ dl = Liste aus Begriff (dt) und Erklärung (dd) -->
+                    <div>
+                        <dt>Wann</dt>
+                        <dd>13. + 14. März 2027<br>9 bis 17 Uhr</dd>
+                    </div>
+                    <div>
+                        <dt>Wo</dt>
+                        <dd>Alte Kongresshalle<br>Am Bavariapark 14, München</dd>
+                    </div>
+                    <div>
+                        <dt>Dabei</dt>
+                        <dd>6 Vorträge, 3 Workshops, It's Showtime</dd>
+                    </div>
+                </dl>
+
+                <!-- ▼ "Abriss"-Teil unten. Die Halbkreise an den Seiten kommen aus dem CSS -->
+                <div class="ticket__abriss">
+                    <a class="ticket__link" href="programm.html">Programm ansehen →</a>
+                </div>
+            </aside>
+            <!-- #endregion -->
+
+
+            <!-- #region FORMULAR – vier Schritte, jeder als eigene Karte. Nur Optik, verschickt nichts -->
             <form class="formular" action="#">   <!-- ⬅ action="#" = bleibt auf dieser Seite -->
 
-                <!-- ▼ Teil 1: Kontaktdaten. fieldset = Gruppe von Feldern, legend = ihre Überschrift -->
-                <fieldset>
-                    <legend>1. Wer bist du?</legend>
+                <!-- #region SCHRITT 1 – Kontaktdaten -->
+                <!-- ▼ fieldset = Gruppe von Feldern, legend = ihre Überschrift -->
+                <fieldset class="schritt">
+                    <legend class="schritt__titel">
+                        <span class="schritt__nr">1</span> Wer bist du?   <!-- ⬅ gelber Kreis mit Nummer -->
+                    </legend>
 
-                    <label for="name">Name</label>                       <!-- ⬅ for="name" gehört zu id="name" -->
-                    <input type="text" id="name" name="name" placeholder="Vorname Nachname" required>   <!-- ⬅ required = Pflichtfeld -->
-
-                    <label for="email">E-Mail</label>
-                    <input type="email" id="email" name="email" placeholder="name@beispiel.de" required>   <!-- ⬅ type="email" prüft auf @ -->
+                    <div class="felder">   <!-- ⬅ Handy: untereinander, ab Tablet: nebeneinander -->
+                        <div class="feld">
+                            <label for="name">Name</label>                    <!-- ⬅ for="name" gehört zu id="name" -->
+                            <input type="text" id="name" name="name" placeholder="Vorname Nachname" autocomplete="name" required>   <!-- ⬅ required = Pflichtfeld -->
+                        </div>
+                        <div class="feld">
+                            <label for="email">E-Mail</label>
+                            <input type="email" id="email" name="email" placeholder="name@beispiel.de" autocomplete="email" required>   <!-- ⬅ type="email": Handy zeigt Tastatur mit @ -->
+                        </div>
+                    </div>
                 </fieldset>
+                <!-- #endregion -->
 
-                <!-- ▼ Teil 2: Tag. Radio-Buttons = nur EINE Auswahl möglich (gleicher name) -->
-                <fieldset>
-                    <legend>2. Welcher Tag?</legend>
+
+                <!-- #region SCHRITT 2 – Tag. Radio = nur EINE Auswahl möglich (gleicher name) -->
+                <fieldset class="schritt">
+                    <legend class="schritt__titel">
+                        <span class="schritt__nr">2</span> Welcher Tag?
+                    </legend>
+
                     <div class="auswahl auswahl--tage">
                         <label class="option">
                             <input type="radio" name="tag" value="beide" checked>   <!-- ⬅ checked = vorausgewählt -->
-                            <span>Beide Tage</span>
+                            <span class="option__inhalt">
+                                <strong>Beide Tage</strong>
+                                <small>Sa + So, das volle Menü</small>
+                            </span>
                         </label>
                         <label class="option">
                             <input type="radio" name="tag" value="samstag">
-                            <span>Sa, 13.3.</span>
+                            <span class="option__inhalt">
+                                <strong>Samstag</strong>
+                                <small>13. März 2027</small>
+                            </span>
                         </label>
                         <label class="option">
                             <input type="radio" name="tag" value="sonntag">
-                            <span>So, 14.3.</span>
+                            <span class="option__inhalt">
+                                <strong>Sonntag</strong>
+                                <small>14. März 2027</small>
+                            </span>
                         </label>
                     </div>
                 </fieldset>
+                <!-- #endregion -->
 
-                <!-- ▼ Teil 3: Workshop, als Karten mit Bild -->
-                <fieldset>
-                    <legend>3. Welcher Workshop? <small>(13 bis 15 Uhr)</small></legend>
+
+                <!-- #region SCHRITT 3 – Workshop als Karte mit Bild -->
+                <fieldset class="schritt">
+                    <legend class="schritt__titel">
+                        <span class="schritt__nr">3</span> Welcher Workshop?
+                    </legend>
+                    <p class="schritt__hinweis">Jeweils 13 bis 15 Uhr, an dem Tag, den du oben gewählt hast.</p>
+
                     <div class="auswahl auswahl--workshops">
                         <label class="option option--karte">
                             <input type="radio" name="workshop" value="schrift">
-                            <img src="assets/img/fotos/dk_foto_workshop-schrift_web.jpg" alt="">
-                            <span>Schriften designen</span>
+                            <img src="assets/img/fotos/dk_foto_workshop-schrift_web.jpg" alt="">   <!-- ⬅ alt="" = nur Deko, der Name steht ja daneben -->
+                            <span class="option__inhalt">
+                                <strong>Schriften designen</strong>
+                                <small>mit Carmen Draxler</small>
+                            </span>
                         </label>
                         <label class="option option--karte">
                             <input type="radio" name="workshop" value="illustration">
                             <img src="assets/img/fotos/dk_foto_workshop-illustration_web.jpg" alt="">
-                            <span>Illustrieren für die Duolingo-App</span>
+                            <span class="option__inhalt">
+                                <strong>Illustrieren für Duolingo</strong>
+                                <small>mit Megan Baker</small>
+                            </span>
                         </label>
                         <label class="option option--karte">
                             <input type="radio" name="workshop" value="logo">
                             <img src="assets/img/fotos/dk_foto_workshop-logo_web.jpg" alt="">
-                            <span>Logos prompten</span>
+                            <span class="option__inhalt">
+                                <strong>Logos prompten</strong>
+                                <small>mit exex aus Wien</small>
+                            </span>
                         </label>
                         <label class="option option--karte">
                             <input type="radio" name="workshop" value="keiner" checked>
-                            <img src="assets/img/sticker/dk_sticker_tasse_web.svg" alt="" class="option__sticker">
-                            <span>Kein Workshop</span>
+                            <img class="option__sticker" src="assets/img/sticker/dk_sticker_tasse_web.svg" alt="">
+                            <span class="option__inhalt">
+                                <strong>Kein Workshop</strong>
+                                <small>lieber Kaffee und Vorträge</small>
+                            </span>
                         </label>
                     </div>
                 </fieldset>
+                <!-- #endregion -->
 
-                <!-- ▼ Teil 4: Showtime. Checkbox = an/aus, textarea = mehrzeiliges Textfeld -->
-                <fieldset>
-                    <legend>4. Auf die Bühne?</legend>
+
+                <!-- #region SCHRITT 4 – Showtime. Das Textfeld erscheint erst, wenn der Haken gesetzt ist (reines CSS) -->
+                <fieldset class="schritt schritt--showtime">
+                    <legend class="schritt__titel">
+                        <span class="schritt__nr">4</span> Auf die Bühne?
+                    </legend>
+
                     <label class="haken">
-                        <input type="checkbox" name="showtime">
+                        <input type="checkbox" name="showtime">   <!-- ⬅ checkbox = an/aus -->
                         <span>Ich möchte bei <strong>It's Showtime</strong> meine Idee präsentieren.</span>
                     </label>
-                    <label for="idee">Deine Idee in ein, zwei Sätzen <small>(freiwillig)</small></label>
-                    <textarea id="idee" name="idee" rows="3" placeholder="Worum geht es bei deinem Projekt?"></textarea>
+
+                    <!-- ▼ Wird nur angezeigt, wenn der Haken oben gesetzt ist (siehe :has() in anmelden.css) -->
+                    <div class="feld feld--idee">
+                        <label for="idee">Deine Idee in ein, zwei Sätzen</label>
+                        <textarea id="idee" name="idee" rows="3" placeholder="Worum geht es bei deinem Projekt?"></textarea>   <!-- ⬅ textarea = mehrzeiliges Feld -->
+                    </div>
                 </fieldset>
+                <!-- #endregion -->
 
-                <!-- ▼ Datenschutz und Absenden -->
-                <label class="haken">
-                    <input type="checkbox" name="datenschutz" required>
-                    <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen.</span>
-                </label>
 
-                <button class="button" type="submit">Verbindlich anmelden</button>
+                <!-- #region ABSCHLUSS – Datenschutz und Absenden -->
+                <div class="abschluss">
+                    <label class="haken">
+                        <input type="checkbox" name="datenschutz" required>
+                        <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen.</span>
+                    </label>
+
+                    <button class="button abschluss__button" type="submit">Verbindlich anmelden</button>
+                    <p class="abschluss__hinweis">Schulprojekt: Hier wird nichts verschickt.</p>
+                </div>
+                <!-- #endregion -->
 
             </form>
-            <!-- #endregion -->
-
-
-            <!-- #region TICKET – Eckdaten als Karte daneben -->
-            <aside class="ticket">   <!-- ⬅ aside = Zusatzinfo neben dem Hauptinhalt -->
-                <img class="ticket__sticker" src="assets/img/sticker/dk_sticker_kalender_web.svg" alt="">
-                <p class="label">Dein Ticket</p>
-                <h2>design kitchen 2027</h2>
-
-                <dl class="ticket__daten">   <!-- ⬅ dl = Liste aus Begriff (dt) und Erklärung (dd) -->
-                    <dt>Wann</dt>
-                    <dd>13. bis 14. März 2027<br>9 bis 17 Uhr</dd>
-                    <dt>Wo</dt>
-                    <dd>Alte Kongresshalle München<br>Am Bavariapark 14, 80339 München</dd>
-                    <dt>Dabei</dt>
-                    <dd>6 Vorträge, 3 Workshops und It's Showtime</dd>
-                </dl>
-
-                <a class="button button--hell" href="programm.html">Programm ansehen</a>
-            </aside>
             <!-- #endregion -->
 
         </div>
