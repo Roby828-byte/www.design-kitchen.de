@@ -403,13 +403,26 @@
        subgrid = die Karten benutzen die Zeilen vom Eltern-Raster mit. So ist z. B. die Titelzeile
        überall so hoch wie der längste Titel ("Duolingo-App" hat 2 Zeilen), und alles darunter
        steht in allen drei Karten auf derselben Höhe. */
-  .workshop-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+  .workshop-karten {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 32px;
+    container-type: inline-size;                            /* ⬅ damit das Foto unten mit cqi (= Breite dieses Kastens) rechnen kann */
+  }
   .workshop-karte {
     display: grid;
     grid-row: span 4;                                       /* ⬅ Karte geht über alle 4 Zeilen */
     grid-template-rows: subgrid;                            /* ⬅ … und übernimmt deren Höhen */
   }
-  .workshop-karte img { width: 100%; aspect-ratio: 4 / 3; border-right: 0; border-bottom: var(--kontur-normal) solid var(--kontur); }
+  /* ▼ Foto 4:3, aber mit ausgerechneter Höhe statt aspect-ratio.
+       Grund: Firefox rechnet aspect-ratio im Subgrid falsch und macht die Karten doppelt so hoch.
+       Rechnung: (ganze Breite − 2 Lücken) / 3 Karten − Rahmen links und rechts = Fotobreite, mal 0,75 = Höhe (4:3) */
+  .workshop-karte img {
+    width: 100%;
+    height: calc(((100cqi - 64px) / 3 - 2 * var(--kontur-normal)) * .75);
+    aspect-ratio: auto;
+    border-right: 0;
+    border-bottom: var(--kontur-normal) solid var(--kontur);
+  }
   .workshop-karte__text {
     grid-row: span 3;                                       /* ⬅ Titel, "mit …" und Button */
     display: grid;
