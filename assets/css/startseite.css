@@ -11,7 +11,7 @@
 /* #region HERO – blau, Logo, Claim, drei Fotos */
 .hero {
   position: relative;
-  padding: 104px 0 88px;                          /* ⬅ oben Platz für den Header, unten für das Ticket */
+  padding: 132px 0 88px;                          /* ⬅ oben Platz für Header und Sticker, unten für das Ticket */
   background: var(--blaubeere);
   color: var(--sahne);
   border-bottom: var(--kontur-kraeftig) solid var(--kontur);
@@ -43,10 +43,13 @@
 }
 .hero .knoepfe { justify-content: center; }
 
-/* ▼ Sticker ums Logo (schweben langsam, siehe .schwebt in style.css) */
-.hero__sticker { width: 56px; }
-.hero__sticker--palette { top: -18px; left: 0; }
-.hero__sticker--stift   { display: none; top: 90px; right: 0; animation-delay: -3s; }   /* ⬅ am Handy kein Platz. delay = nicht im Gleichtakt */
+/* ▼ Vier Sticker: zwei ums Logo, zwei an den Fotos (schweben langsam, siehe .schwebt in style.css)
+     animation-delay mit Minus = jeder startet an einer anderen Stelle, nicht alle im Gleichtakt */
+.hero__sticker { width: 56px; z-index: 3; }
+.hero__sticker--muetze  { top: -34px; left: 0; }
+.hero__sticker--palette { top: -30px; right: 0; animation-delay: -2s; }
+.hero__sticker--kamera  { top: 42%; left: -3%; animation-delay: -4s; }
+.hero__sticker--stift   { bottom: -2%; right: 2%; animation-delay: -5.5s; }
 
 /* ▼ Foto-Collage: Rahmen mit festem Seitenverhältnis, Fotos darin absolut */
 .hero__fotos {
@@ -57,9 +60,9 @@
   aspect-ratio: 1 / .86;
 }
 .hero__foto { position: absolute; aspect-ratio: 4 / 3; }
-.hero__foto--gross   { top: 0;    left: 0;   width: 76%; --drehung: -3deg; }
-.hero__foto--schrift { top: 40%;  right: 0;  width: 46%; --drehung: 4deg; }
-.hero__foto--stift   { bottom: 0; left: 8%;  width: 42%; --drehung: -2deg; }
+.hero__foto--gross   { top: 0;    left: 4%;  width: 72%; --drehung: -3deg; }
+.hero__foto--schrift { top: 34%;  right: 0;  width: 48%; --drehung: 4deg; }
+.hero__foto--mikro   { bottom: 0; left: 0;   width: 46%; --drehung: -2deg; }
 /* #endregion */
 
 
@@ -71,16 +74,21 @@
   z-index: 2;
   display: grid;
   place-content: center;
-  width: 124px;
+  width: 116px;
   aspect-ratio: 1;
   margin: 0;
-  padding: 20px;
+  padding: 18px;
   color: var(--kakao);
-  font: 800 14px/17px Nunito, sans-serif;
+  font: 800 13px/16px Nunito, sans-serif;
   text-align: center;
   rotate: 8deg;
+  animation: pulsieren 3.6s ease-in-out infinite alternate;   /* ⬅ ganz ruhig etwas größer und wieder kleiner */
 }
-.live-stern strong { display: block; font-size: 20px; line-height: 22px; font-weight: 900; }
+@keyframes pulsieren {
+  from { scale: .94; }
+  to   { scale: 1.05; }
+}
+.live-stern strong { display: block; margin: 1px 0; font-size: 24px; line-height: 26px; font-weight: 900; letter-spacing: .04em; }
 
 /* ▼ Zackenform: clip-path schneidet einen Stern aus. Außen Kakao (Kontur), innen Butter */
 .live-stern__zacken,
@@ -90,15 +98,12 @@
   z-index: -1;
   background: var(--kakao);
   clip-path: polygon(50% 0%, 59.8% 7.1%, 71.7% 5%, 77.4% 15.6%, 89.1% 18.8%, 89.6% 30.9%, 98.7% 38.9%, 94% 50%, 98.7% 61.1%, 89.6% 69.1%, 89.1% 81.2%, 77.4% 84.4%, 71.7% 95%, 59.8% 92.9%, 50% 100%, 40.2% 92.9%, 28.3% 95%, 22.6% 84.4%, 10.9% 81.2%, 10.4% 69.1%, 1.3% 61.1%, 6% 50%, 1.3% 38.9%, 10.4% 30.9%, 10.9% 18.8%, 22.6% 15.6%, 28.3% 5%, 40.2% 7.1%);
-  animation: drehen 40s linear infinite;          /* ⬅ eine Umdrehung in 40 Sekunden = ganz langsam */
 }
 .live-stern__zacken::after {
   content: "";
   inset: 5px;
   background: var(--butter);
-  animation: none;                                /* ⬅ dreht sich schon mit dem Eltern-Element */
 }
-@keyframes drehen { to { rotate: 360deg; } }
 
 .live-stern__punkt {
   width: 10px;
@@ -151,7 +156,7 @@
 .programm__inhalt { display: grid; gap: 40px; }
 
 .programm__intro { position: relative; }
-.programm .titel { --fuellung: var(--tomate); }
+.programm .titel { --fuellung: var(--blaubeere); }
 .programm__sticker { top: 0; right: 0; width: 64px; }
 
 .tage { display: grid; gap: 18px; }
@@ -209,6 +214,7 @@
   padding: 72px 0 104px;
 }
 .workshops .innen { position: relative; }
+.workshops .titel { --fuellung: var(--tomate); }   /* ⬅ Sahne auf Butter war zu blass */
 .workshops__sticker { top: -40px; right: 0; width: 60px; }
 
 .workshop-karten { display: grid; gap: 24px; }
@@ -237,7 +243,19 @@
 }
 .workshop-karte__text { display: grid; gap: 4px; padding: 18px 20px 22px; font-size: 16px; line-height: 22px; }
 .workshop-karte h3 { margin: 0; }
-.mehr { margin-top: 8px; font-weight: 900; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ▼ "Mehr erfahren" sieht aus wie ein kleiner Button (die ganze Karte ist der Link) */
+.mehr {
+  justify-self: start;
+  margin-top: 12px;
+  padding: 7px 16px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 14px;
+  background: var(--tomate);
+  color: var(--text-hell);
+  font: 800 16px/22px Nunito, sans-serif;
+  box-shadow: var(--schatten-xs);
+}
 /* #endregion */
 
 
@@ -340,10 +358,12 @@
 
 /* #region AB 600 PX – Tablet hochkant */
 @media (min-width: 600px) {
-  .hero { padding: 128px 0 104px; border-radius: 0 0 50% 50% / 0 0 56px 56px; }
+  .hero { padding: 168px 0 104px; border-radius: 0 0 50% 50% / 0 0 56px 56px; }
   .hero__sticker { width: 80px; }
-  .hero__sticker--stift { display: block; }
-  .live-stern { width: 150px; font-size: 15px; }
+  .hero__sticker--muetze  { top: -64px; left: 8%; }
+  .hero__sticker--palette { top: -58px; right: 8%; }
+  .live-stern { width: 136px; font-size: 14px; line-height: 17px; }
+  .live-stern strong { font-size: 28px; line-height: 30px; }
 
   .eckdaten { grid-template-columns: 1fr 1fr; }
   .eckdaten__teil--abriss { grid-column: 1 / -1; }           /* ⬅ Anmelden über die ganze Breite */
@@ -362,15 +382,15 @@
 
 /* #region AB 900 PX – Tablet quer und Desktop */
 @media (min-width: 900px) {
-  .hero { padding: 150px 0 120px; border-radius: 0 0 50% 50% / 0 0 80px 80px; }
+  .hero { padding: 196px 0 128px; border-radius: 0 0 50% 50% / 0 0 80px 80px; }
   .hero__inhalt { grid-template-columns: 1fr 1.05fr; align-items: center; gap: 56px; }
   .hero__text { text-align: left; }
   .hero__logo { margin: 0; max-width: 460px; }
   .hero__claim { font-size: 30px; line-height: 36px; }
   .hero__unterzeile { margin-left: 0; }
   .hero .knoepfe { justify-content: flex-start; }
-  .hero__sticker--palette { top: -66px; left: auto; right: 6%; }
-  .hero__sticker--stift   { top: -60px; right: auto; left: 34%; }   /* ⬅ über dem Logo, da ist auch bei 1024 px Platz */
+  .hero__sticker--muetze  { top: -78px; left: -10px; }      /* ⬅ links über dem Logo */
+  .hero__sticker--palette { top: -72px; right: auto; left: 60%; }   /* ⬅ rechts über dem Logo */
 
   .eckdaten { grid-template-columns: 1fr 1fr auto; margin-top: -56px; }
   .eckdaten__teil { padding: 18px 24px; }

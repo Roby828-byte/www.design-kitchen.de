@@ -15,6 +15,7 @@ Abgabe und Präsentation: **Di 15.12.2026, 8 Uhr**. Live unter **https://designk
 | `assets/img/startseite/` | Evas Bilder der ersten Startseite (werden zurzeit nicht benutzt) |
 | `assets/img/fotos/` | Getönte Fotos und Portraits der Referenten |
 | `assets/img/sticker/` | 21 Sticker als SVG |
+| `assets/img/icons/` | Zwei kleine Icons (Pfeil, Umdrehen) für Buttons und Links |
 | `assets/js/layout.js` | **Header und Footer für alle Seiten** |
 | `assets/js/main.js` | JavaScript für alle Seiten: Inhalte beim Scrollen einblenden |
 | `assets/js/showtime.js` | Nur Showtime: Vorhang geht beim Scrollen auf |

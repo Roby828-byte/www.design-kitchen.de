@@ -82,7 +82,7 @@
     width: 100%;
     height: 290px;
     object-fit: cover;
-    object-position: center 25%;         /* ⬅ Gesicht eher oben, damit nichts abgeschnitten wird */
+    object-position: center top;         /* ⬅ Bild oben anlegen: so wird vom Kopf nichts mehr abgeschnitten (die Originale sind oben schon knapp) */
     border-bottom: var(--kontur-normal) solid var(--kontur);
 }
 .vortraege-seite .referent-inhalt { padding: 18px 20px; }
@@ -105,10 +105,10 @@
 }
 .vortraege-seite .flip-hinweis {
     margin: 0;
-    font: 800 15px/20px Nunito, sans-serif;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    color: var(--tomate);
+    font: 900 15px/20px Nunito, sans-serif;
 }
+.vortraege-seite .flip-card:hover .flip-hinweis::after { rotate: 180deg; transition: rotate .8s var(--weich); }   /* ⬅ Icon dreht sich mit */
 /* #endregion */
 
 
@@ -132,28 +132,12 @@
     padding-right: 10px;
 }
 .vortraege-seite .flip-text p { margin: 0 0 14px; font-size: 16px; line-height: 24px; }
-.vortraege-seite .flip-text a {
-    display: inline-block;
-    margin: 6px 0 12px;
-    color: var(--kakao);
-    font-weight: 900;
-    overflow-wrap: anywhere;
-}
+.vortraege-seite .flip-card-back > .button { align-self: flex-start; margin-top: 16px; }   /* ⬅ Link als kleiner Knopf, immer unten auf der Rückseite */
 
 /* ▼ Schmale Scrollleiste in Kakao */
 .vortraege-seite .flip-text::-webkit-scrollbar { width: 7px; }
 .vortraege-seite .flip-text::-webkit-scrollbar-track { background: rgba(74, 52, 40, .12); border-radius: 10px; }
 .vortraege-seite .flip-text::-webkit-scrollbar-thumb { background: var(--kakao); border-radius: 10px; }
-/* #endregion */
-
-
-/* #region ANMELDEBEREICH – Minze mit Bogenkante */
-.vortraege-seite .vortraege-cta {
-    --bogen-farbe: var(--minze);         /* ⬅ .bogen aus style.css */
-    padding: 64px 20px 80px;
-    text-align: center;
-}
-.vortraege-seite .vortraege-cta p { max-width: 560px; margin: 0 auto 28px; }
 /* #endregion */
 
 
@@ -168,6 +152,5 @@
 /* #region AB 1000 PX – drei Spalten */
 @media (min-width: 1000px) {
     .vortraege-seite .referenten-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
-    .vortraege-seite .vortraege-cta { padding: 96px 24px 112px; }
 }
 /* #endregion */

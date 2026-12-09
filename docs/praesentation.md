@@ -165,6 +165,18 @@ Seitenkopf mit Bogenkante, Label-Schild, heller Button und Deko-Sticker stehen *
 - **Sonderfälle:** Ohne JavaScript, bei Handy quer (wenig Höhe) und bei der Systemeinstellung „Bewegung reduzieren“ bleibt der Vorhang einfach offen.
 - Getestet von 320 px bis 1920 px Breite und im Querformat.
 
+**So erklären wir es der Klasse (in 4 Sätzen):**
+1. Die Showtime-Seite ist am Anfang extra lang (eine „Scrollstrecke“). Die Bühne klebt dabei oben fest (`position: sticky`), man scrollt also, aber die Bühne bleibt stehen.
+2. JavaScript schaut bei jedem Scrollen nach, wie weit man schon in dieser Strecke ist, und macht daraus eine Zahl von 0 (ganz am Anfang) bis 1 (fertig).
+3. Diese Zahl gibt es als CSS-Variable `--curtain-progress` an die Bühne weiter.
+4. Das CSS schiebt die beiden Vorhänge mit dieser Zahl zur Seite: bei 0 sind sie zu, bei 1 offen, dazwischen halb. Deshalb bewegt sich der Vorhang genau mit dem Finger bzw. Mausrad.
+
+**Vergleich mit der Startseite:** Dort ist es einfacher. Sobald die Bühne in den Bildschirm kommt, bekommt sie die Klasse `ist-da` (`main.js`, IntersectionObserver), und CSS lässt die Vorhänge in 2,4 Sekunden aufgleiten (`transition`). Kein Rechnen, nur „an/aus“.
+
+**Wichtige Zeilen zum Zeigen:**
+- `showtime.js`: `fortschritt = gescrollt / (laenge * 0.75)` und `buehne.style.setProperty("--curtain-progress", ...)`
+- `showtime.css`: `transform: translateX(calc(var(--curtain-progress) * (var(--rest) - 100%)))`
+
 ---
 
 ## 10. Startseite gemeinsam neu gebaut
@@ -232,6 +244,23 @@ Fließtext ist am Handy 18 / 28 px und ab 900 px 20 / 31 px. Kontur und Schatten
 - Nunito ist eine **variable Schrift**: Eine Datei enthält alle Stärken von 400 bis 900 (`font-weight: 400 900`).
 - `unicode-range` teilt die Schrift in zwei Dateien: normale Buchstaben inkl. ä, ö, ü, ß und Sonderbuchstaben. Die zweite Datei lädt der Browser nur, wenn so ein Buchstabe auf der Seite vorkommt.
 - Nunito steht unter der SIL Open Font License und darf frei benutzt werden. Die Lizenz liegt neben der Datei.
+
+---
+
+## 16. Header verschwindet beim Runterscrollen
+
+**Idee:** Beim Lesen stört der Header, beim Zurückscrollen will man ihn wieder haben (so machen es viele Apps).
+
+**Lösung in `layout.js`:** Wir merken uns die letzte Scroll-Position (`vorher`). Ist die neue Position größer, scrollt man runter: Der Header bekommt die Klasse `ist-weg`. Ist sie kleiner, scrollt man hoch: Klasse weg. Das Wegfahren macht CSS mit `translate` und einer weichen `transition`.
+- Kleine Wackler unter 8 px werden ignoriert, sonst zappelt der Header.
+- Ganz oben (unter 150 px) und bei offenem Handy-Menü bleibt er immer sichtbar.
+- Mit der Tab-Taste kommt er auch zurück (`focusin`), damit die Seite mit Tastatur bedienbar bleibt.
+
+---
+
+## 17. Ein „Sei dabei!“ für alle Seiten
+
+Vorher hatte jede Seite unten einen eigenen Anmelde-Kasten (Vorträge, Workshops, Programm), alle etwas anders. Jetzt steht „Sei dabei!“ **einmal** im Footer in `layout.js` und erscheint auf jeder Seite gleich. Nur auf der Anmeldeseite nicht, da ist man ja schon (`AKTUELLE_SEITE === "anmelden.html"`).
 
 ---
 

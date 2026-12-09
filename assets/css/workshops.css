@@ -39,7 +39,7 @@
   display: grid;
   gap: 40px;                             /* ⬅ Abstand zwischen den Karten */
   max-width: 1100px;
-  margin: 48px auto 0;
+  margin: 48px auto 96px;                /* ⬅ unten Platz, damit die Bögen vom Footer nichts verdecken */
   padding: 0 16px;
 }
 
@@ -108,40 +108,6 @@
 /* #endregion */
 
 
-/* #region AUFRUF – blauer Kasten am Ende */
-.aufruf {
-  position: relative;
-  max-width: 720px;
-  margin: 64px 16px 0;
-  padding: 36px 20px;
-  border: var(--kontur-normal) solid var(--kontur);
-  border-radius: var(--radius-gross);
-  background: var(--blaubeere);
-  color: var(--sahne);
-  box-shadow: var(--schatten-l);
-  text-align: center;
-  font-size: 18px;
-  line-height: 27px;
-}
-.aufruf h2 { margin: 0 0 8px; font-size: 26px; line-height: 31px; }
-.aufruf p  { margin: 0 0 24px; }
-
-.aufruf__sticker {
-  position: absolute;
-  top: -34px;
-  right: 8px;                            /* ⬅ bleibt innerhalb des Bildschirms */
-  width: 68px;
-  transform: rotate(14deg);
-}
-
-.aufruf__knoepfe {
-  display: grid;                         /* ⬅ Handy: Knöpfe untereinander, gleich breit */
-  gap: 14px;
-}
-.aufruf__knoepfe .button { justify-content: center; }
-/* #endregion */
-
-
 /* #region AB 600 PX – Tablet */
 @media (min-width: 600px) {
 
@@ -161,10 +127,6 @@
   .workshop__text h2 { font-size: 30px; line-height: 36px; }
   .workshop .button { width: auto; }
 
-  .aufruf { margin: 80px auto 0; padding: 40px 32px; font-size: 20px; line-height: 30px; }
-  .aufruf h2 { font-size: 30px; line-height: 36px; }
-  .aufruf__sticker { width: 96px; top: -44px; right: -16px; }
-  .aufruf__knoepfe { display: flex; justify-content: center; gap: 16px; }
 }
 /* #endregion */
 
@@ -191,6 +153,5 @@
   }
   .workshop:nth-child(even) .workshop__bild { transform: rotate(3deg); }
 
-  .aufruf__sticker { width: 110px; top: -48px; right: -20px; }
 }
 /* #endregion */

@@ -19,7 +19,7 @@
   display: grid;
   gap: 32px;
   max-width: 1140px;
-  margin: -24px auto 0;               /* ⬅ minus = Ticket ragt etwas in die blaue Bogenkante */
+  margin: -24px auto 88px;            /* ⬅ minus = Ticket ragt etwas in die blaue Bogenkante. Unten Platz für die Footer-Bögen */
   padding: 0 16px;
   font-size: 18px;                    /* ⬅ am Handy etwas kleinere Grundschrift als die 22 px aus style.css */
   line-height: 26px;
@@ -47,8 +47,7 @@
   top: -30px;
   right: 8px;                          /* ⬅ bleibt INNERHALB der Seite, sonst kann man am Handy seitlich wischen */
   display: none;                       /* ⬅ am Handy aus: oben liegt schon die Kochmütze aus dem Seitenkopf */
-  width: 88px;
-  transform: rotate(12deg);
+  width: 88px;                         /* ⬅ steht gerade, damit das Ticket nicht schief wirkt */
 }
 
 /* ▼ Eckdaten: am Handy untereinander */
@@ -258,6 +257,10 @@
 
 
 /* #region SHOWTIME – Textfeld nur zeigen, wenn der Haken gesetzt ist */
+/* ▼ Nach dem Absenden (main.js): Danke-Karte in Minze */
+.danke { background: var(--minze); text-align: center; }
+.danke h2 { margin: 8px 0; }
+
 .schritt--showtime { background: var(--minze); }
 .feld--idee { display: none; margin-top: 16px; }
 
@@ -296,7 +299,6 @@
   width: 100%;                         /* ⬅ am Handy über die ganze Breite = leicht mit dem Daumen zu treffen */
   cursor: pointer;
 }
-.abschluss__hinweis { margin: -8px 0 0; font-size: 14px; text-align: center; opacity: .75; }
 /* #endregion */
 
 
@@ -382,7 +384,6 @@
 
   /* ▼ Knopf wieder normal breit */
   .abschluss__button { width: auto; justify-self: start; }
-  .abschluss__hinweis { text-align: left; }
 }
 /* #endregion */
 

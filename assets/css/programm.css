@@ -29,40 +29,19 @@
 /* #endregion */
 
 
-/* #region TAGESKARTEN OBEN – springen zu Tag 1 / Tag 2 */
+/* #region TAG-KNÖPFE OBEN – springen zu Tag 1 / Tag 2 (normale Buttons aus style.css) */
 .programm-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 56px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
 }
-.programm-tab {
-    display: grid;
-    justify-items: center;
-    padding: 18px 12px;
-    border: var(--kontur-normal) solid var(--kontur);
-    border-radius: var(--radius-gross);
-    background: var(--butter);
-    color: var(--kakao);
-    text-decoration: none;
-    box-shadow: var(--schatten-m);
-    transition: transform .5s var(--weich), box-shadow .5s var(--weich);
-}
-.programm-tab--minze { background: var(--minze); }
-.programm-tab:hover { transform: translateY(-4px); box-shadow: var(--schatten-l); }
-
-.programm-tab span {                      /* ⬅ "TAG 1" im Label-Stil */
-    font: 900 14px/18px Nunito, sans-serif;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-.programm-tab strong { font: 900 26px/32px Nunito, sans-serif; }
-.programm-tab small { font: 700 15px/20px Nunito, sans-serif; }
 /* #endregion */
 
 
 /* #region EIN TAG – blauer Kopf, darunter die Zeilen */
-.programm-tag { margin-bottom: 56px; }
+.programm-tag { margin-bottom: 56px; scroll-margin-top: 24px; }
 
 .programm-tag-header {
     display: flex;
@@ -88,23 +67,24 @@
 /* #endregion */
 
 
-/* #region ANMELDUNG */
-.programm-abschluss {
-    padding: 40px 24px 48px;
-    border: var(--kontur-normal) solid var(--kontur);
-    border-radius: var(--radius-gross);
-    background: var(--minze);
-    text-align: center;
-    box-shadow: var(--schatten-m);
-}
-.programm-abschluss p { margin: 0 0 24px; }
-/* #endregion */
-
-
 /* #region AB 900 PX */
 @media (min-width: 900px) {
     .programm-inhalt { padding: 96px 24px 120px; }
-    .programm-tab strong { font-size: 32px; line-height: 38px; }
     .programm-tag-header { padding: 24px 32px; }
+}
+/* #endregion */
+
+
+/* #region AB 1100 PX – beide Tage nebeneinander, Knöpfe oben braucht man dann nicht mehr */
+@media (min-width: 1100px) {
+    .programm-inhalt { max-width: 1240px; }
+    .programm-tabs { display: none; }
+    .programm-tage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;   /* ⬅ zwei gleich breite Spalten: Samstag | Sonntag */
+        gap: 40px;
+        align-items: start;
+    }
+    .programm-tag { margin-bottom: 0; }
 }
 /* #endregion */

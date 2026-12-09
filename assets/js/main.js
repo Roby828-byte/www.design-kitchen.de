@@ -28,3 +28,22 @@ document.querySelectorAll(".ablauf").forEach((liste) => {
   });
 });
 // #endregion
+
+
+// #region ANMELDEN – nach dem Absenden "Danke" zeigen (nur auf anmelden.html)
+// ▼ Das Formular verschickt nichts (kein Server). Ohne das hier würde die Seite nur neu laden.
+//   "submit" kommt erst, wenn alle Pflichtfelder (required) ausgefüllt sind – das prüft der Browser selbst.
+const formular = document.querySelector(".formular");
+if (formular) {
+  formular.addEventListener("submit", (ereignis) => {
+    ereignis.preventDefault();                                   // ⬅ Seite NICHT neu laden
+    formular.innerHTML = `
+      <div class="schritt danke">
+        <h2>Danke für deine Anmeldung!</h2>
+        <p>Wir freuen uns auf dich bei der design kitchen 2027.</p>
+        <a class="button mit-pfeil" href="programm.html">Programm ansehen</a>
+      </div>`;
+    formular.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+// #endregion

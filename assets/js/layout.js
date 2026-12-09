@@ -83,6 +83,22 @@ class DkHeader extends HTMLElement {
       const offen = knopf.getAttribute("aria-expanded") === "true";
       knopf.setAttribute("aria-expanded", String(!offen));
     });
+
+    // ▼ RUNTER SCROLLEN = Header weg, HOCH SCROLLEN = Header wieder da.
+    //   Wir merken uns, wo die Seite beim letzten Mal stand, und vergleichen.
+    //   Das Wegfahren selbst macht das CSS (dk-header.ist-weg in style.css).
+    let vorher = window.scrollY;
+    window.addEventListener("scroll", () => {
+      const jetzt = window.scrollY;
+      if (Math.abs(jetzt - vorher) < 8) return;          // ⬅ kleines Wackeln ignorieren
+      const runter = jetzt > vorher && jetzt > 150;       // ⬅ ganz oben bleibt er immer sichtbar
+      const menueOffen = knopf.getAttribute("aria-expanded") === "true";
+      this.classList.toggle("ist-weg", runter && !menueOffen);
+      vorher = jetzt;
+    }, { passive: true });
+
+    // ▼ Wer mit der Tab-Taste in den Header springt, soll ihn auch sehen
+    this.addEventListener("focusin", () => this.classList.remove("ist-weg"));
   }
 }
 // ▼ Hier wird der neue Tag beim Browser angemeldet: "<dk-header> = DkHeader"
@@ -95,8 +111,19 @@ customElements.define("dk-header", DkHeader);
 class DkFooter extends HTMLElement {
   connectedCallback() {
 
+    // ▼ "Sei dabei!" steht auf jeder Seite unten, nur auf der Anmeldeseite nicht (da ist man ja schon)
+    const aufruf = AKTUELLE_SEITE === "anmelden.html" ? "" : `
+        <div class="site-footer__aufruf innen">
+          <img class="sticker site-footer__sticker schwebt" src="assets/img/sticker/dk_sticker_ticket_web.svg" alt="">
+          <h2 class="titel">Sei dabei!</h2>
+          <p>Zwei Tage voller Kreativität, Inspiration und neuer Perspektiven.</p>
+          <a href="anmelden.html" class="button">Jetzt anmelden</a>
+        </div>`;
+
     this.innerHTML = `
-      <footer class="site-footer">
+      <footer class="site-footer bogen">
+        ${aufruf}
+
         <div class="site-footer__inhalt innen">
 
           <!-- ▼ Spalte 1: Logo und unser Satz aus dem Stylescape -->
