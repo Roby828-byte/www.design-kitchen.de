@@ -151,11 +151,14 @@ class DkFooter extends HTMLElement {
             <p>Alte Kongresshalle München<br>Am Bavariapark 14<br>80339 München</p>
           </div>
 
-          <!-- ▼ Spalte 4: Social Media. Nur Text, weil es den Kanal (noch) nicht gibt = keine toten Links -->
+          <!-- ▼ Spalte 4: Social Media. Den Kanal gibt es (noch) nicht, deshalb führen die Links
+                 wie beim Livestream-Player auf die Startseiten von Instagram und YouTube.
+                 target="_blank" = neuer Tab, rel="noopener noreferrer" = fremde Seite kann unsere nicht steuern -->
           <div class="site-footer__spalte">
             <h2>Folge uns</h2>
-            <p>Instagram und YouTube</p>
             <p><strong>@designteam_muenchen</strong></p>
+            <a href="https://www.instagram.com/" class="mit-pfeil" target="_blank" rel="noopener noreferrer">Instagram<span class="nur-vorlesen"> (öffnet einen neuen Tab)</span></a>
+            <a href="https://www.youtube.com/" class="mit-pfeil" target="_blank" rel="noopener noreferrer">YouTube<span class="nur-vorlesen"> (öffnet einen neuen Tab)</span></a>
           </div>
 
         </div>
