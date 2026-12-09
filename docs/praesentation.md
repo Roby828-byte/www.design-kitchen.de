@@ -264,4 +264,41 @@ Vorher hatte jede Seite unten einen eigenen Anmelde-Kasten (Vorträge, Workshops
 
 ---
 
+## 18. „Linie halten“ mit Subgrid (Workshop-Karten und Programm)
+
+**Problem:** Die drei Workshop-Karten haben unterschiedlich lange Titel („Illustrieren für die Duolingo-App“ braucht zwei Zeilen). Dadurch standen Unterzeile und rote Buttons auf verschiedenen Höhen. Im Programm war es ähnlich: Samstag hat eine zweizeilige Namensliste, die Zeilen waren dort höher als am Sonntag.
+
+**Lösung:** CSS Grid mit `subgrid`. Das große Raster legt die Zeilen fest, die Karten (bzw. die beiden Tage) übernehmen sie mit `grid-template-rows: subgrid`. Jede Zeile ist dann so hoch wie der höchste Inhalt in dieser Zeile, über alle Karten hinweg.
+- Workshop-Karten: 4 Zeilen (Foto | Titel | „mit …“ | Button). Titel, Unterzeile und Button stehen in allen drei Karten exakt auf einer Höhe.
+- Programm (ab 1100 px, beide Tage nebeneinander): 1 Zeile Kopf + 7 Zeilen mit `1fr`. `1fr` heißt hier: alle Zeilen gleich hoch. Samstag hat nur 6 Punkte, dort bleibt die 7. Zeile leer.
+- So erklären wir es: „Subgrid ist wie ein gemeinsames Linienblatt. Jede Karte schreibt auf denselben Linien.“
+
+---
+
+## 19. Pop-up nach der Anmeldung mit `<dialog>`
+
+Nach „Verbindlich anmelden“ öffnet sich ein Pop-up: „Du bist dabei, [Vorname]!“. Dafür gibt es in HTML das Element `<dialog>`. `main.js` öffnet es mit `showModal()`.
+- Der Browser macht vieles selbst: dunkler Hintergrund (`::backdrop`), Esc schließt, die Tastatur bleibt im Pop-up.
+- Der Vorname ist das erste Wort aus dem Namensfeld. Wir setzen ihn mit `textContent` ein, nicht mit `innerHTML`. So kann niemand über das Formular HTML in die Seite schmuggeln.
+- Nach dem Schließen ersetzt die Danke-Karte das Formular.
+- Es wird keine echte E-Mail verschickt (kein Server). Das Pop-up zeigt, wie es bei einer echten Anmeldung wäre.
+
+---
+
+## 20. Showtime: blauer Kopf wie überall, dann die Bühne
+
+Feedback: Die Seite sah anders aus als alle anderen, oben waren die Vorhang-Bögen ungleich abgeschnitten und unten lag ein schwarzer Balken.
+- Oben steht jetzt derselbe blaue Seitenkopf wie auf allen Unterseiten, nur mit anderen Stickern (Scheinwerfer, Funkeln).
+- Darunter die Bühne. Der Vorhang bleibt zu, solange man den Kopf sieht, und geht auf, sobald die Bühne oben ankommt (showtime.js musste dafür nicht geändert werden).
+- Die Bögen sind mit `background-position: center` ausgerichtet: Das Muster startet in der Mitte, links und rechts ist es gleich angeschnitten.
+- Statt des schwarzen Balkens laufen die offenen Vorhänge links und rechts im Livestream-Teil weiter bis zum Footer (`::before` und `::after`). Die Falten haben dieselbe Breite (44 px), damit sie nahtlos weiterlaufen.
+
+---
+
+## 21. Kein weißer Streifen mehr vor dem Footer
+
+Der Footer hatte `margin-top: 22px` für seine Bögen. In diesem Abstand sah man den hellen Seitenhintergrund, das fiel nach dunklen Abschnitten (Bühne) als weißer Streifen auf. Jetzt hat der Footer keinen Abstand mehr: Die Bögen ragen in den Abschnitt davor, zwischen den Bögen sieht man dessen Farbe.
+
+---
+
 *(Hier weitere Punkte ergänzen, sobald wir etwas Spannendes lösen.)*

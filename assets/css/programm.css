@@ -79,12 +79,26 @@
 @media (min-width: 1100px) {
     .programm-inhalt { max-width: 1240px; }
     .programm-tabs { display: none; }
+    /* ▼ Alle Programmpunkte gleich hoch, an BEIDEN Tagen. Trick: Subgrid.
+         Das Raster hat 8 Zeilen: 1 für den blauen Kopf + 7 für die Programmpunkte.
+         1fr = jede Zeile so hoch wie der höchste Punkt (egal ob Samstag oder Sonntag).
+         Samstag hat nur 6 Punkte, die 7. Zeile bleibt dort einfach leer. */
     .programm-tage {
         display: grid;
-        grid-template-columns: 1fr 1fr;   /* ⬅ zwei gleich breite Spalten: Samstag | Sonntag */
-        gap: 40px;
-        align-items: start;
+        grid-template-columns: 1fr 1fr;            /* ⬅ zwei gleich breite Spalten: Samstag | Sonntag */
+        grid-template-rows: auto repeat(7, 1fr);   /* ⬅ Kopf + 7 gleich hohe Zeilen */
+        gap: 10px 40px;                            /* ⬅ 10 px zwischen den Zeilen, 40 px zwischen den Tagen */
     }
-    .programm-tag { margin-bottom: 0; }
+    .programm-tag {
+        display: grid;
+        grid-row: span 8;                          /* ⬅ jeder Tag geht über alle 8 Zeilen … */
+        grid-template-rows: subgrid;               /* ⬅ … und benutzt dieselben Zeilen wie der Nachbar-Tag */
+        margin-bottom: 0;
+    }
+    .programm-tag-header { margin-bottom: 10px; }  /* ⬅ + 10 px Zeilenabstand = 20 px wie vorher */
+    .programm-tag .ablauf {
+        grid-row: span 7;                          /* ⬅ die Liste geht über die 7 Programm-Zeilen */
+        grid-template-rows: subgrid;               /* ⬅ zweite Ebene: jede Zeile der Liste = eine Zeile vom großen Raster */
+    }
 }
 /* #endregion */

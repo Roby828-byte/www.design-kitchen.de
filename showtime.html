@@ -6,6 +6,8 @@
      Zuständig: Anna (Vorhang-Idee und Gestaltung)
      Überarbeitet: Vorhang funktioniert jetzt auf allen Geräten
 
+     Oben steht der blaue Seitenkopf wie auf allen Unterseiten, darunter die Bühne.
+
      So funktioniert der Vorhang:
      1. Der Bereich .showtime-scroll ist höher als der Bildschirm (Scrollstrecke).
      2. Darin "klebt" die Bühne (position: sticky) und bleibt stehen.
@@ -44,6 +46,19 @@
     <!-- #region INHALT -->
     <main class="showtime-seite">
 
+        <!-- #region SEITENKOPF – wie auf allen Unterseiten (style.css), nur andere Sticker.
+             Die Bühne darunter rutscht ein Stück unter den Bogen (showtime.css) -->
+        <section class="seitenkopf">
+            <p class="label">design kitchen 2027</p>
+            <h1 class="schriftzug">It's Showtime!</h1>
+            <p class="seitenkopf__text">Du bist kreativ? Du suchst Partnerschaften? Ein neues Projekt?</p>   <!-- ⬅ Originaltext, erster Teil -->
+            <p class="seitenkopf__zeiten">Samstag 15 bis 17 Uhr · Sonntag 15 bis 16.30 Uhr</p>   <!-- ⬅ Zeiten aus dem Programm -->
+            <img class="sticker sticker--links" src="assets/img/sticker/dk_sticker_scheinwerfer_web.svg" alt="">
+            <img class="sticker sticker--rechts" src="assets/img/sticker/dk_sticker_funkeln_web.svg" alt="">
+        </section>
+        <!-- #endregion -->
+
+
         <!-- #region VORHANG – Scrollstrecke mit klebender Bühne -->
         <section class="showtime-scroll" id="showtime">
 
@@ -56,8 +71,9 @@
                 <!-- ▼ Was hinter dem Vorhang steht (nur Überschrift, Text, Knopf, damit es auf jeden Bildschirm passt) -->
                 <div class="showtime-heading">
                     <p class="label">Bühne frei</p>
-                    <h1 class="schriftzug">It's Showtime!</h1>
-                    <p>Du bist kreativ? Du suchst Partnerschaften? Ein neues Projekt? Hast einen ungewöhnlichen Gestaltungsansatz und frische Ideen? Dann her damit und ab auf die große Bühne! Präsentiere Dich Deinem Publikum.</p>
+                    <!-- ▼ Originaltext, zweiter Teil. h2, weil oben im Seitenkopf schon die h1 steht (nur eine h1 pro Seite) -->
+                    <h2 class="schriftzug">Ab auf die große Bühne!</h2>
+                    <p>Hast einen ungewöhnlichen Gestaltungsansatz und frische Ideen? Dann her damit! Präsentiere Dich Deinem Publikum.</p>
                     <a href="anmelden.html" class="button button--butter">Jetzt anmelden</a>
                 </div>
 
@@ -77,16 +93,16 @@
                     <span class="curtain-hinweis__pfeil">↓</span>
                 </p>
 
-                <!-- ▼ Oberer Bühnenvorhang mit Bogenkante und untere Bühnenkante -->
+                <!-- ▼ Oberer Bühnenvorhang mit Bogenkante. Unten kein dunkler Balken mehr:
+                       Die Seitenvorhänge laufen im Livestream-Teil einfach weiter (showtime.css) -->
                 <div class="curtain-top" aria-hidden="true"></div>
-                <div class="stage-bottom" aria-hidden="true"></div>
 
             </div>
         </section>
         <!-- #endregion -->
 
 
-        <!-- #region LIVESTREAM – nach dem Vorhang. Links Infos, rechts der Live-Player -->
+        <!-- #region LIVESTREAM – nach dem Vorhang, noch auf der Bühne (Vorhänge links und rechts). Links Infos, rechts der Live-Player -->
         <section class="showtime-infos">
             <div class="showtime-infos__inhalt">
 

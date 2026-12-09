@@ -193,6 +193,10 @@ h3 { font: 800 20px/26px Nunito, sans-serif; }       /* ⬅ H3 (am Desktop 22 / 
   font: 800 17px/22px Nunito, sans-serif;
   box-shadow: var(--schatten-s);
 }
+/* ▼ Beim kleinen Button wächst der Schatten nur um 2 px (sonst sah er beim Hovern "lang" aus).
+     Faustregel: Button 2 px hoch + Schatten 2 px länger = Unterkante bleibt, wo sie war */
+.button--klein:hover  { box-shadow: 0 7px 0 var(--schatten); }
+.button--klein:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--schatten); }   /* ⬅ 3 + 2 = 5 px wie vorher */
 
 /* ▼ Mehrere Buttons nebeneinander, umbrechen wenn's eng wird */
 .knoepfe {
@@ -326,7 +330,10 @@ a:hover .mit-pfeil::after, a.mit-pfeil:hover::after { translate: 4px 0; }   /* �
   border-radius: 0 0 50% 50% / 0 0 32px 32px;   /* ⬅ Bogenkante unten statt gerader Linie */
   overflow-wrap: break-word;
 }
-.seitenkopf .schriftzug { hyphens: auto; }   /* ⬅ nur der große Titel darf trennen (geht dank lang="de") */
+.seitenkopf .schriftzug {
+  margin-bottom: .3em;                   /* ⬅ Platz für Unterlängen (g, p, y) + Schatten, z. B. "Vorträge" */
+  hyphens: auto;                         /* ⬅ nur der große Titel darf trennen (geht dank lang="de") */
+}
 .seitenkopf p { text-wrap: balance; }        /* ⬅ Zeilen gleich lang, kein einzelnes "2027." allein in der letzten Zeile */
 .seitenkopf__text {
   max-width: 600px;
@@ -353,6 +360,7 @@ a:hover .mit-pfeil::after, a.mit-pfeil:hover::after { translate: 4px 0; }   /* �
 /* <li class="zeile"> Uhrzeit-Schild, Titel (+ kleiner Text), Sticker rechts </li> */
 .ablauf {
   display: grid;
+  grid-auto-rows: 1fr;                   /* ⬅ 1fr = alle Zeilen so hoch wie die höchste (alles gleich groß) */
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -458,7 +466,8 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
 /* #region FOOTER – kommt aus assets/js/layout.js (<dk-footer>) */
 .site-footer {
   --bogen-farbe: var(--blaubeere);           /* ⬅ .bogen: blaue Fläche mit Bögen oben, wie die Abschnitte */
-  margin-top: 22px;                          /* ⬅ Platz für die Bögen */
+  /* ⬅ kein margin-top: Die Bögen ragen 22 px in den Abschnitt davor. Zwischen den Bögen
+       sieht man dessen Farbe (auch die dunkle Bühne). Vorher blitzte hier ein heller Streifen durch */
   padding-top: 40px;
   color: var(--sahne);
   font-family: Nunito, sans-serif;

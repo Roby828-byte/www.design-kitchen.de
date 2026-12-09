@@ -351,6 +351,28 @@
 /* #endregion */
 
 
+/* #region POP-UP – nach dem Absenden (dialog in anmelden.html, geöffnet von main.js) */
+.popup {
+  width: min(440px, 100% - 40px);
+  padding: 32px 28px 28px;
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: var(--radius-gross);
+  background: var(--sahne);
+  color: var(--text);
+  text-align: center;
+  box-shadow: var(--schatten-l);
+}
+.popup[open] { animation: popup-auf .4s var(--weich); }   /* ⬅ springt kurz auf, statt einfach da zu sein */
+@keyframes popup-auf {
+  from { opacity: 0; scale: .9; }
+}
+.popup::backdrop { background: rgba(74, 52, 40, .6); }    /* ⬅ ::backdrop = die Fläche hinter dem Pop-up (Kakao, halb durchsichtig) */
+.popup__sticker { width: 72px; margin: 0 auto 8px; }
+.popup h2 { margin: 0 0 10px; }
+.popup p { margin: 0 0 24px; }
+/* #endregion */
+
+
 /* #region AB 600 PX – großes Handy quer und Tablet */
 @media (min-width: 600px) {
 

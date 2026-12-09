@@ -186,7 +186,7 @@
                                 <img class="option__sticker" src="assets/img/sticker/dk_sticker_tasse_web.svg" alt="">
                                 <span class="option__inhalt">
                                     <strong>Kein Workshop</strong>
-                                    <small>lieber Kaffee und Vorträge</small>
+                                    <small>lieber Kaffee und Netzwerken</small>
                                 </span>
                             </label>
                         </div>
@@ -225,7 +225,7 @@
                                 <img class="option__sticker" src="assets/img/sticker/dk_sticker_tasse_web.svg" alt="">
                                 <span class="option__inhalt">
                                     <strong>Kein Workshop</strong>
-                                    <small>lieber Kaffee und Vorträge</small>
+                                    <small>lieber Kaffee und Netzwerken</small>
                                 </span>
                             </label>
                         </div>
@@ -266,6 +266,20 @@
                 <!-- #endregion -->
 
             </form>
+            <!-- #endregion -->
+
+
+            <!-- #region POP-UP – erscheint nach "Verbindlich anmelden". main.js öffnet es mit showModal().
+                 <dialog> kann der Browser selbst: dunkler Hintergrund, Esc schließt, Tastatur bleibt im Pop-up.
+                 Es wird in Wirklichkeit keine E-Mail verschickt (kein Server), das Pop-up zeigt nur, wie es wäre -->
+            <dialog class="popup" id="danke-popup" aria-labelledby="popup-titel">
+                <img class="popup__sticker" src="assets/img/sticker/dk_sticker_herz_web.svg" alt="">
+                <h2 id="popup-titel">Du bist dabei<span class="popup__name"></span>!</h2>   <!-- ⬅ main.js setzt hier ", Vorname" ein -->
+                <p>Wir haben dir eine Bestätigung an deine E-Mail geschickt. Schau auch im Spam-Ordner nach.</p>
+                <form method="dialog">   <!-- ⬅ method="dialog" = Knopf schließt nur das Pop-up, schickt nichts ab -->
+                    <button class="button">Schließen</button>
+                </form>
+            </dialog>
             <!-- #endregion -->
 
         </div>

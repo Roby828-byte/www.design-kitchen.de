@@ -13,10 +13,24 @@
 /* #region GRUNDLAGEN – Werte, die mehrere Teile benutzen */
 .showtime-seite {
   --rest: clamp(28px, 7vw, 96px);      /* ⬅ so breit bleibt vom offenen Vorhang an jeder Seite sichtbar */
-  --dunkel: #2d2019;                   /* ⬅ noch dunkleres Kakao für Schatten auf der Bühne */
 
   background: var(--kakao);            /* ⬅ Bühnenboden, damit zwischen Vorhang und Infos keine helle Lücke ist */
 }
+
+/* ▼ Falten vom Vorhang: einmal hier, damit Vorhang und Streifen im Livestream-Teil gleich aussehen */
+.showtime-seite {
+  --falten: repeating-linear-gradient(90deg, transparent 0 22px, rgba(74, 52, 40, .18) 22px 26px, transparent 26px 44px);
+}
+/* #endregion */
+
+
+/* #region SEITENKOPF – kommt aus style.css. Hier nur: Zeiten-Zeile und die Bühne rutscht unter den Bogen */
+.showtime-seite .seitenkopf { z-index: 20; }      /* ⬅ liegt über dem oberen Vorhang */
+.seitenkopf__zeiten {
+  margin: 16px 0 0;
+  font: 800 16px/22px Nunito, sans-serif;
+}
+.showtime-scroll { margin-top: -32px; }           /* ⬅ so tief wie der Bogen: in den Ecken sieht man den roten Vorhang statt einer Lücke */
 /* #endregion */
 
 
@@ -86,6 +100,9 @@
   background: rgba(255, 200, 87, .12);   /* ⬅ Butter, fast durchsichtig */
   clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);   /* ⬅ schneidet ein Dreieck (Lichtkegel) aus */
   pointer-events: none;
+  /* ▼ Licht wird nach unten schwächer und hört weich auf (statt hart an der Bühnenkante) */
+  -webkit-mask-image: linear-gradient(#000 50%, transparent 92%);
+          mask-image: linear-gradient(#000 50%, transparent 92%);
 }
 .spotlight-left  { left: 2%;  transform: rotate(-15deg); }
 .spotlight-right { right: 2%; transform: rotate(15deg); }
@@ -100,13 +117,8 @@
   z-index: 10;
   width: 50.5%;                        /* ⬅ etwas mehr als die Hälfte: in der Mitte keine Lücke */
   background-color: var(--tomate);
-  /* ▼ Falten: dunkle Streifen, die sich wiederholen */
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0 22px,
-    rgba(74, 52, 40, .18) 22px 26px,
-    transparent 26px 44px
-  );
+  background-image: var(--falten);     /* ⬅ Falten: dunkle Streifen, die sich wiederholen (oben definiert) */
+  background-size: 44px 100%;          /* ⬅ eine Falte = 44 px breit. Mit background-position (unten) starten die Falten an der Innenkante */
   pointer-events: none;
   will-change: transform;              /* ⬅ Browser bereitet die Bewegung vor = flüssiger */
 }
@@ -115,11 +127,13 @@
      Bei 0 bewegt sich nichts, bei 1 ist der Vorhang bis auf "--rest" zur Seite geschoben. */
 .curtain-left {
   left: 0;
+  background-position: right top;      /* ⬅ Falten an der Innenkante ausrichten = passen zum Streifen darunter */
   border-right: var(--kontur-normal) solid var(--kakao);
   transform: translateX(calc(var(--curtain-progress) * (var(--rest) - 100%)));
 }
 .curtain-right {
   right: 0;
+  background-position: left top;
   border-left: var(--kontur-normal) solid var(--kakao);
   transform: translateX(calc(var(--curtain-progress) * (100% - var(--rest))));
 }
@@ -187,29 +201,39 @@
   height: 22px;
   background: radial-gradient(circle at 50% 0, var(--tomate) 20px, var(--kakao) 21px 24px, transparent 25px);
   background-size: 48px 24px;
+  background-position: center top;     /* ⬅ Muster startet in der Mitte: links und rechts gleich angeschnitten */
 }
 
-.stage-bottom {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 12;
-  height: 28px;
-  border-top: var(--kontur-normal) solid var(--kakao);
-  background: var(--dunkel);              /* ⬅ dunkler Bühnenboden (vorher blau, das wirkte wie ein Fremdkörper) */
-  pointer-events: none;
-}
 /* #endregion */
 
 
 /* #region LIVESTREAM – Infos und Live-Player nach dem Vorhang */
 .showtime-infos {
-  padding: 64px 20px 88px;
-  background: radial-gradient(ellipse at 70% 30%, rgba(255, 200, 87, .14), transparent 60%), var(--kakao);   /* ⬅ warmes Licht */
+  position: relative;
+  padding: 64px calc(var(--rest) + 20px) 88px;   /* ⬅ links/rechts Platz für die Vorhang-Streifen */
+  background:
+    linear-gradient(var(--kakao), rgba(74, 52, 40, 0) 160px),                       /* ⬅ oben reines Kakao = keine Kante zur Bühne */
+    radial-gradient(ellipse at 70% 30%, rgba(255, 200, 87, .14), transparent 60%),   /* ⬅ warmes Licht */
+    var(--kakao);
   color: var(--sahne);
 }
+
+/* ▼ Die offenen Vorhänge laufen hier links und rechts weiter bis zum Footer (gleiche Breite wie --rest) */
+.showtime-infos::before,
+.showtime-infos::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--rest);
+  background: var(--falten), var(--tomate);
+  background-size: 44px 100%;          /* ⬅ gleich wie beim Vorhang, damit die Falten nahtlos weiterlaufen */
+}
+.showtime-infos::before { left: 0;  border-right: var(--kontur-normal) solid var(--kakao); background-position: right top; }
+.showtime-infos::after  { right: 0; border-left:  var(--kontur-normal) solid var(--kakao); background-position: left top; }
+
 .showtime-infos__inhalt {
+  position: relative;                  /* ⬅ liegt über den Streifen */
   display: grid;
   gap: 40px;
   max-width: 1100px;
@@ -241,10 +265,10 @@
     background: radial-gradient(circle at 50% 0, var(--tomate) 28px, var(--kakao) 29px 32px, transparent 33px);
     background-size: 64px 32px;
   }
-  .stage-bottom { height: 40px; }
   .curtain-hinweis { font-size: 18px; padding: 10px 22px; }
+  .showtime-scroll { margin-top: -56px; }        /* ⬅ Bogen vom Seitenkopf ist ab 600 px tiefer (style.css) */
 
-  .showtime-infos { padding: 88px 32px 104px; }
+  .showtime-infos { padding: 88px calc(var(--rest) + 32px) 104px; }
 }
 /* #endregion */
 
@@ -259,8 +283,7 @@
     background: radial-gradient(circle at 50% 0, var(--tomate) 36px, var(--kakao) 37px 40px, transparent 41px);
     background-size: 80px 40px;
   }
-  .stage-bottom { height: 50px; }
-  .showtime-infos__inhalt { grid-template-columns: .8fr 1.2fr; align-items: center; gap: 64px; }   /* ⬅ Infos links, Player rechts */
+  .showtime-infos__inhalt { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }   /* ⬅ Infos links, Player rechts, beide gleich breit (Player etwas kleiner als vorher) */
 }
 /* #endregion */
 

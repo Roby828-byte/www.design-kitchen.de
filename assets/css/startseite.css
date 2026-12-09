@@ -88,7 +88,14 @@
   from { scale: .94; }
   to   { scale: 1.05; }
 }
-.live-stern strong { display: block; margin: 1px 0; font-size: 24px; line-height: 26px; font-weight: 900; letter-spacing: .04em; }
+.live-stern strong {
+  display: flex;                                  /* ⬅ Punkt und "LIVE" in einer Zeile */
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 2px 0;
+  font-size: 24px; line-height: 26px; font-weight: 900; letter-spacing: .04em;
+}
 
 /* ▼ Zackenform: clip-path schneidet einen Stern aus. Außen Kakao (Kontur), innen Butter */
 .live-stern__zacken,
@@ -106,9 +113,9 @@
 }
 
 .live-stern__punkt {
-  width: 10px;
-  height: 10px;
-  margin: 0 auto 4px;
+  flex: none;                                     /* ⬅ Punkt bleibt rund, wird nie gequetscht */
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--tomate);
   animation: blinken 2.4s ease-in-out infinite;   /* ⬅ blinken kommt aus style.css (Live-Player) */
@@ -168,7 +175,6 @@
   border-radius: var(--radius-gross);
   background: var(--minze);
   box-shadow: var(--schatten-m);
-  interpolate-size: allow-keywords;               /* ⬅ neu in CSS: erlaubt Animation bis "auto" */
 }
 .tag__kopf {
   display: flex;
@@ -193,17 +199,9 @@
   background: var(--butter);
   font: 900 24px/1 Nunito, sans-serif;
   box-shadow: var(--schatten-xs);
-  transition: rotate .6s var(--weich);
+  transition: rotate .25s var(--weich);           /* ⬅ nur das Plus dreht sich kurz, die Karte klappt sofort auf */
 }
 .tag[open] .tag__kopf::after { rotate: 45deg; }
-
-/* ▼ Weiches Auf- und Zuklappen (Chrome, Edge). Andere Browser klappen einfach ohne Animation */
-.tag::details-content {
-  block-size: 0;
-  overflow: clip;
-  transition: block-size .7s var(--weich), content-visibility .7s allow-discrete;
-}
-.tag[open]::details-content { block-size: auto; }
 .tag .ablauf { padding-bottom: 18px; }
 /* #endregion */
 
@@ -233,7 +231,6 @@
   transition: transform .7s var(--weich), box-shadow .7s var(--weich);
 }
 .workshop-karte:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: var(--schatten-l); }
-.workshop-karte--minze { background: var(--minze); }
 
 .workshop-karte img {
   width: 100%;
@@ -241,13 +238,23 @@
   object-fit: cover;
   border-bottom: var(--kontur-normal) solid var(--kontur);
 }
-.workshop-karte__text { display: grid; gap: 4px; padding: 18px 20px 22px; font-size: 16px; line-height: 22px; }
+/* ▼ Text als Spalte: Titel, "mit …", Button. flex: 1 = füllt die Karte bis unten aus */
+.workshop-karte__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 18px 20px 24px;
+  font-size: 16px;
+  line-height: 22px;
+}
 .workshop-karte h3 { margin: 0; }
+.workshop-karte h3 + span { margin-bottom: 18px; }   /* ⬅ Mindestabstand zum Button */
 
 /* ▼ "Mehr erfahren" sieht aus wie ein kleiner Button (die ganze Karte ist der Link) */
 .mehr {
-  justify-self: start;
-  margin-top: 12px;
+  margin-top: auto;                               /* ⬅ auto = schiebt den Button ganz nach unten. So stehen alle drei auf einer Linie */
   padding: 7px 16px;
   border: var(--kontur-fein) solid var(--kontur);
   border-radius: 14px;
@@ -259,47 +266,37 @@
 /* #endregion */
 
 
-/* #region VORTRÄGE – sechs Sprecherkarten */
+/* #region VORTRÄGE – kompakte Reihe: 6 runde Portraits mit Name und Vortrag, darunter ein großer Button
+   Die großen Karten mit allen Infos gibt es nur auf vortraege.html. Hier nur eine kleine Vorschau. */
 .sprecher {
   --bogen-farbe: var(--sahne);
   padding: 72px 0 104px;
 }
 .sprecher .titel { --fuellung: var(--blaubeere); }
 
-.sprecher-karten {
+.sprecher-reihe {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));   /* ⬅ am Handy schon zwei nebeneinander */
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));   /* ⬅ Handy: 3 nebeneinander, also 2 Reihen */
+  gap: 28px 14px;
   margin: 0;
   padding: 0;
   list-style: none;
+  text-align: center;
 }
-.sprecher-karten li { display: grid; }                 /* ⬅ alle Karten einer Reihe gleich hoch */
-
-.sprecher-karte {
-  padding: 10px 10px 16px;
-  border: var(--kontur-normal) solid var(--kontur);
-  border-radius: 24px;
-  background: var(--sahne);
-  color: var(--text);
-  text-decoration: none;
-  box-shadow: var(--schatten-m);
-  transition: transform .7s var(--weich), box-shadow .7s var(--weich);
-}
-.sprecher-karte:hover { transform: translateY(-6px); box-shadow: var(--schatten-l); }
-
-.sprecher-karte img {
+.sprecher-reihe img {
+  display: block;
   width: 100%;
-  aspect-ratio: 1;
+  max-width: 150px;
+  aspect-ratio: 1;                                    /* ⬅ quadratisch … */
+  margin: 0 auto 12px;
   object-fit: cover;
-  margin-bottom: 12px;
-  border: var(--kontur-fein) solid var(--kontur);
-  border-radius: 16px;
-  transition: rotate .7s var(--weich);
+  object-position: center top;                        /* ⬅ Köpfe nicht abschneiden */
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: 50%;                                 /* ⬅ … und dann rund */
+  box-shadow: var(--schatten-s);
 }
-.sprecher-karte:hover img { rotate: -2deg; }
-.sprecher-karte h3 { margin: 10px 0 2px; font-size: 18px; line-height: 23px; }
-.sprecher-karte__name { font: 800 15px/20px Nunito, sans-serif; color: var(--blaubeere); }
+.sprecher-reihe__name  { display: block; font: 800 15px/20px Nunito, sans-serif; color: var(--blaubeere); }
+.sprecher-reihe__titel { display: block; margin-top: 2px; font: 700 14px/19px Nunito, sans-serif; }
 
 .sprecher__mehr { margin: 48px 0 0; text-align: center; }
 /* #endregion */
@@ -324,7 +321,7 @@
   z-index: 3;
   height: 46px;
   background:
-    radial-gradient(circle at 50% 0, var(--tomate) 20px, var(--kakao) 21px 24px, transparent 25px) 0 22px / 48px 24px repeat-x,
+    radial-gradient(circle at 50% 0, var(--tomate) 20px, var(--kakao) 21px 24px, transparent 25px) center 22px / 48px 24px repeat-x,   /* ⬅ center = Muster startet in der Mitte */
     linear-gradient(var(--tomate) 0 22px, transparent 0);
 }
 
@@ -362,7 +359,7 @@
   .hero__sticker { width: 80px; }
   .hero__sticker--muetze  { top: -64px; left: 8%; }
   .hero__sticker--palette { top: -58px; right: 8%; }
-  .live-stern { width: 136px; font-size: 14px; line-height: 17px; }
+  .live-stern { width: 144px; font-size: 14px; line-height: 17px; }
   .live-stern strong { font-size: 28px; line-height: 30px; }
 
   .eckdaten { grid-template-columns: 1fr 1fr; }
@@ -372,17 +369,16 @@
   /* ▼ Workshop-Karten liegen quer: Foto links, Text rechts */
   .workshop-karte { flex-direction: row; }
   .workshop-karte img { width: 42%; aspect-ratio: auto; border-bottom: 0; border-right: var(--kontur-normal) solid var(--kontur); }
-  .workshop-karte__text { align-content: center; }
+  .workshop-karte__text { justify-content: center; }       /* ⬅ hier liegt die Karte quer: Text mittig neben dem Foto */
+  .workshop-karte .mehr { margin-top: 0; }
 
-  .sprecher-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .sprecher-karte { padding: 12px 12px 18px; }
 }
 /* #endregion */
 
 
 /* #region AB 900 PX – Tablet quer und Desktop */
 @media (min-width: 900px) {
-  .hero { padding: 196px 0 128px; border-radius: 0 0 50% 50% / 0 0 80px 80px; }
+  .hero { padding: clamp(150px, 18vh, 196px) 0 128px; border-radius: 0 0 50% 50% / 0 0 80px 80px; }   /* ⬅ Abstand oben passt sich der Bildschirmhöhe an: MacBook weniger, großer Monitor mehr */
   .hero__inhalt { grid-template-columns: 1fr 1.05fr; align-items: center; gap: 56px; }
   .hero__text { text-align: left; }
   .hero__logo { margin: 0; max-width: 460px; }
@@ -396,22 +392,38 @@
   .eckdaten__teil { padding: 18px 24px; }
   .eckdaten__teil--abriss { grid-column: auto; border-top: 0 !important; border-left: 3px dashed var(--kontur); }
 
-  .programm { padding: 96px 0 128px; }
+  .programm { padding: 64px 0 128px; }                     /* ⬅ oben weniger Luft, das Ticket steht ja schon darüber */
   .programm__inhalt { grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: start; }
   .programm__intro { position: sticky; top: 120px; }       /* ⬅ Text bleibt stehen, während man die Tage anschaut */
   .tag { padding: 0 20px; }
   .tag__datum { font-size: 24px; line-height: 30px; }
 
   .workshops, .sprecher { padding: 96px 0 128px; }
-  .workshop-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .workshop-karte { flex-direction: column; }
+  /* ▼ "Linie halten" mit Subgrid: Jede Karte bekommt 4 Zeilen (Foto | Titel | mit … | Button).
+       subgrid = die Karten benutzen die Zeilen vom Eltern-Raster mit. So ist z. B. die Titelzeile
+       überall so hoch wie der längste Titel ("Duolingo-App" hat 2 Zeilen), und alles darunter
+       steht in allen drei Karten auf derselben Höhe. */
+  .workshop-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+  .workshop-karte {
+    display: grid;
+    grid-row: span 4;                                       /* ⬅ Karte geht über alle 4 Zeilen */
+    grid-template-rows: subgrid;                            /* ⬅ … und übernimmt deren Höhen */
+  }
   .workshop-karte img { width: 100%; aspect-ratio: 4 / 3; border-right: 0; border-bottom: var(--kontur-normal) solid var(--kontur); }
-  .workshop-karte__text { align-content: start; }
+  .workshop-karte__text {
+    grid-row: span 3;                                       /* ⬅ Titel, "mit …" und Button */
+    display: grid;
+    grid-template-rows: subgrid;                            /* ⬅ zweite Ebene: auch der Text nimmt die Zeilen mit */
+    row-gap: 4px;
+    align-items: start;
+    justify-content: normal;                                /* ⬅ hebt "center" von ab 600 px auf, sonst rückt der Text ein */
+  }
+  .workshop-karte .mehr { margin-top: 0; justify-self: start; }
   .workshops__sticker { top: -56px; width: 90px; }
 
-  .sprecher-karten { gap: 32px; }
-  .sprecher-karte h3 { font-size: 22px; line-height: 28px; }
-  .sprecher-karte__name { font-size: 17px; }
+  .sprecher-reihe { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 24px; }   /* ⬅ Desktop: alle 6 in einer Reihe */
+  .sprecher-reihe__name  { font-size: 17px; line-height: 22px; }
+  .sprecher-reihe__titel { font-size: 15px; line-height: 20px; }
 
   .buehne { padding: 136px 0 112px; }
   .buehne__inhalt { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 56px; }
