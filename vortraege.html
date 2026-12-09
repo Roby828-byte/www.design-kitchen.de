@@ -10,13 +10,6 @@
     <meta name="description"
           content="Sechs inspirierende Vorträge von Designerinnen und Designern bei der design kitchen 2027 in München.">
 
-    <!-- Schriftart Nunito -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
-          rel="stylesheet">
-
     <!-- Gemeinsames CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
 
@@ -38,26 +31,16 @@
     <!-- #region HAUPTINHALT -->
     <main class="vortraege-seite">
 
-        <!-- #region SEITENKOPF -->
+        <!-- #region SEITENKOPF – wie auf allen Unterseiten (style.css) -->
         <section class="seitenkopf">
-
-            <div class="seitenkopf-inhalt">
-
-                <p class="eyebrow">DESIGN KITCHEN 2027</p>
-
-                <h1>Vorträge</h1>
-
-                <p class="einleitung">
-                    Neue Blickwinkel, spannende Geschichten und kreative
-                    Impulse von sechs Designpersönlichkeiten.
-                </p>
-
-                <a href="#sprecher" class="vortraege-button">
-                    Speaker entdecken ↓
-                </a>
-
+            <p class="label">design kitchen 2027</p>
+            <h1 class="schriftzug">Vorträge</h1>
+            <p class="seitenkopf__text">Neue Blickwinkel, spannende Geschichten und kreative Impulse von sechs Designpersönlichkeiten.</p>
+            <div class="knoepfe">
+                <a href="#sprecher" class="button">Speaker entdecken ↓</a>
             </div>
-
+            <img class="sticker sticker--links" src="assets/img/sticker/dk_sticker_mikrofon_web.svg" alt="">
+            <img class="sticker sticker--rechts" src="assets/img/sticker/dk_sticker_sprechblase_web.svg" alt="">
         </section>
         <!-- #endregion -->
 
@@ -66,16 +49,9 @@
         <section class="referenten" id="sprecher">
 
             <div class="section-heading">
-
-                <p class="eyebrow">MEET THE SPEAKERS</p>
-
-                <h2>Die Köpfe hinter den Ideen</h2>
-
-                <p>
-                    Sechs kreative Persönlichkeiten teilen ihre
-                    Erfahrungen, Ideen und Inspirationen.
-                </p>
-
+                <p class="label">Meet the speakers</p>
+                <h2 class="titel">Die Köpfe hinter den Ideen</h2>
+                <p>Sechs kreative Persönlichkeiten teilen ihre Erfahrungen, Ideen und Inspirationen.</p>
             </div>
 
 
@@ -691,19 +667,10 @@
 
 
         <!-- #region ANMELDUNG -->
-        <section class="vortraege-cta">
-
-            <h2>Sei dabei!</h2>
-
-            <p>
-                Zwei Tage voller Kreativität, Inspiration
-                und neuer Perspektiven.
-            </p>
-
-            <a href="anmelden.html" class="vortraege-button">
-                Jetzt anmelden
-            </a>
-
+        <section class="vortraege-cta bogen">
+            <h2 class="titel">Sei dabei!</h2>
+            <p>Zwei Tage voller Kreativität, Inspiration und neuer Perspektiven.</p>
+            <a href="anmelden.html" class="button">Jetzt anmelden</a>
         </section>
         <!-- #endregion -->
 

@@ -167,4 +167,72 @@ Seitenkopf mit Bogenkante, Label-Schild, heller Button und Deko-Sticker stehen *
 
 ---
 
+## 10. Startseite gemeinsam neu gebaut
+
+**Idee:** Die Startseite zeigt von jeder Unterseite ein Stück. Deshalb benutzt sie dieselben Bausteine:
+
+| Auf der Startseite | Kommt von |
+|---|---|
+| Programmzeilen mit Uhrzeit-Schild und Sticker | `programm.html` (Anna), Baustein `.zeile` in `style.css` |
+| Eckdaten mit gestricheltem Abriss | Ticket auf `anmelden.html` (Robin) |
+| Workshop-Karten mit Foto | `workshops.html` (Robin) |
+| Sprecherkarten | Vorderseite der Flip-Cards auf `vortraege.html` (Anna) |
+| Bühne mit Vorhang | `showtime.html` (Anna) |
+| Logo und erste Hero-Idee | Eva |
+
+**Aufbau wie im Mockup:** Hero (Logo, Claim, Fotos, Live-Stern) > Eckdaten-Ticket > Programm > Workshops > Vorträge > Showtime > Footer.
+
+**Neue Technik:**
+- **Tage auf- und zuklappen mit `<details>` und `<summary>`:** Das kann der Browser von selbst, ganz ohne JavaScript. In Chrome klappt es zusätzlich weich auf (`::details-content` und `interpolate-size`).
+- **Einblenden beim Scrollen:** `main.js` benutzt einen *IntersectionObserver*. Er meldet, wenn ein Element in den Bildschirm kommt, dann bekommt es die Klasse `ist-da`. Die Bewegung selbst macht CSS. Die Programmzeilen kommen nacheinander, weil jede eine kleine Verzögerung bekommt.
+- **Ohne JavaScript bleibt nichts unsichtbar:** Versteckt wird nur, wenn `<html>` die Klasse `js` hat (setzt `layout.js`).
+- **Ruhige Animationen:** Alle benutzen dieselbe weiche Kurve `--weich` und sind eher langsam (0,7 bis 2,4 Sekunden). Bei „Bewegung reduzieren“ im System ist alles aus.
+
+---
+
+## 11. Einheitliche Typografie
+
+**Problem vorher:** Jede Seite hatte eigene Überschriften (mal Nunito, mal This Blog, verschiedene Größen und Schatten).
+
+**Lösung:** Nur noch zwei Überschrift-Bausteine in `style.css`, beide wie im Stylescape (This Blog, Kontur in Kakao, harter Schatten nach unten):
+- `.schriftzug` = Seitentitel (h1), wächst mit `clamp(52px, 11vw, 104px)`
+- `.titel` = Abschnittstitel (h2), Füllfarbe pro Abschnitt über `--fuellung`
+
+Fließtext ist am Handy 18 / 28 px und ab 900 px 20 / 31 px. Kontur und Schatten sind in `em` angegeben, damit sie immer im gleichen Verhältnis zur Schriftgröße bleiben (ca. 5 % und 7 %).
+
+---
+
+## 12. Flip-Cards: Rahmen dreht sich mit (Vorträge)
+
+**Problem:** Beim Umdrehen der Karte drehte sich nur der Inhalt. Rahmen und Schatten saßen außen auf `.flip-card` und blieben stehen.
+
+**Lösung:** Rahmen und Schatten sitzen jetzt auf Vorder- **und** Rückseite. Die äußere Karte gibt nur noch Platz und `perspective` (räumliche Tiefe). Die Drehung dauert 1 Sekunde mit weicher Kurve statt hektisch.
+
+---
+
+## 13. Bilder heller getönt
+
+**Problem:** Die Fotos waren sehr dunkel (viel fast schwarzes Kakao), und beim Foto mit Stift und Schrift war der Ausschnitt schlecht.
+
+**Lösung:** Alle Fotos und Portraits neu aus den Originalen gerechnet: gleicher Stil (Kakao bis Sahne), aber die dunkelsten Stellen sind etwas angehoben. Neue Ausschnitte (4:3), beim Schrift-Workshop sind jetzt Stift und Buchstaben ganz drauf.
+
+---
+
+## 14. Header schwebt über der Seite
+
+`<dk-header>` hat `position: sticky` und `height: 0`. Er nimmt also keinen Platz weg, die blaue Fläche geht bis ganz nach oben, und trotzdem bleibt die Navigation beim Scrollen sichtbar. Damit Sprungziele (`#programm`) nicht unter dem Header landen: `scroll-padding-top` auf `<html>`.
+
+---
+
+## 15. Schrift selbst hosten statt Google Fonts (Datenschutz)
+
+**Problem:** Nunito kam von Google Fonts. Dabei lädt jeder Besucher die Schrift von Google-Servern, und Google bekommt seine IP-Adresse. Das ist in Deutschland ohne Einwilligung problematisch (DSGVO).
+
+**Lösung:** Die Schriftdatei liegt jetzt bei uns in `assets/fonts/` und wird in `style.css` mit `@font-face` eingebunden, genau wie This Blog. Die drei `<link>`-Zeilen zu Google sind aus allen Seiten raus.
+- Nunito ist eine **variable Schrift**: Eine Datei enthält alle Stärken von 400 bis 900 (`font-weight: 400 900`).
+- `unicode-range` teilt die Schrift in zwei Dateien: normale Buchstaben inkl. ä, ö, ü, ß und Sonderbuchstaben. Die zweite Datei lädt der Browser nur, wenn so ein Buchstabe auf der Seite vorkommt.
+- Nunito steht unter der SIL Open Font License und darf frei benutzt werden. Die Lizenz liegt neben der Datei.
+
+---
+
 *(Hier weitere Punkte ergänzen, sobald wir etwas Spannendes lösen.)*

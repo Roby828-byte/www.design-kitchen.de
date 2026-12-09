@@ -1,440 +1,173 @@
 /* =========================================
    DESIGN KITCHEN - VORTRAEGE
    Zuständig: Anna
+   Farben, Buttons, Label und Seitenkopf kommen aus style.css
+   (deshalb stehen die Farb-Variablen hier nicht nochmal).
    ========================================= */
 
 
-/* GRUNDLAYOUT */
-
-.vortraege-seite {
-    --sahne: #FFF4DF;
-    --blaubeere: #4A69B3;
-    --kakao: #4A3428;
-    --tomate: #E8604C;
-    --butter: #FFC857;
-    --minze: #8FC9A3;
-
-    background-color: var(--sahne);
-    color: var(--kakao);
-    font-family: "Nunito", sans-serif;
-}
-
-.vortraege-seite * {
-    box-sizing: border-box;
-}
-
-
-/* SEITENKOPF */
-
-.vortraege-seite .seitenkopf {
-    background-color: var(--blaubeere);
-    color: var(--sahne);
-    padding: 100px 24px 120px;
-    text-align: center;
-    border-bottom: 5px solid var(--kakao);
-    border-radius: 0 0 50% 50% / 0 0 8% 8%;
-}
-
-.vortraege-seite .seitenkopf-inhalt {
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-.vortraege-seite .eyebrow {
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-}
-
-.vortraege-seite .seitenkopf h1 {
-    font-size: clamp(50px, 9vw, 110px);
-    line-height: 1.1;
-    font-weight: 900;
-    color: var(--sahne);
-    margin: 0 0 30px;
-    text-shadow: 5px 5px 0 var(--kakao);
-}
-
-.vortraege-seite .einleitung {
-    font-size: 22px;
-    line-height: 1.6;
-    max-width: 650px;
-    margin: 0 auto 35px;
-}
-
-
-/* BUTTONS */
-
-.vortraege-seite .vortraege-button {
-    display: inline-block;
-    background-color: var(--tomate);
-    color: white;
-    padding: 15px 30px;
-    font-size: 18px;
-    font-weight: 900;
-    text-decoration: none;
-    border: 4px solid var(--kakao);
-    border-radius: 18px;
-    box-shadow: 5px 5px 0 var(--kakao);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.vortraege-seite .vortraege-button:hover {
-    transform: translate(3px, 3px);
-    box-shadow: 2px 2px 0 var(--kakao);
-}
-
-.vortraege-seite .vortraege-button:focus-visible {
-    outline: 3px solid var(--butter);
-    outline-offset: 5px;
-}
-
-
-/* REFERENTEN-BEREICH */
-
+/* #region REFERENTEN-BEREICH */
 .vortraege-seite .referenten {
     max-width: 1250px;
     margin: 0 auto;
-    padding: 100px 30px;
+    padding: 64px 20px 96px;
 }
 
 .vortraege-seite .section-heading {
+    max-width: 640px;
+    margin: 0 auto 48px;
     text-align: center;
-    margin-bottom: 60px;
 }
-
-.vortraege-seite .section-heading h2 {
-    font-size: clamp(32px, 5vw, 52px);
-    line-height: 1.2;
-    font-weight: 900;
-    margin-bottom: 20px;
-}
-
-.vortraege-seite .section-heading p {
-    font-size: 18px;
-    line-height: 1.6;
-}
+.vortraege-seite .section-heading .titel { --fuellung: var(--blaubeere); }
+/* #endregion */
 
 
-/* KARTEN-RASTER */
-
+/* #region KARTEN-RASTER – Handy 1 Spalte, Tablet 2, Desktop 3 (unten bei @media) */
 .vortraege-seite .referenten-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 35px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
 }
+/* #endregion */
 
 
 /* =========================================
    FLIP CARDS
+   Wichtig: Rahmen und Schatten sitzen auf Vorder- UND Rückseite.
+   So drehen sie sich mit. (Vorher saß der Rahmen außen
+   und blieb beim Drehen einfach stehen.)
    ========================================= */
 
-
-/* Äußerer Kartenbereich */
-
+/* #region KARTE – der äußere Teil dreht sich NICHT, er gibt nur Platz und Tiefe */
 .vortraege-seite .flip-card {
-    height: 480px;
-    min-width: 0;
-    perspective: 1000px;
-    position: relative;
-
-    border: 4px solid var(--kakao);
-    border-radius: 25px;
-
-    background-color: transparent;
-    box-shadow: 7px 7px 0 var(--kakao);
+    height: 500px;
+    perspective: 1200px;                 /* ⬅ wie weit weg wir stehen: macht die Drehung räumlich */
+    border-radius: 26px;
 }
 
-
-/* Innerer Bereich, der gedreht wird */
-
+/* ▼ Innerer Teil, der gedreht wird */
 .vortraege-seite .flip-card-inner {
     position: relative;
-    width: 100%;
     height: 100%;
-
-    transform-style: preserve-3d;
-    transition: transform 0.7s ease;
+    transform-style: preserve-3d;        /* ⬅ Vorder- und Rückseite bleiben im 3D-Raum */
+    transition: transform 1s var(--weich);   /* ⬅ 1 Sekunde, weich = ruhig statt hektisch */
 }
 
-
-/* Drehung beim Hover */
-
+/* ▼ Drehung beim Hover oder Antippen (tabindex="0" macht die Karte fokussierbar) */
 .vortraege-seite .flip-card:hover .flip-card-inner,
 .vortraege-seite .flip-card:focus-within .flip-card-inner {
     transform: rotateY(180deg);
 }
 
-
-/* Vorder- und Rückseite */
-
+/* ▼ Vorder- und Rückseite: gleiche Größe, gleicher Rahmen, gleicher Schatten */
 .vortraege-seite .flip-card-front,
 .vortraege-seite .flip-card-back {
     position: absolute;
     inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    border-radius: 20px;
     overflow: hidden;
-
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+    border: var(--kontur-normal) solid var(--kontur);
+    border-radius: 26px;
+    box-shadow: var(--schatten-m);
+    backface-visibility: hidden;         /* ⬅ Rückseite einer Fläche unsichtbar */
+    -webkit-backface-visibility: hidden; /* ⬅ dasselbe für Safari */
 }
+/* #endregion */
 
 
-/* =========================================
-   VORDERSEITE
-   ========================================= */
-
+/* #region VORDERSEITE */
 .vortraege-seite .flip-card-front {
-    background-color: white;
+    background: var(--sahne);
 }
-
 .vortraege-seite .flip-card-front img {
-    display: block;
     width: 100%;
-    height: 280px;
-
+    height: 290px;
     object-fit: cover;
-    border-bottom: 4px solid var(--kakao);
+    object-position: center 25%;         /* ⬅ Gesicht eher oben, damit nichts abgeschnitten wird */
+    border-bottom: var(--kontur-normal) solid var(--kontur);
 }
+.vortraege-seite .referent-inhalt { padding: 18px 20px; }
 
-.vortraege-seite .referent-inhalt {
-    padding: 20px;
-}
-
-.vortraege-seite .referent-tag {
+.vortraege-seite .referent-tag {        /* ⬅ gleiche Form wie .schild in style.css */
     display: inline-block;
-
-    background-color: var(--butter);
-    color: var(--kakao);
-
-    padding: 7px 12px;
-    border: 2px solid var(--kakao);
-    border-radius: 10px;
-
-    font-size: 13px;
-    font-weight: 900;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
+    padding: 3px 12px;
+    border: var(--kontur-fein) solid var(--kontur);
+    border-radius: 12px;
+    background: var(--butter);
+    font: 800 15px/22px Nunito, sans-serif;
+    box-shadow: var(--schatten-xs);
 }
-
-.vortraege-seite .flip-card-front h3 {
-    font-size: 25px;
-    line-height: 1.2;
-    font-weight: 900;
-    margin: 0 0 10px;
-}
-
+.vortraege-seite .flip-card-front h3 { margin: 0 0 4px; }
 .vortraege-seite .referent-name {
-    font-size: 20px;
-    font-weight: 900;
+    margin: 0 0 8px;
     color: var(--blaubeere);
-    margin: 0 0 10px;
+    font: 800 18px/24px Nunito, sans-serif;
 }
-
 .vortraege-seite .flip-hinweis {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--tomate);
     margin: 0;
+    font: 800 15px/20px Nunito, sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
+/* #endregion */
 
 
-/* =========================================
-   RÜCKSEITE
-   ========================================= */
-
+/* #region RÜCKSEITE */
 .vortraege-seite .flip-card-back {
-    background-color: var(--butter);
-    color: var(--kakao);
-
-    transform: rotateY(180deg);
-
     display: flex;
     flex-direction: column;
-
-    padding: 25px;
+    padding: 24px;
+    background: var(--butter);
+    transform: rotateY(180deg);          /* ⬅ liegt schon umgedreht hinter der Vorderseite */
 }
+.vortraege-seite .flip-card-back h3 { margin: 0 0 4px; }
+.vortraege-seite .flip-card-back h4 { margin: 0 0 16px; font: 800 17px/22px Nunito, sans-serif; }
 
-
-/* Überschriften */
-
-.vortraege-seite .flip-card-back h3 {
-    font-size: 25px;
-    line-height: 1.2;
-    font-weight: 900;
-    margin: 0 0 8px;
-}
-
-.vortraege-seite .flip-card-back h4 {
-    font-size: 18px;
-    font-weight: 800;
-    margin: 0 0 20px;
-}
-
-
-/* =========================================
-   SCROLLBAR UND TEXTE
-   ========================================= */
-
+/* ▼ Langer Text: innen scrollbar, die Karte bleibt gleich groß */
 .vortraege-seite .flip-text {
     flex: 1;
     min-height: 0;
-
     overflow-y: auto;
-    overflow-x: hidden;
-    overscroll-behavior: contain;
-
-    padding-right: 12px;
+    overscroll-behavior: contain;        /* ⬅ beim Scrollen im Text nicht die ganze Seite mitscrollen */
+    padding-right: 10px;
 }
-
-.vortraege-seite .flip-text p {
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0 0 15px;
-}
-
+.vortraege-seite .flip-text p { margin: 0 0 14px; font-size: 16px; line-height: 24px; }
 .vortraege-seite .flip-text a {
     display: inline-block;
-
+    margin: 6px 0 12px;
     color: var(--kakao);
     font-weight: 900;
-    text-decoration: underline;
-
-    margin-top: 10px;
-    margin-bottom: 15px;
     overflow-wrap: anywhere;
 }
 
-
-/* Scrollbar gestalten */
-
-.vortraege-seite .flip-text::-webkit-scrollbar {
-    width: 7px;
-}
-
-.vortraege-seite .flip-text::-webkit-scrollbar-track {
-    background-color: rgba(74, 52, 40, 0.1);
-    border-radius: 10px;
-}
-
-.vortraege-seite .flip-text::-webkit-scrollbar-thumb {
-    background-color: var(--kakao);
-    border-radius: 10px;
-}
+/* ▼ Schmale Scrollleiste in Kakao */
+.vortraege-seite .flip-text::-webkit-scrollbar { width: 7px; }
+.vortraege-seite .flip-text::-webkit-scrollbar-track { background: rgba(74, 52, 40, .12); border-radius: 10px; }
+.vortraege-seite .flip-text::-webkit-scrollbar-thumb { background: var(--kakao); border-radius: 10px; }
+/* #endregion */
 
 
-/* Tastaturbedienung */
-
-.vortraege-seite .flip-card:focus-visible {
-    outline: 3px solid var(--tomate);
-    outline-offset: 8px;
-}
-
-
-/* =========================================
-   ANMELDEBEREICH
-   ========================================= */
-
+/* #region ANMELDEBEREICH – Minze mit Bogenkante */
 .vortraege-seite .vortraege-cta {
-    background-color: var(--minze);
-    padding: 90px 24px;
+    --bogen-farbe: var(--minze);         /* ⬅ .bogen aus style.css */
+    padding: 64px 20px 80px;
     text-align: center;
-    border-top: 5px solid var(--kakao);
 }
+.vortraege-seite .vortraege-cta p { max-width: 560px; margin: 0 auto 28px; }
+/* #endregion */
 
-.vortraege-seite .vortraege-cta h2 {
-    font-size: clamp(40px, 6vw, 65px);
-    font-weight: 900;
-    margin-bottom: 20px;
+
+/* #region AB 600 PX – zwei Spalten */
+@media (min-width: 600px) {
+    .vortraege-seite .referenten { padding: 80px 32px 112px; }
+    .vortraege-seite .referenten-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* #endregion */
 
-.vortraege-seite .vortraege-cta p {
-    font-size: 20px;
-    line-height: 1.6;
-    max-width: 600px;
-    margin: 0 auto 30px;
+
+/* #region AB 1000 PX – drei Spalten */
+@media (min-width: 1000px) {
+    .vortraege-seite .referenten-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+    .vortraege-seite .vortraege-cta { padding: 96px 24px 112px; }
 }
-
-
-/* =========================================
-   RESPONSIVE DESIGN
-   ========================================= */
-
-
-/* TABLET */
-
-@media (max-width: 1000px) {
-
-    .vortraege-seite .referenten-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .vortraege-seite .referenten {
-        padding: 70px 25px;
-    }
-
-}
-
-
-/* SMARTPHONE */
-
-@media (max-width: 600px) {
-
-    .vortraege-seite .seitenkopf {
-        padding: 70px 20px 90px;
-    }
-
-    .vortraege-seite .einleitung {
-        font-size: 18px;
-    }
-
-    .vortraege-seite .referenten-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .vortraege-seite .referenten {
-        padding: 60px 20px;
-    }
-
-    .vortraege-seite .flip-card {
-        height: 480px;
-    }
-
-    .vortraege-seite .flip-card-front img {
-        height: 280px;
-    }
-
-    .vortraege-seite .flip-card-back {
-        padding: 20px;
-    }
-
-    .vortraege-seite .flip-text p {
-        font-size: 14px;
-    }
-
-    .vortraege-seite .vortraege-cta {
-        padding: 70px 20px;
-    }
-
-}
-
-
-/* Weniger Animation bei entsprechender Systemeinstellung */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .vortraege-seite .flip-card-inner {
-        transition: none;
-    }
-
-}
-/* Mehr-erfahren-Hinweis ausblenden */
-
-.vortraege-seite .flip-hinweis {
-    display: none;
-}
+/* #endregion */

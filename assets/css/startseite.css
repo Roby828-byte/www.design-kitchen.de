@@ -1,429 +1,401 @@
 ﻿/* =========================================================
-   STARTSEITE – CSS nur für index.html (von Eva)
-   Früher: stylesheet.css im Hauptordner, am 24.11. hierher verschoben.
-   Farben gern über die Variablen aus style.css, z. B. var(--tomate)
+   STARTSEITE – CSS nur für index.html
+   Gemeinsam gemacht (Anna, Eva, Robin). Neu aufgebaut nach unserem Mockup.
+   Mobile first: oben Handy, unten @media für Tablet und Desktop.
+
+   Buttons, Labels, Schilder, Bogenkante, Programmzeile und Live-Player
+   kommen aus style.css. Hier steht nur, was es NUR auf der Startseite gibt.
    ========================================================= */
 
-/* Allgemein*/
 
-/* Tablet */
+/* #region HERO – blau, Logo, Claim, drei Fotos */
+.hero {
+  position: relative;
+  padding: 104px 0 88px;                          /* ⬅ oben Platz für den Header, unten für das Ticket */
+  background: var(--blaubeere);
+  color: var(--sahne);
+  border-bottom: var(--kontur-kraeftig) solid var(--kontur);
+  border-radius: 0 0 50% 50% / 0 0 32px 32px;     /* ⬅ Bogenkante wie bei den Unterseiten */
+  overflow-x: clip;                               /* ⬅ Sticker dürfen nicht seitlich rausragen */
+}
+.hero__inhalt { display: grid; gap: 48px; }
 
-@media (max-width: 900px) {
-    .kacheln {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 25px;
-    }
+.hero__text {
+  position: relative;
+  text-align: center;
+}
+.hero__logo {
+  max-width: 400px;
+  margin: 0 auto;
+  animation: auftritt 1.6s var(--weich) both;     /* ⬅ Logo kommt beim Laden ruhig nach vorne */
+}
+@keyframes auftritt {
+  from { opacity: 0; scale: .9; }
+}
+.hero__claim {
+  margin: 20px 0 8px;
+  font: 900 24px/30px Nunito, sans-serif;
+  text-wrap: balance;
+}
+.hero__unterzeile {
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+.hero .knoepfe { justify-content: center; }
+
+/* ▼ Sticker ums Logo (schweben langsam, siehe .schwebt in style.css) */
+.hero__sticker { width: 56px; }
+.hero__sticker--palette { top: -18px; left: 0; }
+.hero__sticker--stift   { display: none; top: 90px; right: 0; animation-delay: -3s; }   /* ⬅ am Handy kein Platz. delay = nicht im Gleichtakt */
+
+/* ▼ Foto-Collage: Rahmen mit festem Seitenverhältnis, Fotos darin absolut */
+.hero__fotos {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  aspect-ratio: 1 / .86;
+}
+.hero__foto { position: absolute; aspect-ratio: 4 / 3; }
+.hero__foto--gross   { top: 0;    left: 0;   width: 76%; --drehung: -3deg; }
+.hero__foto--schrift { top: 40%;  right: 0;  width: 46%; --drehung: 4deg; }
+.hero__foto--stift   { bottom: 0; left: 8%;  width: 42%; --drehung: -2deg; }
+/* #endregion */
+
+
+/* #region LIVE-STERN – "Auch LIVE auf YouTube" aus dem Mockup */
+.live-stern {
+  position: absolute;
+  top: -8%;
+  right: -2%;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  width: 124px;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 20px;
+  color: var(--kakao);
+  font: 800 14px/17px Nunito, sans-serif;
+  text-align: center;
+  rotate: 8deg;
+}
+.live-stern strong { display: block; font-size: 20px; line-height: 22px; font-weight: 900; }
+
+/* ▼ Zackenform: clip-path schneidet einen Stern aus. Außen Kakao (Kontur), innen Butter */
+.live-stern__zacken,
+.live-stern__zacken::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--kakao);
+  clip-path: polygon(50% 0%, 59.8% 7.1%, 71.7% 5%, 77.4% 15.6%, 89.1% 18.8%, 89.6% 30.9%, 98.7% 38.9%, 94% 50%, 98.7% 61.1%, 89.6% 69.1%, 89.1% 81.2%, 77.4% 84.4%, 71.7% 95%, 59.8% 92.9%, 50% 100%, 40.2% 92.9%, 28.3% 95%, 22.6% 84.4%, 10.9% 81.2%, 10.4% 69.1%, 1.3% 61.1%, 6% 50%, 1.3% 38.9%, 10.4% 30.9%, 10.9% 18.8%, 22.6% 15.6%, 28.3% 5%, 40.2% 7.1%);
+  animation: drehen 40s linear infinite;          /* ⬅ eine Umdrehung in 40 Sekunden = ganz langsam */
+}
+.live-stern__zacken::after {
+  content: "";
+  inset: 5px;
+  background: var(--butter);
+  animation: none;                                /* ⬅ dreht sich schon mit dem Eltern-Element */
+}
+@keyframes drehen { to { rotate: 360deg; } }
+
+.live-stern__punkt {
+  width: 10px;
+  height: 10px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+  background: var(--tomate);
+  animation: blinken 2.4s ease-in-out infinite;   /* ⬅ blinken kommt aus style.css (Live-Player) */
+}
+/* #endregion */
+
+
+/* #region ECKDATEN – Ticket über der Bogenkante */
+.eckdaten {
+  position: relative;
+  z-index: 2;
+  margin-top: -44px;                              /* ⬅ zieht das Ticket nach oben über die Kante */
+  display: grid;
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: 24px;
+  background: var(--butter);
+  box-shadow: var(--schatten-m);
+}
+.eckdaten__teil {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+}
+.eckdaten__teil + .eckdaten__teil { border-top: 3px dashed var(--kontur); }   /* ⬅ gestrichelt = Abriss wie beim Ticket */
+.eckdaten__teil img { width: 46px; flex: none; }
+.eckdaten__teil p { margin: 0; font: 600 16px/22px Nunito, sans-serif; }
+.eckdaten__teil strong { display: block; font: 900 18px/24px Nunito, sans-serif; }
+.eckdaten__teil--abriss { justify-content: center; }
+/* #endregion */
+
+
+/* #region ABSCHNITTE – gleicher Kopf für Workshops und Vorträge */
+.abschnitt-kopf {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+.abschnitt-kopf p:last-child { margin: 0; }
+/* #endregion */
+
+
+/* #region PROGRAMM – Einleitung und aufklappbare Tage */
+.programm { padding: 72px 0 104px; }
+.programm__inhalt { display: grid; gap: 40px; }
+
+.programm__intro { position: relative; }
+.programm .titel { --fuellung: var(--tomate); }
+.programm__sticker { top: 0; right: 0; width: 64px; }
+
+.tage { display: grid; gap: 18px; }
+
+/* ▼ Ein Tag = Karte in Minze. <details> kann der Browser selbst auf- und zuklappen */
+.tag {
+  padding: 0 14px;
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: var(--radius-gross);
+  background: var(--minze);
+  box-shadow: var(--schatten-m);
+  interpolate-size: allow-keywords;               /* ⬅ neu in CSS: erlaubt Animation bis "auto" */
+}
+.tag__kopf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 4px;
+  cursor: pointer;
+  list-style: none;                               /* ⬅ das kleine Dreieck vom Browser weg */
+}
+.tag__kopf::-webkit-details-marker { display: none; }   /* ⬅ dasselbe für Safari */
+.tag__datum { flex: 1; font: 900 20px/26px Nunito, sans-serif; }
+
+/* ▼ Runder Plus-Knopf rechts. Offen dreht er sich zum × */
+.tag__kopf::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 50%;
+  background: var(--butter);
+  font: 900 24px/1 Nunito, sans-serif;
+  box-shadow: var(--schatten-xs);
+  transition: rotate .6s var(--weich);
+}
+.tag[open] .tag__kopf::after { rotate: 45deg; }
+
+/* ▼ Weiches Auf- und Zuklappen (Chrome, Edge). Andere Browser klappen einfach ohne Animation */
+.tag::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size .7s var(--weich), content-visibility .7s allow-discrete;
+}
+.tag[open]::details-content { block-size: auto; }
+.tag .ablauf { padding-bottom: 18px; }
+/* #endregion */
+
+
+/* #region WORKSHOPS – gelber Grund, drei Karten mit Foto */
+.workshops {
+  --bogen-farbe: var(--butter);                   /* ⬅ Farbe der Fläche UND der Bögen oben */
+  padding: 72px 0 104px;
+}
+.workshops .innen { position: relative; }
+.workshops__sticker { top: -40px; right: 0; width: 60px; }
+
+.workshop-karten { display: grid; gap: 24px; }
+
+/* ▼ Karte wie auf workshops.html: Foto oben, Text darunter, Kontur und harter Schatten */
+.workshop-karte {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: var(--radius-gross);
+  background: var(--sahne);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--schatten-m);
+  transition: transform .7s var(--weich), box-shadow .7s var(--weich);
+}
+.workshop-karte:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: var(--schatten-l); }
+.workshop-karte--minze { background: var(--minze); }
+
+.workshop-karte img {
+  width: 100%;
+  aspect-ratio: 16 / 10;                          /* ⬅ am Handy flacher, sonst wird die Seite zu lang */
+  object-fit: cover;
+  border-bottom: var(--kontur-normal) solid var(--kontur);
+}
+.workshop-karte__text { display: grid; gap: 4px; padding: 18px 20px 22px; font-size: 16px; line-height: 22px; }
+.workshop-karte h3 { margin: 0; }
+.mehr { margin-top: 8px; font-weight: 900; text-decoration: underline; text-underline-offset: 4px; }
+/* #endregion */
+
+
+/* #region VORTRÄGE – sechs Sprecherkarten */
+.sprecher {
+  --bogen-farbe: var(--sahne);
+  padding: 72px 0 104px;
+}
+.sprecher .titel { --fuellung: var(--blaubeere); }
+
+.sprecher-karten {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));   /* ⬅ am Handy schon zwei nebeneinander */
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sprecher-karten li { display: grid; }                 /* ⬅ alle Karten einer Reihe gleich hoch */
+
+.sprecher-karte {
+  padding: 10px 10px 16px;
+  border: var(--kontur-normal) solid var(--kontur);
+  border-radius: 24px;
+  background: var(--sahne);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--schatten-m);
+  transition: transform .7s var(--weich), box-shadow .7s var(--weich);
+}
+.sprecher-karte:hover { transform: translateY(-6px); box-shadow: var(--schatten-l); }
+
+.sprecher-karte img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 16px;
+  transition: rotate .7s var(--weich);
+}
+.sprecher-karte:hover img { rotate: -2deg; }
+.sprecher-karte h3 { margin: 10px 0 2px; font-size: 18px; line-height: 23px; }
+.sprecher-karte__name { font: 800 15px/20px Nunito, sans-serif; color: var(--blaubeere); }
+
+.sprecher__mehr { margin: 48px 0 0; text-align: center; }
+/* #endregion */
+
+
+/* #region SHOWTIME – kleine Bühne mit Vorhang */
+.buehne {
+  --rest: clamp(16px, 5vw, 64px);                 /* ⬅ so viel Vorhang bleibt links und rechts stehen */
+  position: relative;
+  padding: 104px 0 88px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--sahne);
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 200, 87, .18), transparent 65%), var(--kakao);   /* ⬅ warmes Licht von oben */
 }
 
-/* Smartphone */
-
-@media (max-width: 600px) {
-    .kacheln {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
+/* ▼ Oberer Vorhang mit Bögen (wie auf showtime.html) */
+.buehne::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 3;
+  height: 46px;
+  background:
+    radial-gradient(circle at 50% 0, var(--tomate) 20px, var(--kakao) 21px 24px, transparent 25px) 0 22px / 48px 24px repeat-x,
+    linear-gradient(var(--tomate) 0 22px, transparent 0);
 }
 
-body {
-    background-color: #4a69b3;
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0;
+/* ▼ Seitenvorhänge: erst halb zu, beim Reinscrollen gleiten sie langsam auf */
+.buehne__vorhang {
+  position: absolute;
+  top: 0; bottom: 0;
+  z-index: 2;
+  width: 50%;
+  background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(74, 52, 40, .18) 22px 26px, transparent 26px 44px), var(--tomate);   /* ⬅ Falten */
+  transition: translate 2.4s var(--weich);
 }
-h1 {
-    font-size: 32px;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #4a3428;
+.buehne__vorhang--links  { left: 0;  border-right: var(--kontur-normal) solid var(--kontur); translate: calc(var(--rest) - 100%) 0; }
+.buehne__vorhang--rechts { right: 0; border-left:  var(--kontur-normal) solid var(--kontur); translate: calc(100% - var(--rest)) 0; }
+.js .buehne:not(.ist-da) .buehne__vorhang--links  { translate: -40% 0; }   /* ⬅ vor dem Reinscrollen: weiter zu */
+.js .buehne:not(.ist-da) .buehne__vorhang--rechts { translate: 40% 0; }
+
+.buehne__inhalt {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 40px;
+  width: min(100% - 2 * (var(--rest) + 20px), var(--breite));   /* ⬅ Inhalt immer zwischen den Vorhängen */
 }
-p{
-    font-size: 20px;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #4a3428;
+.buehne .titel { --fuellung: var(--butter); }
+.buehne .label { background: var(--tomate); }   /* ⬅ Kakao auf Kakao sieht man nicht */
+.buehne__text { text-align: center; }
+.buehne__text .knoepfe { justify-content: center; }
+/* #endregion */
+
+
+/* #region AB 600 PX – Tablet hochkant */
+@media (min-width: 600px) {
+  .hero { padding: 128px 0 104px; border-radius: 0 0 50% 50% / 0 0 56px 56px; }
+  .hero__sticker { width: 80px; }
+  .hero__sticker--stift { display: block; }
+  .live-stern { width: 150px; font-size: 15px; }
+
+  .eckdaten { grid-template-columns: 1fr 1fr; }
+  .eckdaten__teil--abriss { grid-column: 1 / -1; }           /* ⬅ Anmelden über die ganze Breite */
+  .eckdaten__teil + .eckdaten__teil:nth-child(2) { border-top: 0; border-left: 3px dashed var(--kontur); }
+
+  /* ▼ Workshop-Karten liegen quer: Foto links, Text rechts */
+  .workshop-karte { flex-direction: row; }
+  .workshop-karte img { width: 42%; aspect-ratio: auto; border-bottom: 0; border-right: var(--kontur-normal) solid var(--kontur); }
+  .workshop-karte__text { align-content: center; }
+
+  .sprecher-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .sprecher-karte { padding: 12px 12px 18px; }
 }
-.button {
-    font-size: 22px;
-    text-decoration: none;
-    font-family: Arial, Helvetica, sans-serif;
+/* #endregion */
+
+
+/* #region AB 900 PX – Tablet quer und Desktop */
+@media (min-width: 900px) {
+  .hero { padding: 150px 0 120px; border-radius: 0 0 50% 50% / 0 0 80px 80px; }
+  .hero__inhalt { grid-template-columns: 1fr 1.05fr; align-items: center; gap: 56px; }
+  .hero__text { text-align: left; }
+  .hero__logo { margin: 0; max-width: 460px; }
+  .hero__claim { font-size: 30px; line-height: 36px; }
+  .hero__unterzeile { margin-left: 0; }
+  .hero .knoepfe { justify-content: flex-start; }
+  .hero__sticker--palette { top: -66px; left: auto; right: 6%; }
+  .hero__sticker--stift   { top: -60px; right: auto; left: 34%; }   /* ⬅ über dem Logo, da ist auch bei 1024 px Platz */
+
+  .eckdaten { grid-template-columns: 1fr 1fr auto; margin-top: -56px; }
+  .eckdaten__teil { padding: 18px 24px; }
+  .eckdaten__teil--abriss { grid-column: auto; border-top: 0 !important; border-left: 3px dashed var(--kontur); }
+
+  .programm { padding: 96px 0 128px; }
+  .programm__inhalt { grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: start; }
+  .programm__intro { position: sticky; top: 120px; }       /* ⬅ Text bleibt stehen, während man die Tage anschaut */
+  .tag { padding: 0 20px; }
+  .tag__datum { font-size: 24px; line-height: 30px; }
+
+  .workshops, .sprecher { padding: 96px 0 128px; }
+  .workshop-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .workshop-karte { flex-direction: column; }
+  .workshop-karte img { width: 100%; aspect-ratio: 4 / 3; border-right: 0; border-bottom: var(--kontur-normal) solid var(--kontur); }
+  .workshop-karte__text { align-content: start; }
+  .workshops__sticker { top: -56px; width: 90px; }
+
+  .sprecher-karten { gap: 32px; }
+  .sprecher-karte h3 { font-size: 22px; line-height: 28px; }
+  .sprecher-karte__name { font-size: 17px; }
+
+  .buehne { padding: 136px 0 112px; }
+  .buehne__inhalt { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 56px; }
+  .buehne__text { text-align: left; }
+  .buehne__text .knoepfe { justify-content: flex-start; }
 }
-h5 {
-    font-size: 16px;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #4a3428;
-}
-
-
-/* navigation */
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #fff4df;
-    width: 90%;
-    margin: 20px auto;
-    border: 4px solid #4a3428;
-    border-radius: 40px;
-    padding: 10px 20px;
-
-    box-shadow: 0px 4px 0 #4a3428;
-}
-
-.navigation a {
-    margin-left: 20px;
-    text-decoration: none;
-    color: #4a3428;
-}
-
-.navigation a:last-child{
-    color: white;
-    display: inline-block;
-    padding: 10px 20px;
-    border: 4px solid #4a3428;
-    border-radius: 15px;
-    background-color: #e8604c;
-
-    box-shadow: 0px 4px 0 #4a3428;
-}
-
-.navigation a:last-child:active{
-    transform: translateY(5px);
-    box-shadow: 0px 0px 0 #4a3428;
-}
-
-.navigation a:hover:not(:last-child) {
-  color: #e8604c;  
-}
-
-.logo img{
-    margin-top: 10px;
-    width: 250px;
-    height: auto;
-}
-
-
-/* blaue Startseite */
-
-.seitenhintergrund-blau {
-    background-color: #4a69b3;
-    position: relative;
-}
-
-.logo-groß {
-    width: 450px;
-    margin-left: 150px;
-    margin-top: 100px;
-}
-
-.text-1 {
-    color: #fff4df ;
-    padding-left: 4%;
-    padding-top: 5%;
-}
-
-.buttonprogramm {
-    z-index: 4;
-    position: relative;
-    color: white;
-    display: inline-block;
-    padding: 10px 20px;
-    border: 4px solid #4a3428;
-    border-radius: 15px;
-    background-color: #e8604c;
-    text-decoration: none;
-    font-size: 22px;
-
-    box-shadow: 0px 4px 0 #4a3428;
-}
-
-.buttonprogramm:active{
-    transform: translateY(5px);
-    box-shadow: 0px 0px 0 #4a3428;
-}
-
-.buttonevent {
-    z-index: 4;
-    position: relative;
-    color: #4a3428;
-    display: inline-block;
-    padding: 10px 20px;
-    border: 4px solid #4a3428;
-    border-radius: 15px;
-    background-color: #fff4df;
-    margin: 1%;
-    text-decoration: none;
-    font-size: 22px;
-
-    box-shadow: 0px 4px 0 #4a3428;
-}
-
-.buttonevent:active {
-    transform: translateY(5px);
-    box-shadow: 0px 0px 0 #4a3428;
-}
-
-.bilder-1 {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    top: 130px;
-    right: 200px;
-}
-
-.card-1 {
-    width: 500px;
-    height: auto;
-    top: 0px;
-    right: 170px;
-    z-index: 1;
-    position: absolute;
-}
-
-.card-2 {
-    width: 250px;
-    height: auto;
-    top: 250px;
-    right: 550px;
-    z-index: 2;
-    position:absolute;
-}
-
-.card-3 {
-    width: 350px;
-    height: auto;
-    top: 270px;
-    right: 0px;
-    z-index: 3;
-    position: absolute;
-}
-
-
-/* Beiger Hintergrund */
-.event-bereich {
-    position: relative;
-    background-color: #fff4df;
-    padding: 10px 5% 50px;
-    min-height: 130px;
-}
-
-/* Halbkreise am oberen Rand */
-.event-bereich::before {
-    content: "";
-    position: absolute;
-    top: -25px;
-    left: 0;
-    width: 100%;
-    height: 25px;
-
-    background: radial-gradient(
-        circle at 20px 25px,
-        #fff4df 20px,
-        transparent 21px
-    );
-
-    background-size: 40px 25px;
-    background-repeat: repeat-x;
-}
-
-/* Gelber Kasten */
-.event-kasten {
-    position: relative;
-    z-index: 1;
-
-    max-width: 1100px;
-    margin: -30px auto 0;
-
-    background-color: #ffc653;
-    border: 4px solid #49352c;
-    border-radius: 20px;
-    box-shadow: 0 4px 0 #49352c;
-
-    padding: 35px 45px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.event-info {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.event-icon {
-    font-size: 25px;
-}
-
-.event-info h3 {
-    font-size: 16px;
-    color: #49352c;
-    margin: 0 0 5px;
-}
-
-.event-info p {
-    font-size: 12px;
-    color: #49352c;
-    margin: 0;
-}
-
-.event-anmelden {
-    display: flex;
-    align-items: stretch;
-    gap: 15px;
-}
-
-.event-anmelden span {
-    font-size: 25px;
-}
-
-.event-anmelden a {
-    background-color: #e8604c;
-    color: #fff4df;
-    text-decoration: none;
-
-    padding: 12px 25px;
-    border: 3px solid #49352c;
-    border-radius: 12px;
-    box-shadow: 0 4px 0 #49352c;
-
-    font-weight: bold;
-    z-index: 3;
-}
-
-.seitenhintergrund-butter-1 {
-    background-color: #fff4df;
-}
-
-.kacheln {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 25px;
-    max-width: 1100px;
-    width: 100%;
-    margin: 0 auto;
-}
-
-.text-2 h4 {
-    color: #fff4df;
-    display: inline-block;
-    padding: 5px 15px;
-    border: 4px solid #4a3428;
-    border-radius: 30px;
-    background-color: #4a3428;
-}
-
-.Karte-1,
-.Karte-2,
-.Karte-3 {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    min-height: 150px;
-    padding: 20px 25px;
-
-    border: 4px solid #4a3428;
-    border-radius: 20px;
-
-    box-shadow: 0px 8px 0 #4a3428;
-    box-sizing: border-box;
-}
-
-.Karte-1 {
-    background-color: #FFC857;
-    color: #4a3428;
-}
-
-
-.Karte-2 {
-    background-color: #8FC9A3;
-    color: #4a3428;
-}
-
-
-.Karte-3 {
-    background-color: #4A69B3;
-    color: #fff4df;
-}
-
-/* Gestaltung nach der Vorlage */
-* { box-sizing: border-box; }
-body { margin: 0; background: #fff4df; color: #49352c; }
-
-.event-breich { padding: 1px 4% 40px; background: #fff4df; }
-.event-kasten {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 16px;
-    max-width: 700px;
-    margin: -26px auto 0;
-    padding: 18px 24px;
-    background: #ffc653;
-    border: 4px solid #49352c;
-    border-radius: 20px;
-    box-shadow: 0 7px #49352c;
-}
-.event-info { flex: 1 1 180px; gap: 10px; }
-.event-info img { display: none; }
-.event-info h3 { margin: 0 0 4px; font-size: 15px; }
-.event-info p { margin: 0; font-size: 12px; }
-.buttonanmeldung {
-    display: inline-block;
-    padding: 10px 20px;
-    color: #fff4df;
-    background: #e8604c;
-    border: 3px solid #49352c;
-    border-radius: 12px;
-    box-shadow: 0 4px #49352c;
-    text-decoration: none;
-}
-.buttonanmeldung::after { content: "Anmelden"; }
-
-.buttonanmeldung:active{
-    transform: translateY(5px);
-    box-shadow: 0px 0px 0 #4a3428;
-}
-
-.seitenhintergrund-butter-1, .seitenhintergrund-butter-2 { padding: 32px 5%; background: #fff4df; }
-.text-2, .text-4 { max-width: 700px; margin: 0 auto 24px; text-align: center; }
-.text-2 br { display: none; }
-.kacheln, .Karte-4, .karte-3 { max-width: 900px; margin: 0 auto; }
-.kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 0; }
-
-.seitenhintergrund-butter-2 { text-align: center; }
-.seitenhintergrund-butter-2 button { padding: 10px 18px; background: #ffc653; border: 2px solid #49352c; border-radius: 12px; }
-.Programm-liste {
-    max-width: 560px;
-    margin: 16px auto;
-    padding: 16px;
-    background: #8fc9a3;
-    border: 4px solid #49352c;
-    border-radius: 20px;
-    box-shadow: 0 7px #49352c;
-    list-style: none;
-}
-.programm-punkt {
-    display: grid;
-    grid-template-columns: 95px 1fr;
-    gap: 8px;
-    align-items: center;
-    margin: 7px 0;
-    padding: 8px;
-    background: #fff4df;
-    border: 2px solid #49352c;
-    border-radius: 10px;
-    text-align: left;
-}
-.programm-punkt img { display: none; }
-.programm-uhrzeit { font-weight: bold; }
-
-@media (max-width: 600px) {
-.event-kasten { padding: 16px; }
-    .kacheln, .Karte-4, .karte-3 { grid-template-columns: 1fr; }
-    .Programm-liste { padding: 10px; }
-    .programm-punkt { grid-template-columns: 80px 1fr; }
-}
-
-
-
+/* #endregion */

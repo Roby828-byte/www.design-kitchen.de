@@ -2,17 +2,40 @@
    design kitchen – gemeinsames Stylesheet
    Gilt für ALLE Seiten. Werte aus unserem Stylescape.
 
+   Mobile first: oben steht alles fürs Handy,
+   ganz unten kommen die @media-Regeln für Tablet und Desktop.
+
    Tipp: Mit den Pfeilen links neben den Zeilennummern
    kannst du jeden #region-Abschnitt ein- und ausklappen.
    ========================================================= */
 
 
-/* #region SCHRIFT – This Blog laden (nur Überschriften und Wortmarke) */
+/* #region SCHRIFT – beide Schriften liegen bei uns im Ordner assets/fonts (nicht bei Google) */
+
+/* ▼ This Blog: nur Überschriften und Wortmarke */
 @font-face {
   font-family: "This Blog";
   src: url("../fonts/ThisBlog.woff2") format("woff2"),   /* ⬅ moderne Browser */
        url("../fonts/ThisBlog.woff") format("woff");     /* ⬅ Ersatz für ältere */
   font-display: swap;                                    /* ⬅ Text sofort zeigen, Schrift nachladen */
+}
+
+/* ▼ Nunito: alles andere. Eine Datei enthält alle Stärken von 400 bis 900 (variable Schrift).
+     Früher kam sie von Google Fonts, dabei sieht Google die IP-Adresse jedes Besuchers (Datenschutz).
+     Lizenz: SIL Open Font License, siehe assets/fonts/Nunito-Lizenz-OFL.txt */
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/Nunito-latin.woff2") format("woff2");
+  font-weight: 400 900;                                  /* ⬅ von normal bis ganz fett */
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;   /* ⬅ deutsche Buchstaben, Satzzeichen, € */
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/Nunito-latin-ext.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;   /* ⬅ Sonderbuchstaben (z. B. č, ł). Wird nur geladen, wenn so einer vorkommt */
 }
 /* #endregion */
 
@@ -48,7 +71,13 @@
   --schatten-s:  0 5px 0 var(--schatten);
   --schatten-m:  0 8px 0 var(--schatten);
   --schatten-l:  0 12px 0 var(--schatten);
-  --schatten-xl: 0 18px 0 var(--schatten);
+
+  /* ▼ Ruhige Bewegung: langsam rein, weich auslaufen (für alle Animationen gleich) */
+  --weich: cubic-bezier(.22, .61, .36, 1);
+
+  /* ▼ Breite vom Inhalt und Abstand zum Rand */
+  --breite: 1200px;
+  --rand: 20px;
 }
 /* #endregion */
 
@@ -56,97 +85,127 @@
 /* #region GRUNDLAGEN – gilt für die ganze Seite */
 *, *::before, *::after { box-sizing: border-box; }   /* ⬅ Breite inkl. Rand und Innenabstand */
 
+html {
+  scroll-behavior: smooth;          /* ⬅ Sprung zu #anker wird weich gescrollt */
+  scroll-padding-top: 100px;        /* ⬅ damit der Header die Überschrift nicht verdeckt */
+}
+
 body {
   margin: 0;
   background: var(--flaeche);
   color: var(--text);
-  font: 400 22px/32px Nunito, sans-serif;            /* ⬅ Fließtext: Nunito 22 / 32 */
+  font: 400 18px/28px Nunito, sans-serif;            /* ⬅ Fließtext am Handy 18 / 28 (unten am Desktop größer) */
 }
 
-img { max-width: 100%; display: block; }             /* ⬅ Bilder nie breiter als ihr Platz */
+img { max-width: 100%; height: auto; display: block; }   /* ⬅ nie breiter als ihr Platz. height: auto, sonst gilt die Höhe aus dem HTML */
 
-section { display: flow-root; }                       /* ⬅ Abstände (margin) von Inhalten bleiben IN der Section
-                                                         und rutschen nicht nach oben raus ("Margin-Collapse") */
+section { display: flow-root; }                       /* ⬅ margin bleibt IN der Section (kein Margin-Collapse) */
 
-h1 { font: 900 44px/50px Nunito, sans-serif; }       /* ⬅ Titel */
-h2 { font: 900 30px/36px Nunito, sans-serif; }       /* ⬅ H2 */
-h3 { font: 800 22px/28px Nunito, sans-serif; }       /* ⬅ H3 */
-.seitenhintergrund-blau {                            /* blauer Header*/
-    background-color: #4a69b3;
-    position: relative;
+/* ▼ Unsere Schriftgrößen. Nur diese benutzen, dann ist alles einheitlich */
+h1 { font: 900 34px/40px Nunito, sans-serif; }       /* ⬅ Titel (am Desktop 44 / 50) */
+h2 { font: 900 26px/32px Nunito, sans-serif; }       /* ⬅ H2 (am Desktop 30 / 36) */
+h3 { font: 800 20px/26px Nunito, sans-serif; }       /* ⬅ H3 (am Desktop 22 / 28) */
+
+/* ▼ Rahmen für Inhalte: mittig, nie breiter als 1200 px */
+.innen {
+  width: min(100% - 2 * var(--rand), var(--breite));
+  margin-inline: auto;
+}
+
+/* ▼ Für Screenreader sichtbar, auf dem Bildschirm nicht */
+.nur-vorlesen {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ▼ Tastatur: gut sichtbarer Fokus-Rahmen auf allem Klickbaren */
+:focus-visible { outline: 3px solid var(--tomate); outline-offset: 4px; }
+/* #endregion */
+
+
+/* #region ÜBERSCHRIFTEN IN THIS BLOG – Seitentitel und Abschnittstitel */
+
+/* ▼ Seitentitel (h1 oben auf jeder Seite), mit Kontur und hartem Schatten */
+.schriftzug {
+  margin: 12px 0;
+  font-family: "This Blog", cursive;
+  font-weight: 400;
+  font-size: clamp(52px, 11vw, 104px);   /* ⬅ wächst mit der Bildschirmbreite, aber nicht unendlich */
+  line-height: 1;
+  color: var(--sahne);
+  -webkit-text-stroke: .1em var(--kakao);  /* ⬅ Kontur. Die Hälfte liegt unter der Füllung, sichtbar sind ca. 5 % */
+  paint-order: stroke fill;                /* ⬅ Kontur hinter die Füllung legen */
+  text-shadow: 0 .07em 0 var(--kakao);     /* ⬅ Schatten ca. 7 % der Schriftgröße */
+}
+
+/* ▼ Abschnittstitel (h2), gleiche Machart, nur kleiner.
+     Farbe pro Abschnitt änderbar: style="--fuellung: var(--butter)" oder in der Seiten-CSS */
+.titel {
+  margin: 10px 0 16px;
+  font-family: "This Blog", cursive;
+  font-weight: 400;
+  font-size: clamp(38px, 7vw, 64px);
+  line-height: 1.05;
+  color: var(--fuellung, var(--sahne));
+  -webkit-text-stroke: .1em var(--kakao);
+  paint-order: stroke fill;
+  text-shadow: 0 .07em 0 var(--kakao);
+  text-wrap: balance;                      /* ⬅ Zeilen gleich lang umbrechen */
 }
 /* #endregion */
 
 
-/* #region BAUSTEINE – Wortmarke und Button */
-
-/* ▼ Große Überschrift in This Blog, mit Kontur und hartem Schatten */
-.schriftzug {
-  font-family: "This Blog", cursive;
-  font-weight: 400;
-  font-size: 120px;
-  line-height: 1;
-  color: var(--sahne);
-  -webkit-text-stroke: 6px var(--kakao);   /* ⬅ Kontur, ca. 5 % der Schriftgröße */
-  paint-order: stroke fill;                /* ⬅ Kontur hinter die Füllung legen */
-  text-shadow: 0 8px 0 var(--kakao);       /* ⬅ Schatten, ca. 7 % der Schriftgröße */
-}
-
-/* ▼ Button: Tomate, Kontur, harter Schatten. Beim Klicken "drückt" er sich runter */
+/* #region BUTTON – Tomate, Kontur, harter Schatten. Beim Klicken "drückt" er sich runter */
 .button {
   display: inline-flex;
   align-items: center;
-  height: 58px;
-  padding: 0 32px;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 0 26px;
   border: var(--kontur-normal) solid var(--kontur);
   border-radius: var(--radius-klein);
   background: var(--tomate);
   color: var(--text-hell);
-  font: 800 22px/26px Nunito, sans-serif;
+  font: 800 19px/24px Nunito, sans-serif;
   text-decoration: none;
+  text-align: center;
   box-shadow: var(--schatten-m);
-  transition: transform .08s, box-shadow .08s, filter .15s;
+  cursor: pointer;
+  transition: transform .25s var(--weich), box-shadow .25s var(--weich), filter .25s;
 }
-.button:hover  { filter: brightness(1.08); }                                 /* ⬅ Maus drüber: etwas heller */
-.button:active { transform: translateY(5px); box-shadow: var(--schatten-xs); } /* ⬅ Klick: nach unten */
+.button:hover  { transform: translateY(-2px); box-shadow: 0 10px 0 var(--schatten); filter: brightness(1.06); } /* ⬅ hebt sich leicht */
+.button:active { transform: translateY(5px); box-shadow: var(--schatten-xs); transition-duration: .08s; }          /* ⬅ Klick: drückt sich runter */
+
+.button--hell   { background: var(--sahne);  color: var(--text); }   /* ⬅ zweiter Knopf */
+.button--butter { background: var(--butter); color: var(--text); }   /* ⬅ auf dunklem Grund */
 
 /* ▼ Kleiner Button (z. B. "Anmelden" im Header) */
 .button--klein {
-  height: 44px;
-  padding: 0 21px;
+  min-height: 44px;
+  padding: 0 20px;
   border-width: var(--kontur-fein);
   border-radius: 14px;
   font: 800 17px/22px Nunito, sans-serif;
   box-shadow: var(--schatten-s);
 }
+
+/* ▼ Mehrere Buttons nebeneinander, umbrechen wenn's eng wird */
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.knoepfe .button { flex: 1 1 auto; }   /* ⬅ am Handy: jeder Knopf so breit wie die Zeile */
 /* #endregion */
 
 
-/* #region SEITENKOPF – blauer Kopf mit Bogenkante für alle Unterseiten */
-/* Benutzt von jeder Seite, die <section class="seitenkopf"> hat. */
-.seitenkopf {
-  position: relative;                    /* ⬅ damit Sticker sich hier ausrichten können */
-  padding: 56px 24px 96px;
-  background: var(--blaubeere);
-  color: var(--sahne);
-  text-align: center;
-  border-bottom: var(--kontur-kraeftig) solid var(--kontur);
-  border-radius: 0 0 50% 50% / 0 0 64px 64px;   /* ⬅ Bogenkante unten statt gerader Linie */
-  hyphens: auto;                         /* ⬅ lange Wörter wie "Datenschutzerklärung" trennen (geht dank lang="de") */
-  overflow-wrap: break-word;             /* ⬅ notfalls hart umbrechen, nie über den Rand */
-}
-.seitenkopf .schriftzug {
-  margin: 16px 0;
-  font-size: clamp(56px, 9vw, 104px);    /* ⬅ wächst mit der Bildschirmbreite, aber nicht unendlich */
-}
-.seitenkopf__text {
-  max-width: 560px;
-  margin: 0 auto;
-}
-/* #endregion */
+/* #region LABEL UND SCHILD – kleine Beschriftungen */
 
-
-/* #region LABEL – kleines dunkles Schild, z. B. "Hauptgang · 3 Kurse" */
+/* ▼ Label: dunkle Pille, Versalien, z. B. "PROGRAMM" über einer Überschrift */
 .label {
   display: inline-block;
   margin: 0;
@@ -154,28 +213,141 @@ h3 { font: 800 22px/28px Nunito, sans-serif; }       /* ⬅ H3 */
   border-radius: 999px;
   background: var(--kakao);
   color: var(--sahne);
-  font: 900 15px/18px Nunito, sans-serif;
+  font: 900 14px/18px Nunito, sans-serif;
   letter-spacing: .08em;                 /* ⬅ 8 % Laufweite */
   text-transform: uppercase;             /* ⬅ Versalien */
 }
+
+/* ▼ Schild: kleines Kärtchen mit Kontur, z. B. Uhrzeiten (Butter, Minze oder Tomate) */
+.schild {
+  display: inline-block;
+  padding: 3px 12px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 12px;
+  background: var(--butter);
+  color: var(--text);
+  font: 800 15px/22px Nunito, sans-serif;
+  white-space: nowrap;
+  box-shadow: var(--schatten-xs);
+}
+.schild--minze  { background: var(--minze); }
+.schild--tomate { background: var(--tomate); color: var(--sahne); }
 /* #endregion */
 
 
-/* #region STICKER – Deko-Sticker im Seitenkopf, leicht gedreht */
+/* #region BILD – getöntes Foto mit Rahmen, leicht schräg (wie im Stylescape) */
+.bild {
+  border: var(--kontur-kraeftig) solid var(--kontur);
+  border-radius: var(--radius-gross);
+  box-shadow: var(--schatten-m);
+  object-fit: cover;                       /* ⬅ Bild füllt den Rahmen, nichts wird verzerrt */
+  transform: rotate(var(--drehung, -2deg));
+  transition: transform .8s var(--weich);  /* ⬅ langsam und ruhig */
+}
+.bild:hover { transform: rotate(0deg) translateY(-6px); }   /* ⬅ richtet sich gerade aus (Animationskonzept) */
+/* #endregion */
+
+
+/* #region STICKER – Deko, leicht gedreht */
 .sticker {
   position: absolute;
-  width: 120px;
+  width: 72px;
+  pointer-events: none;                    /* ⬅ Deko, kann nicht angeklickt werden */
 }
-.sticker--links  { left: 6%;  top: 40px;  transform: rotate(-12deg); }
-.sticker--rechts { right: 6%; top: 110px; transform: rotate(10deg); }
+.sticker--links  { left: 4%;  top: 96px;  transform: rotate(-12deg); }
+.sticker--rechts { right: 5%; bottom: 10px; transform: rotate(10deg); }
+
+/* ▼ Langsames Schweben (für Sticker im Hero). Dauer absichtlich lang = ruhig */
+@keyframes schweben {
+  0%, 100% { translate: 0 0;    rotate: 0deg; }
+  50%      { translate: 0 -8px; rotate: 3deg; }
+}
+.schwebt { animation: schweben 7s ease-in-out infinite; }
 /* #endregion */
 
 
-/* #region BUTTON HELL – Sahne statt Tomate, für den zweiten Knopf */
-.button--hell {
-  background: var(--sahne);
-  color: var(--text);
+/* #region BOGENKANTE – Farbfläche endet oben mit kleinen Bögen (wie im Mockup) */
+/* Benutzung: Section bekommt class="bogen" und eine Hintergrundfarbe über --bogen-farbe.
+   ::before baut eine Reihe Halbkreise, die oben aus der Fläche herausragen. */
+.bogen {
+  position: relative;
+  background: var(--bogen-farbe, var(--sahne));
 }
+.bogen::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: -22px;
+  height: 24px;
+  background:
+    radial-gradient(circle at 50% 100%, var(--bogen-farbe, var(--sahne)) 18px, var(--kakao) 19px 22px, transparent 23px)
+    center top / 44px 24px repeat-x;     /* ⬅ ein Bogen ist 44 px breit, dann wiederholen */
+  pointer-events: none;
+}
+/* #endregion */
+
+
+/* #region SEITENKOPF – blauer Kopf mit Bogenkante für alle Unterseiten */
+/* Jede Unterseite fängt so an:
+   <section class="seitenkopf"> Label, h1.schriftzug, p.seitenkopf__text </section> */
+.seitenkopf {
+  position: relative;                    /* ⬅ damit Sticker sich hier ausrichten können */
+  padding: 120px var(--rand) 84px;       /* ⬅ oben Platz für den Header, der darüber schwebt */
+  background: var(--blaubeere);
+  color: var(--sahne);
+  text-align: center;
+  border-bottom: var(--kontur-kraeftig) solid var(--kontur);
+  border-radius: 0 0 50% 50% / 0 0 32px 32px;   /* ⬅ Bogenkante unten statt gerader Linie */
+  overflow-wrap: break-word;
+}
+.seitenkopf .schriftzug { hyphens: auto; }   /* ⬅ nur der große Titel darf trennen (geht dank lang="de") */
+.seitenkopf__text {
+  max-width: 600px;
+  margin: 0 auto;
+}
+.seitenkopf .knoepfe { justify-content: center; margin-top: 28px; }
+/* #endregion */
+
+
+/* #region EINBLENDEN – Inhalte gleiten beim Scrollen ruhig herein */
+/* main.js gibt allem mit class="einblenden" die Klasse "ist-da", sobald es sichtbar wird.
+   Die Klasse "js" kommt aus layout.js. Ohne JavaScript ist also alles einfach da. */
+.js .einblenden {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 1s var(--weich), translate 1s var(--weich);
+  transition-delay: var(--verzoegerung, 0s);      /* ⬅ für "nacheinander" */
+}
+.js .einblenden.ist-da { opacity: 1; translate: 0 0; }
+/* #endregion */
+
+
+/* #region PROGRAMMZEILE – eine Zeile im Tagesablauf (Startseite UND Programmseite) */
+/* <li class="zeile"> Uhrzeit-Schild, Titel (+ kleiner Text), Sticker rechts </li> */
+.ablauf {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zeile {
+  display: grid;
+  grid-template-columns: 1fr auto;       /* ⬅ links Text, rechts Sticker */
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: var(--radius-klein);
+  background: var(--sahne);
+  box-shadow: var(--schatten-xs);
+}
+.zeile .schild { justify-self: start; }
+.zeile__was { grid-column: 1; margin: 0; font: 800 18px/24px Nunito, sans-serif; }
+.zeile__was small { display: block; font: 600 15px/20px Nunito, sans-serif; }
+.zeile__was a { color: inherit; }                       /* ⬅ Links in der Zeile (zu Vorträgen usw.) */
+.zeile__was a:hover { color: var(--tomate); }
+.zeile__icon { grid-column: 2; grid-row: 1 / 3; width: 40px; }
 /* #endregion */
 
 
@@ -184,23 +356,26 @@ h3 { font: 800 22px/28px Nunito, sans-serif; }       /* ⬅ H3 */
 /* ▼ Eigene Tags sind standardmäßig "inline" – wir machen sie zu Blöcken */
 dk-header, dk-footer { display: block; }
 
-/* ▼ Äußerer Rahmen: bleibt beim Scrollen oben kleben */
-.site-header {
-  position: sticky;            /* ⬅ "klebt" oben, wenn man scrollt */
+/* ▼ Der Header schwebt über der Seite und bleibt beim Scrollen oben kleben.
+     height: 0 = er nimmt keinen Platz weg, die blaue Fläche darunter geht bis ganz nach oben */
+dk-header {
+  position: sticky;
   top: 0;
-  z-index: 100;                /* ⬅ liegt über allem anderen */
-  padding: 16px 24px;
+  z-index: 100;              /* ⬅ liegt über allem anderen */
+  height: 0;
 }
+.site-header { padding: 12px 12px 0; }
 
 /* ▼ Die helle "Pille" mit Kontur und Schatten (wie im Mockup) */
 .site-header__leiste {
-  max-width: 1200px;
-  margin: 0 auto;              /* ⬅ mittig */
-  display: flex;               /* ⬅ Logo, Knopf und Menü nebeneinander */
+  max-width: var(--breite);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;  /* ⬅ Logo links, Menü rechts */
-  gap: 16px;
-  padding: 10px 12px 10px 24px;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
   background: var(--sahne);
   border: var(--kontur-normal) solid var(--kontur);
   border-radius: var(--radius-klein);
@@ -208,34 +383,10 @@ dk-header, dk-footer { display: block; }
 }
 
 /* ▼ Logo-Bild (assets/img/logo/logo-zeile.png) */
-.site-header__logo { display: block; }
-.site-header__logo img {
-  height: 34px;               /* ⬅ Höhe festlegen, Breite passt sich an */
-  width: auto;
-}
+.site-header__logo img { height: 26px; width: auto; }
 
-/* ▼ Menü-Links */
-.site-header__nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.site-header__nav a:not(.button) {
-  padding: 8px 14px;
-  border-radius: 999px;        /* ⬅ ganz rund */
-  color: var(--text);
-  font: 800 17px/22px Nunito, sans-serif;
-  text-decoration: none;
-}
-.site-header__nav a:not(.button):hover { background: var(--butter); }            /* ⬅ Maus drüber */
-.site-header__nav a[aria-current="page"]:not(.button) {                         /* ⬅ aktuelle Seite */
-  background: var(--kakao);
-  color: var(--sahne);
-}
-
-/* ▼ "Menü"-Knopf: nur auf dem Handy sichtbar (siehe unten) */
+/* ▼ "Menü"-Knopf (nur Handy und Tablet hochkant) */
 .site-header__menueknopf {
-  display: none;
   padding: 8px 16px;
   border: var(--kontur-fein) solid var(--kontur);
   border-radius: 999px;
@@ -244,39 +395,54 @@ dk-header, dk-footer { display: block; }
   font: 800 17px/22px Nunito, sans-serif;
   cursor: pointer;
 }
+
+/* ▼ Menü-Links: erst versteckt, nach Klick auf "Menü" untereinander */
+.site-header__nav {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0 8px;
+}
+.site-header__menueknopf[aria-expanded="true"] ~ .site-header__nav { display: flex; }   /* ⬅ ~ = das Menü NACH dem Knopf */
+
+.site-header__nav a:not(.button) {
+  padding: 8px 14px;
+  border-radius: 999px;        /* ⬅ ganz rund */
+  color: var(--text);
+  font: 800 17px/22px Nunito, sans-serif;
+  text-decoration: none;
+  transition: background .25s;
+}
+.site-header__nav a:not(.button):hover { background: var(--butter); }            /* ⬅ Maus drüber */
+.site-header__nav a[aria-current="page"]:not(.button) {                         /* ⬅ aktuelle Seite */
+  background: var(--kakao);
+  color: var(--sahne);
+}
 /* #endregion */
 
 
 /* #region FOOTER – kommt aus assets/js/layout.js (<dk-footer>) */
 .site-footer {
-  margin-top: 80px;
   background: var(--blaubeere);
   color: var(--sahne);
   border-top: var(--kontur-kraeftig) solid var(--kontur);
+  font-family: Nunito, sans-serif;
 }
 
-/* ▼ Die 4 Spalten nebeneinander (CSS Grid) */
+/* ▼ Die Spalten (am Handy untereinander, unten am Desktop nebeneinander) */
 .site-footer__inhalt {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 56px 24px;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;   /* ⬅ erste Spalte doppelt so breit */
-  gap: 40px;
+  gap: 28px;
+  padding: 48px 0;
 }
-
-/* ▼ Großes Logo-Bild (assets/img/logo/logo-gross.png) */
-.site-footer__logo { display: block; }
-.site-footer__logo img {
-  width: 240px;               /* ⬅ Breite festlegen, Höhe passt sich an */
-  height: auto;
-}
-.site-footer__marke p { max-width: 320px; font-size: 17px; line-height: 24px; }
+.site-footer__logo img { width: 200px; height: auto; }
+.site-footer__marke p { max-width: 320px; font: 600 16px/24px Nunito, sans-serif; }
 
 /* ▼ Spalten-Überschriften im Label-Stil (Versalien, Laufweite) */
 .site-footer__spalte h2 {
   margin: 0 0 12px;
-  font: 900 15px/18px Nunito, sans-serif;
+  font: 900 14px/18px Nunito, sans-serif;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--butter);
@@ -291,75 +457,167 @@ dk-header, dk-footer { display: block; }
 }
 .site-footer__spalte a:hover { text-decoration: underline; }
 
-/* ▼ Unterste Zeile in Kakao */
+/* ▼ Unterste Zeile in Kakao: Rechtliches und "Schon gemerkt?" mit 6 Farbpunkten */
 .site-footer__unten {
+  background: var(--kakao);
+  font: 700 13px/18px Nunito, sans-serif;
+}
+.site-footer__unten .innen {
   display: flex;
   flex-wrap: wrap;             /* ⬅ darf umbrechen, wenn es eng wird */
   justify-content: space-between;
   gap: 12px 24px;
-  padding: 16px 24px;
-  background: var(--kakao);
-  font: 700 13px/16px Nunito, sans-serif;
+  padding: 16px 0;
 }
 .site-footer__unten p { margin: 0; }
 .site-footer__unten nav { display: flex; gap: 16px; }
 .site-footer__unten a { color: var(--sahne); }
-/* #endregion */
 
-
-/* #region SCHUTZ – Header und Footer sehen auf JEDER Seite gleich aus */
-/* Warum? Seiten-CSS wie Evas stylesheet.css hat allgemeine Regeln wie
-   p { color: … }  oder  .button { font-family: Arial }.
-   Die würden sonst auch in Header und Footer durchschlagen
-   (z. B. braune Schrift auf brauner Footer-Leiste = unsichtbar).
-   Diese Regeln hier sind "genauer" (Klasse + Tag) und gewinnen deshalb. */
-
-.site-header,
-.site-footer {
-  font-family: Nunito, sans-serif;        /* ⬅ immer Nunito, nie Arial */
-}
-.site-header .button {
-  font-family: Nunito, sans-serif;        /* ⬅ "Anmelden"-Knopf */
-  color: var(--text-hell);
-}
-.site-footer p,
-.site-footer a {
-  color: var(--sahne);                    /* ⬅ helle Schrift auf Blau und Kakao */
-  font-family: Nunito, sans-serif;
-}
-.site-footer__unten p {
-  font: 700 13px/16px Nunito, sans-serif; /* ⬅ kleine Schrift in der untersten Leiste */
+.farbpunkte { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; }
+.farbpunkte i {                              /* ⬅ <i> = leeres Kästchen, nur Farbe */
+  width: 12px; height: 12px;
+  border: 2px solid var(--sahne);
+  border-radius: 50%;
+  background: var(--punkt);
 }
 /* #endregion */
 
 
-/* #region HANDY – gemeinsame Teile auf kleinen Bildschirmen (bis 768 px) */
-@media (max-width: 768px) {
+/* #region AB 600 PX – großes Handy quer, kleines Tablet */
+@media (min-width: 600px) {
+  :root { --rand: 32px; }
+  .seitenkopf { padding: 140px var(--rand) 100px; border-radius: 0 0 50% 50% / 0 0 56px 56px; }
+  .sticker { width: 96px; }
+  .knoepfe .button { flex: 0 1 auto; }   /* ⬅ ab Tablet wieder normal breit */
 
-  /* ▼ Header: etwas kompakter, damit Logo und Knopf in eine Zeile passen */
-  .site-header { padding: 12px 16px; }
-  .site-header__leiste { flex-wrap: wrap; gap: 8px; padding: 8px 10px 8px 16px; }
-  .site-header__logo img { height: 26px; }
-
-  /* ▼ Header: "Menü"-Knopf zeigen, Links erst nach Klick */
-  .site-header__menueknopf { display: block; }
-  .site-header__nav {
-    display: none;                 /* ⬅ erst mal versteckt */
-    width: 100%;
-    flex-direction: column;        /* ⬅ Links untereinander */
-    align-items: stretch;
-    padding-bottom: 8px;
-  }
-  /* ▼ Wenn der Knopf aria-expanded="true" hat, wird das Menü danach (~) sichtbar */
-  .site-header__menueknopf[aria-expanded="true"] ~ .site-header__nav { display: flex; }
-
-  /* ▼ Seitenkopf und Sticker kleiner */
-  .seitenkopf { padding: 40px 16px 80px; border-radius: 0 0 50% 50% / 0 0 32px 32px; }
-  .sticker    { width: 64px; }
-  .sticker--links  { top: 16px; left: 4%; }
-  .sticker--rechts { top: auto; bottom: 8px; right: 6%; }   /* ⬅ unten in die Bogenkante, nicht auf den Text */
-
-  /* ▼ Footer: Spalten untereinander */
-  .site-footer__inhalt { grid-template-columns: 1fr; gap: 28px; }
+  .zeile { grid-template-columns: 150px 1fr auto; padding: 12px 16px; }   /* ⬅ Uhrzeit, Text, Sticker nebeneinander */
+  .zeile__was { grid-column: 2; }
+  .zeile__icon { grid-column: 3; grid-row: 1; }
+  .site-footer__inhalt { grid-template-columns: 1fr 1fr; }
 }
+/* #endregion */
+
+
+/* #region AB 900 PX – Tablet quer und Desktop */
+@media (min-width: 900px) {
+
+  /* ▼ Schrift wie im Stylescape */
+  body { font-size: 20px; line-height: 31px; }
+  h1 { font-size: 44px; line-height: 50px; }
+  h2 { font-size: 30px; line-height: 36px; }
+  h3 { font-size: 22px; line-height: 28px; }
+
+  /* ▼ Header: Menü immer sichtbar, Knopf weg */
+  .site-header { padding: 16px 24px 0; }
+  .site-header__leiste { flex-wrap: nowrap; padding: 10px 12px 10px 24px; }
+  .site-header__logo img { height: 34px; }
+  .site-header__menueknopf { display: none; }
+  .site-header__nav { display: flex; width: auto; flex-direction: row; align-items: center; gap: 4px; padding: 0; }
+
+  .sticker { width: 120px; }
+  .sticker--links  { top: 120px; }
+  .sticker--rechts { bottom: 24px; }
+
+  .site-footer__inhalt { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding: 56px 0; }   /* ⬅ erste Spalte doppelt so breit */
+  .site-footer__logo img { width: 240px; }
+}
+/* #endregion */
+
+
+/* #region WENIGER BEWEGUNG – wenn das im Betriebssystem eingestellt ist */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .einblenden { opacity: 1; translate: 0 0; }
+}
+/* #endregion */
+
+
+/* #region LIVE-PLAYER – Foto wie ein Video mit LIVE-Schild (Startseite UND Showtime) */
+.live {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: var(--kontur-kraeftig) solid var(--kontur);
+  border-radius: var(--radius-gross);
+  background: var(--kakao);
+  box-shadow: 0 8px 0 #2d2019;                   /* ⬅ auf dunklem Grund ein noch dunklerer Schatten */
+}
+.live__bild {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: scale 1.4s var(--weich);
+}
+.live:hover .live__bild { scale: 1.03; }         /* ⬅ ganz langsam ein bisschen näher ran */
+
+/* ▼ rotes LIVE-Schild oben links, der Punkt blinkt ruhig */
+.live__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  border: var(--kontur-fein) solid var(--kontur);
+  border-radius: 999px;
+  background: var(--tomate);
+  color: var(--sahne);
+  font: 900 14px/20px Nunito, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.live__punkt {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sahne);
+  animation: blinken 2.4s ease-in-out infinite;
+}
+@keyframes blinken { 50% { opacity: .15; } }
+
+/* ▼ Play-Sticker in der Mitte */
+.live__play {
+  position: absolute;
+  top: 40%;
+  left: 72%;                                     /* ⬅ neben das Mikrofon, nicht drauf */
+  width: clamp(64px, 18%, 104px);
+  translate: -50% -50%;
+  transition: scale .7s var(--weich);
+}
+.live:hover .live__play { scale: 1.08; }
+
+/* ▼ Leiste unten wie bei einem Videoplayer, mit rotem Fortschrittsbalken */
+.live__leiste {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 14px 18px 12px;
+  color: var(--sahne);
+  font: 600 15px/20px Nunito, sans-serif;
+  text-align: left;
+}
+.live__leiste::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 62%;
+  height: 4px;
+  background: var(--tomate);
+}
+/* #endregion */
+
+
+/* #region RECHTSTEXT – Impressum und Datenschutz (haben keine eigene CSS-Datei) */
+.rechtstext {
+  width: min(100% - 2 * var(--rand), 760px);
+  margin: 48px auto;
+}
+.rechtstext:last-of-type { margin-bottom: 96px; }
+.rechtstext h2 { margin: 0 0 8px; }
+.rechtstext p { margin: 0 0 28px; }
+.rechtstext a { color: var(--blaubeere); font-weight: 800; }
 /* #endregion */

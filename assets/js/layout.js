@@ -31,6 +31,10 @@ const MENUE = [
 //   Wir nehmen nur den letzten Teil (nach dem letzten "/").
 //   Ist er leer (Adresse endet mit "/"), sind wir auf der Startseite.
 const AKTUELLE_SEITE = location.pathname.split("/").pop() || "index.html";
+
+// ▼ Merker fürs CSS: "JavaScript läuft". Erst dann werden Inhalte zum Einblenden versteckt
+//   (siehe EINBLENDEN in style.css). Ohne JS bleibt so nichts unsichtbar.
+document.documentElement.classList.add("js");
 // #endregion
 
 
@@ -51,7 +55,7 @@ class DkHeader extends HTMLElement {
     // ▼ innerHTML = "setze diesen HTML-Code in den Tag hinein"
     //   Die schrägen Anführungszeichen ` ` erlauben mehrzeiligen Text und ${...} für Variablen.
     this.innerHTML = `
-      <header class="site-header seitenhintergrund-blau">
+      <header class="site-header">
         <div class="site-header__leiste">
 
           <!-- ▼ Logo von Eva (eine Zeile, blau). Klick = zurück zur Startseite -->
@@ -93,11 +97,10 @@ class DkFooter extends HTMLElement {
 
     this.innerHTML = `
       <footer class="site-footer">
-        <div class="site-footer__inhalt">
+        <div class="site-footer__inhalt innen">
 
-          <!-- ▼ Spalte 1: Logo und kurzer Satz -->
+          <!-- ▼ Spalte 1: Logo und unser Satz aus dem Stylescape -->
           <div class="site-footer__marke">
-            <!-- ▼ Großes Logo von Eva (zweizeilig, Sahne mit Kakao-Kontur) -->
             <a href="index.html" class="site-footer__logo">
               <img src="assets/img/logo/logo-gross.png" alt="design kitchen – zur Startseite">
             </a>
@@ -114,32 +117,35 @@ class DkFooter extends HTMLElement {
             <a href="anmelden.html">Anmelden</a>
           </nav>
 
-          <!-- ▼ Spalte 3: Eckdaten des Events -->
+          <!-- ▼ Spalte 3: Eckdaten des Events (aus dem Designkonzept) -->
           <div class="site-footer__spalte">
             <h2>Event</h2>
-            <p>13. – 14. März 2027<br>9 bis 17 Uhr</p>
-            <p>Alte Kongresshalle<br>Am Bavariapark 14<br>80339 München</p>
+            <p>13. bis 14. März 2027<br>9 bis 17 Uhr</p>
+            <p>Alte Kongresshalle München<br>Am Bavariapark 14<br>80339 München</p>
           </div>
 
-          <!-- ▼ Spalte 4: Social Media (@designteam_muenchen) -->
+          <!-- ▼ Spalte 4: Social Media. Nur Text, weil es den Kanal (noch) nicht gibt = keine toten Links -->
           <div class="site-footer__spalte">
             <h2>Folge uns</h2>
-            <a href="#">Instagram</a>   <!-- Link folgt -->
-            <a href="#">YouTube</a>     <!-- Link folgt -->
-            <p>@designteam_muenchen</p>
+            <p>Instagram und YouTube</p>
+            <p><strong>@designteam_muenchen</strong></p>
           </div>
 
         </div>
 
-        <!-- ▼ Unterste Zeile: Copyright, Rechtliches, Farbhinweis -->
+        <!-- ▼ Unterste Zeile: Rechtliches und der Farbhinweis aus dem Stylescape -->
         <div class="site-footer__unten">
-          <p>© 2027 DESIGN KITCHEN · MADE FOR CREATIVE MINDS</p>   <!-- Zeile aus Evas Footer -->
-
-          <nav aria-label="Rechtliches">
-            <a href="impressum.html">Impressum</a>
-            <a href="datenschutz.html">Datenschutz</a>
-          </nav>
-          <p class="site-footer__farben">Gekocht mit Blaubeere, Sahne, Kakao, Tomate, Butter und Minze.</p>
+          <div class="innen">
+            <nav aria-label="Rechtliches">
+              <a href="impressum.html">Impressum</a>
+              <a href="datenschutz.html">Datenschutz</a>
+            </nav>
+            <p>Schon gemerkt? Diese Seite wurde mit Blaubeere, Sahne, Kakao, Tomate, Butter und Minze gekocht.
+              <span class="farbpunkte" aria-hidden="true">
+                <i style="--punkt: var(--blaubeere)"></i><i style="--punkt: var(--sahne)"></i><i style="--punkt: var(--kakao)"></i><i style="--punkt: var(--tomate)"></i><i style="--punkt: var(--butter)"></i><i style="--punkt: var(--minze)"></i>
+              </span>
+            </p>
+          </div>
         </div>
       </footer>
     `;

@@ -25,11 +25,6 @@
     <title>It's Showtime – design kitchen</title>                             <!-- ⬅ Text im Browser-Tab -->
     <meta name="description" content="Bühne frei bei der design kitchen 2027: Präsentiere deine Idee live vor Publikum.">   <!-- ⬅ Text bei Google -->
 
-    <!-- ▼ Schrift Nunito von Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
     <!-- ▼ CSS: erst das gemeinsame, dann das für diese Seite -->
     <link rel="stylesheet" href="assets/css/style.css">      <!-- ⬅ gemeinsam für alle Seiten -->
     <link rel="stylesheet" href="assets/css/showtime.css">   <!-- ⬅ nur für diese Seite -->
@@ -60,10 +55,10 @@
 
                 <!-- ▼ Was hinter dem Vorhang steht (nur Überschrift, Text, Knopf, damit es auf jeden Bildschirm passt) -->
                 <div class="showtime-heading">
-                    <span class="showtime-label">Bühne frei</span>
-                    <h1>It's Showtime!</h1>
+                    <p class="label">Bühne frei</p>
+                    <h1 class="schriftzug">It's Showtime!</h1>
                     <p>Du bist kreativ? Du suchst Partnerschaften? Ein neues Projekt? Hast einen ungewöhnlichen Gestaltungsansatz und frische Ideen? Dann her damit und ab auf die große Bühne! Präsentiere Dich Deinem Publikum.</p>
-                    <a href="anmelden.html" class="showtime-button">Jetzt mitmachen</a>
+                    <a href="anmelden.html" class="button button--butter">Jetzt mitmachen</a>
                 </div>
 
                 <!-- ▼ Vorhang links. aria-hidden = Screenreader ignorieren die Deko -->
@@ -91,40 +86,34 @@
         <!-- #endregion -->
 
 
-        <!-- #region INFOS – nach dem Vorhang, ganz normal untereinander -->
+        <!-- #region LIVESTREAM – nach dem Vorhang. Links Infos, rechts der Live-Player -->
         <section class="showtime-infos">
+            <div class="showtime-infos__inhalt">
 
-            <!-- ▼ Foto mit Schild -->
-            <div class="showtime-media">
-                <span class="showtime-label">Live auf YouTube</span>
-                <img src="assets/img/fotos/dk_foto_showtime_web.jpg" alt="Person auf der Bühne vor Publikum">
-            </div>
-
-            <!-- ▼ Zeiten als zwei Kärtchen -->
-            <div class="showtime-zeiten">
-                <p><strong>Samstag</strong> 15 bis 17 Uhr</p>
-                <p><strong>Sonntag</strong> 15 bis 16:30 Uhr</p>
-            </div>
-
-            <!-- ▼ Social Media -->
-            <div class="showtime-social">
-                <div class="social-item">
-                    <span class="social-icon" aria-hidden="true">▶</span>
-                    <div>
-                        <strong>YouTube</strong>
-                        <p>Livestream @designteam_muenchen</p>
-                    </div>
+                <div class="showtime-infos__text einblenden">
+                    <p class="label">Livestream</p>
+                    <h2 class="titel">Live auf YouTube</h2>
+                    <!-- ▼ Zeiten aus dem Programm -->
+                    <ul class="showtime-zeiten">
+                        <li><span class="schild">Samstag</span> 15 bis 17 Uhr</li>
+                        <li><span class="schild">Sonntag</span> 15 bis 16.30 Uhr</li>
+                    </ul>
+                    <p class="showtime-kanal">Livestream <strong>@designteam_muenchen</strong><br>auf YouTube und Instagram</p>
+                    <a href="anmelden.html" class="button button--butter">Jetzt mitmachen</a>
                 </div>
-                <div class="social-item">
-                    <span class="social-icon" aria-hidden="true">♥</span>
-                    <div>
-                        <strong>Instagram</strong>
-                        <p>@designteam_muenchen</p>
-                    </div>
-                </div>
-            </div>
 
-            <a href="anmelden.html" class="showtime-button">Jetzt mitmachen</a>
+                <!-- ▼ Live-Player: derselbe Baustein wie auf der Startseite (style.css > LIVE-PLAYER) -->
+                <figure class="live einblenden" style="--verzoegerung: .2s">
+                    <img class="live__bild" src="assets/img/fotos/dk_foto_showtime_web.jpg" alt="Person mit Mikrofon vor Publikum" width="1600" height="1200">
+                    <span class="live__badge"><span class="live__punkt"></span>Live</span>
+                    <img class="live__play" src="assets/img/sticker/dk_sticker_play_web.svg" alt="">
+                    <figcaption class="live__leiste">
+                        <strong>It's Showtime!</strong>
+                        <span>@designteam_muenchen</span>
+                    </figcaption>
+                </figure>
+
+            </div>
         </section>
         <!-- #endregion -->
 

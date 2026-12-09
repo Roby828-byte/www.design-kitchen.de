@@ -2,7 +2,7 @@
 Team 2: Anna, Eva und Robin
 
 Schulprojekt: Microsite für das Designevent **design kitchen**, 13. und 14.3.2027, Alte Kongresshalle München.
-Abgabe ca. **01.12.2026**.
+Abgabe und Präsentation: **Di 15.12.2026, 8 Uhr**. Live unter **https://designkitchen-muc.de**
 
 ## Ordner
 
@@ -10,13 +10,14 @@ Abgabe ca. **01.12.2026**.
 |---|---|
 | `index.html` | Die Startseite |
 | `assets/css/style.css` | Gemeinsames CSS: Farb-Variablen, Schrift, Button, Seitenkopf, Label, Sticker, Header, Footer |
-| `assets/fonts/` | Schrift This Blog |
+| `assets/fonts/` | Schriften This Blog und Nunito, beide selbst gehostet (keine Verbindung zu Google). Lizenz von Nunito: `Nunito-Lizenz-OFL.txt` |
 | `assets/img/logo/` | Logos von Eva (`logo-zeile.png` im Header, `logo-gross.png` im Footer und auf der Startseite) |
-| `assets/img/startseite/` | Bilder nur für die Startseite (von Eva) |
+| `assets/img/startseite/` | Evas Bilder der ersten Startseite (werden zurzeit nicht benutzt) |
 | `assets/img/fotos/` | Getönte Fotos und Portraits der Referenten |
 | `assets/img/sticker/` | 21 Sticker als SVG |
 | `assets/js/layout.js` | **Header und Footer für alle Seiten** |
-| `assets/js/main.js` | JavaScript (Animationen, später) |
+| `assets/js/main.js` | JavaScript für alle Seiten: Inhalte beim Scrollen einblenden |
+| `assets/js/showtime.js` | Nur Showtime: Vorhang geht beim Scrollen auf |
 | `docs/praesentation.md` | Notizen für die Präsentation: wie wir Probleme gelöst haben |
 | `assets/videos/` | Videos (noch leer) |
 | `docs/git-anleitung.md` | **Git und GitHub erklärt: bitte einmal lesen!** |
@@ -71,18 +72,22 @@ Jede Seite bindet **zwei** CSS-Dateien ein: `assets/css/style.css` (gemeinsam: F
 - **Header und Footer stehen nur EINMAL in `assets/js/layout.js`.** Jede Seite hat nur `<dk-header></dk-header>` und `<dk-footer></dk-footer>`. Änderung in `layout.js` = Änderung auf allen Seiten. Neue Seite ins Menü: in `layout.js` bei `MENUE` eine Zeile ergänzen.
 - Jeder Abschnitt im Code ist mit `#region` markiert und lässt sich mit den Pfeilen links neben den Zeilennummern einklappen.
 
-## Wer macht was
+## Wer hat was gemacht
 
 | Seite | HTML | CSS | Wer |
 |---|---|---|---|
-| Startseite | `index.html` | `startseite.css` | Eva |
-| Vorträge | `vortraege.html` | `vortraege.css` |Anna |
-| Workshops | `workshops.html` | `workshops.css` | Robin (fertig) |
+| Startseite | `index.html` | `startseite.css` | **gemeinsam**: erste Fassung und Logo von Eva, Aufbau nach unserem Mockup, Bausteine von allen Unterseiten |
+| Vorträge | `vortraege.html` | `vortraege.css` | Anna (Flip-Cards) |
+| Workshops | `workshops.html` | `workshops.css` | Robin |
 | Programm | `programm.html` | `programm.css` | Anna |
-| Showtime | `showtime.html` | `showtime.css` | Anna |
-| Anmelden | `anmelden.html` | `anmelden.css` | Robin (fertig) |
-| Impressum + Datenschutz | `impressum.html`, `datenschutz.html` | – | |
+| Showtime | `showtime.html` | `showtime.css`, `showtime.js` | Anna (Vorhang-Idee), für alle Geräte überarbeitet mit Robin |
+| Anmelden | `anmelden.html` | `anmelden.css` | Robin |
+| Impressum + Datenschutz | `impressum.html`, `datenschutz.html` | `style.css` | gemeinsam |
 | Header, Footer, `style.css` | alle Seiten | `style.css` | gemeinsam |
+| Logos | `assets/img/logo/` | | Eva |
+| Stylescape (Farben, Schriften, Sticker-Stil) | `docs/` | | gemeinsam (Teamarbeit) |
+
+Am Schluss haben wir alle Seiten **zusammen überarbeitet**, damit Schrift, Farben, Buttons und Abstände überall gleich sind.
 
 ## Einrichtung (einmalig pro Person)
 

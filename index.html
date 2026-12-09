@@ -1,267 +1,280 @@
 <!DOCTYPE html>
 <html lang="de">
+
+<!-- =========================================================
+     STARTSEITE  (index.html)
+     Gemeinsam gemacht: Anna, Eva und Robin.
+     Aufbau wie in unserem Mockup:
+     Hero > Eckdaten-Ticket > Programm > Workshops > Vorträge > Showtime
+     Viele Bausteine kommen von den Unterseiten (Programmzeile, Ticket,
+     Sprecherkarte, Vorhang). So sieht man: alles gehört zusammen.
+     ========================================================= -->
+
+<!-- #region HEAD -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>design kitchen – 13. und 14.3.2027 in München</title>              <!-- ⬅ Text im Browser-Tab -->
+    <title>design kitchen – 13. und 14.3.2027 in München</title>
+    <meta name="description" content="Vorträge, Workshops und Bühne frei für junge Kreative in München. 13. und 14. März 2027, Alte Kongresshalle München.">
 
-    <!-- ▼ Schrift Nunito von Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- ▼ CSS: erst das gemeinsame (Farben, Header, Footer), dann das der Startseite -->
     <link rel="stylesheet" href="assets/css/style.css">        <!-- ⬅ gemeinsam für alle Seiten -->
-    <link rel="stylesheet" href="assets/css/startseite.css">   <!-- ⬅ nur für die Startseite (von Eva) -->
+    <link rel="stylesheet" href="assets/css/startseite.css">   <!-- ⬅ nur Startseite -->
 
-    <!-- ▼ Header und Footer für alle Seiten (baut <dk-header> und <dk-footer>) -->
-    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/layout.js"></script>                 <!-- ⬅ baut Header und Footer -->
 </head>
+<!-- #endregion -->
+
 <body>
 
-    <!-- #region HEADER – kommt aus assets/js/layout.js (dort EINMAL für alle Seiten ändern!) -->
-    <!-- class="seitenhintergrund" blau funktioniert auch bei custom tags -- steht jetz im layout.js -->
     <dk-header></dk-header>
-    <!-- #endregion -->
 
     <main>
 
-        <section class="seitenhintergrund-blau" id="start">
-            <img class="logo-groß" src="assets/img/logo/logo-gross.png" alt="logo">
+        <!-- #region HERO – Logo, Claim, Fotos -->
+        <section class="hero">
+            <div class="hero__inhalt innen">
 
-            <div class="text-1">
-                <h1>Vorträge, Workshops und Bühne frei <br> für junge Kreative in München!</h1>
-                <p>Entdecke neue Ideen, lerne inspirierende Designerinnen und <br>Designer kennen und Probiere dich Kreativ aus </p>
-            
-                <div class="buttons-1">
-                    <a class="buttonprogramm" href="#programm" >Programm entdecken</a>
-                    <a class="buttonevent" href="#event" >Zum Event</a>
+                <div class="hero__text">
+                    <!-- ▼ Die einzige h1 der Seite ist das Logo (alt-Text = Name vom Event) -->
+                    <h1 class="hero__logo">
+                        <img src="assets/img/logo/logo-gross.png" alt="design kitchen" width="791" height="486">
+                    </h1>
+                    <p class="hero__claim">Vorträge, Workshops und Bühne frei für junge Kreative in München!</p>
+                    <p class="hero__unterzeile">Entdecke neue Ideen, lerne inspirierende Designerinnen und Designer kennen und probiere dich kreativ aus.</p>
+
+                    <div class="knoepfe">
+                        <a href="#programm" class="button">Programm entdecken</a>
+                        <a href="#eckdaten" class="button button--hell">Zum Event</a>
+                    </div>
+
+                    <!-- ▼ Sticker ums Logo, schweben langsam (class="schwebt") -->
+                    <img class="sticker hero__sticker hero__sticker--palette schwebt" src="assets/img/sticker/dk_sticker_palette_web.svg" alt="">
+                    <img class="sticker hero__sticker hero__sticker--stift schwebt" src="assets/img/sticker/dk_sticker_stift_web.svg" alt="">
                 </div>
+
+                <!-- ▼ Drei Fotos, leicht schräg übereinander. Das große zuerst -->
+                <div class="hero__fotos">
+                    <img class="bild hero__foto hero__foto--gross" src="assets/img/fotos/dk_foto_netzwerk_web.jpg" alt="Junge Kreative im Gespräch" width="1600" height="1200">
+                    <img class="bild hero__foto hero__foto--schrift" src="assets/img/fotos/dk_foto_workshop-schrift_web.jpg" alt="Hand schreibt mit Pinselstift Buchstaben" width="1200" height="900">
+                    <img class="bild hero__foto hero__foto--stift" src="assets/img/fotos/dk_foto_workshop-illustration_web.jpg" alt="Hand zeichnet mit Stift auf einem Grafiktablett" width="1200" height="900">
+
+                    <!-- ▼ Live-Stern: Zacken drehen sich langsam, der rote Punkt blinkt wie bei einer Aufnahme -->
+                    <p class="live-stern"><span class="live-stern__zacken" aria-hidden="true"></span><span class="live-stern__punkt"></span>Auch <strong>LIVE</strong> auf YouTube</p>
+                </div>
+
             </div>
-
-
-            <div class="bilder-1">
-                <img class="card-1" src="assets/img/startseite/gespraech.png" alt="Menschen reden miteinander">
-                <img class="card-2" src="assets/img/startseite/schreiben-auf-papier.png" alt="schreiben auf einem papier">
-                <img class="card-3" src="assets/img/startseite/schreiben-auf-ipad.png" alt="Schreiben auf einem tabelt">
-            </div>    
-            
         </section>
+        <!-- #endregion -->
 
-        <section class="event-breich">
-            <div class="event-kasten">
 
-                <div class="event-info">
-                    <img src="#" alt="Karlender">
-                    <div>
-                        <h3>13. bis 14. März 2027</h3>
-                        <p>Samstag und Sonntag. 9 bis 17 Uhr</p>
+        <!-- #region ECKDATEN – Ticket ragt über die Bogenkante (gleicher Abriss wie auf der Anmeldeseite) -->
+        <section class="eckdaten innen" id="eckdaten" aria-label="Infos zum Event">
+            <div class="eckdaten__teil">
+                <img src="assets/img/sticker/dk_sticker_kalender_web.svg" alt="">
+                <p><strong>13. bis 14. März 2027</strong> Samstag und Sonntag, 9 bis 17 Uhr</p>
+            </div>
+            <div class="eckdaten__teil">
+                <img src="assets/img/sticker/dk_sticker_pin_web.svg" alt="">
+                <p><strong>Alte Kongresshalle München</strong> Am Bavariapark 14, 80339 München</p>
+            </div>
+            <div class="eckdaten__teil eckdaten__teil--abriss">
+                <img src="assets/img/sticker/dk_sticker_ticket_web.svg" alt="">
+                <a href="anmelden.html" class="button button--klein">Anmelden</a>
+            </div>
+        </section>
+        <!-- #endregion -->
+
+
+        <!-- #region PROGRAMM – Einleitung links, Tageskarten rechts (aufklappbar mit <details>) -->
+        <section class="programm" id="programm">
+            <div class="programm__inhalt innen">
+
+                <div class="programm__intro einblenden">
+                    <p class="label">Programm</p>
+                    <h2 class="titel">Zwei Tage. Viele Zutaten.</h2>
+                    <!-- ▼ Text aus dem Designkonzept, wörtlich -->
+                    <p>In inspirierenden Vorträgen und Praxis-Workshops teilen führende Designerinnen und Designer ihre persönlichen Erfahrungen – von der Erweiterung kreativer Horizonte bis hin zu tiefgründigen ethischen und künstlerischen Fragestellungen.</p>
+                    <div class="knoepfe">
+                        <a href="programm.html" class="button button--butter">Ganzes Programm</a>
+                        <a href="anmelden.html" class="button">Jetzt anmelden</a>
+                    </div>
+                    <img class="sticker programm__sticker schwebt" src="assets/img/sticker/dk_sticker_topf_web.svg" alt="">
+                </div>
+
+                <div class="tage">
+                    <!-- ▼ <details open> = Tag 1 ist schon offen. Klick auf <summary> klappt auf und zu -->
+                    <details class="tag" open>
+                        <summary class="tag__kopf">
+                            <span class="label">Tag 1</span>
+                            <span class="tag__datum">Samstag, 13. März</span>
+                        </summary>
+                        <ol class="ablauf">   <!-- ⬅ gleiche Zeilen wie auf programm.html (style.css > PROGRAMMZEILE) -->
+                            <li class="zeile einblenden"><span class="schild">9 Uhr</span><p class="zeile__was">Ankommen</p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_tasse_web.svg" alt=""></li>
+                            <li class="zeile einblenden"><span class="schild">9.30 Uhr</span><p class="zeile__was">Begrüßung <small>durch das Designteam</small></p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_sprechblase_web.svg" alt=""></li>
+                            <li class="zeile einblenden"><span class="schild">10 bis 12 Uhr</span><p class="zeile__was"><a href="vortraege.html">Vorträge</a></p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_mikrofon_web.svg" alt=""></li>
+                            <li class="zeile einblenden"><span class="schild schild--minze">12 bis 13 Uhr</span><p class="zeile__was">Mittagessen</p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_topf_web.svg" alt=""></li>
+                            <li class="zeile einblenden"><span class="schild">13 bis 15 Uhr</span><p class="zeile__was"><a href="workshops.html">Workshops</a></p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_stift_web.svg" alt=""></li>
+                            <li class="zeile einblenden"><span class="schild schild--tomate">15 bis 17 Uhr</span><p class="zeile__was"><a href="showtime.html">Bühne frei: It's Showtime</a></p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_scheinwerfer_web.svg" alt=""></li>
+                        </ol>
+                    </details>
+
+                    <details class="tag">
+                        <summary class="tag__kopf">
+                            <span class="label">Tag 2</span>
+                            <span class="tag__datum">Sonntag, 14. März</span>
+                        </summary>
+                        <ol class="ablauf">
+                            <li class="zeile einblenden"><span class="schild">9 Uhr</span><p class="zeile__was">Ankommen</p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_tasse_web.svg" alt=""></li>
+                            <li class="zeile einblenden"><span class="schild">9.30 Uhr</span><p class="zeile__was">Begrüßung <small>durch das Designteam – Was bisher geschah</small></p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_sprechblase_web.svg" alt=""></li>
+                            <li class="zeile einblenden"><span class="schild">10 bis 12 Uhr</span><p class="zeile__was"><a href="vortraege.html">Vorträge</a></p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_mikrofon_web.svg" alt=""></li>
+                            <li class="zeile einblenden"><span class="schild schild--minze">12 bis 13 Uhr</span><p class="zeile__was">Mittagessen</p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_topf_web.svg" alt=""></li>
+                            <li class="zeile einblenden"><span class="schild">13 bis 15 Uhr</span><p class="zeile__was"><a href="workshops.html">Workshops</a></p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_stift_web.svg" alt=""></li>
+                            <li class="zeile einblenden"><span class="schild schild--tomate">15 bis 16.30 Uhr</span><p class="zeile__was"><a href="showtime.html">Bühne frei: It's Showtime</a></p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_scheinwerfer_web.svg" alt=""></li>
+                            <li class="zeile einblenden"><span class="schild">16.30 Uhr</span><p class="zeile__was">Time to say goodbye <small>Verabschiedung durch das Designteam</small></p><img class="zeile__icon" src="assets/img/sticker/dk_sticker_herz_web.svg" alt=""></li>
+                        </ol>
+                    </details>
+                </div>
+
+            </div>
+        </section>
+        <!-- #endregion -->
+
+
+        <!-- #region WORKSHOPS – gelber Grund, Karten mit Foto (Feedback aus dem Mockup: Bilder statt Icons, Umrandung) -->
+        <section class="workshops bogen" id="workshops">
+            <div class="innen">
+
+                <div class="abschnitt-kopf einblenden">
+                    <p class="label">Workshops</p>
+                    <h2 class="titel">Hände an die Ideen!</h2>
+                    <p>Samstag und Sonntag, 13 bis 15 Uhr</p>
+                </div>
+
+                <div class="workshop-karten">
+                    <!-- ▼ Karte = ganzer Link. Gleiche Fotos und Reihenfolge wie auf workshops.html -->
+                    <a class="workshop-karte einblenden" href="workshops.html#schrift">
+                        <img src="assets/img/fotos/dk_foto_workshop-schrift_web.jpg" alt="" width="1200" height="900">
+                        <div class="workshop-karte__text">
+                            <h3>Schriften designen</h3>
+                            <span>mit Carmen Draxler (@silberring)</span>
+                            <span class="mehr">Mehr erfahren →</span>
+                        </div>
+                    </a>
+                    <a class="workshop-karte workshop-karte--minze einblenden" href="workshops.html#illustration" style="--verzoegerung: .15s">
+                        <img src="assets/img/fotos/dk_foto_workshop-illustration_web.jpg" alt="" width="1200" height="900">
+                        <div class="workshop-karte__text">
+                            <h3>Illustrieren für die Duolingo-App</h3>
+                            <span>mit Megan Baker, Illustratorin bei Duolingo</span>
+                            <span class="mehr">Mehr erfahren →</span>
+                        </div>
+                    </a>
+                    <a class="workshop-karte einblenden" href="workshops.html#logo" style="--verzoegerung: .3s">
+                        <img src="assets/img/fotos/dk_foto_workshop-logo_web.jpg" alt="" width="1200" height="900">
+                        <div class="workshop-karte__text">
+                            <h3>Logos prompten</h3>
+                            <span>mit exex, Branding- und Designagentur aus Wien</span>
+                            <span class="mehr">Mehr erfahren →</span>
+                        </div>
+                    </a>
+                </div>
+
+                <img class="sticker workshops__sticker schwebt" src="assets/img/sticker/dk_sticker_schneebesen_web.svg" alt="">
+            </div>
+        </section>
+        <!-- #endregion -->
+
+
+        <!-- #region VORTRÄGE – sechs Sprecherkarten (Vorderseite wie auf vortraege.html, nur kleiner) -->
+        <section class="sprecher bogen" id="vortraege">
+            <div class="innen">
+
+                <div class="abschnitt-kopf einblenden">
+                    <p class="label">Vorträge</p>
+                    <h2 class="titel">Köpfe, die was anrichten.</h2>
+                    <p>Sechs kreative Persönlichkeiten teilen ihre Erfahrungen, Ideen und Inspirationen.</p>
+                </div>
+
+                <!-- ▼ Reihenfolge und Tage wie auf vortraege.html -->
+                <ul class="sprecher-karten">
+                    <li class="einblenden"><a class="sprecher-karte" href="vortraege.html#sprecher">
+                        <img src="assets/img/fotos/dk_portrait_rohde_web.jpg" alt="" width="800" height="800">
+                        <span class="schild">Sa, 13. März</span>
+                        <h3>Serifbabe</h3>
+                        <span class="sprecher-karte__name">Charlotte Rohde</span>
+                    </a></li>
+                    <li class="einblenden" style="--verzoegerung: .1s"><a class="sprecher-karte" href="vortraege.html#sprecher">
+                        <img src="assets/img/fotos/dk_portrait_campe_web.jpg" alt="" width="800" height="800">
+                        <span class="schild">Sa, 13. März</span>
+                        <h3>All things letters</h3>
+                        <span class="sprecher-karte__name">Chris Campe</span>
+                    </a></li>
+                    <li class="einblenden" style="--verzoegerung: .2s"><a class="sprecher-karte" href="vortraege.html#sprecher">
+                        <img src="assets/img/fotos/dk_portrait_niemann_web.jpg" alt="" width="800" height="800">
+                        <span class="schild">Sa, 13. März</span>
+                        <h3>Abstract Sunday</h3>
+                        <span class="sprecher-karte__name">Christoph Niemann</span>
+                    </a></li>
+                    <li class="einblenden"><a class="sprecher-karte" href="vortraege.html#sprecher">
+                        <img src="assets/img/fotos/dk_portrait_sagmeister_web.jpg" alt="" width="800" height="800">
+                        <span class="schild schild--minze">So, 14. März</span>
+                        <h3>Heute ist besser</h3>
+                        <span class="sprecher-karte__name">Stefan Sagmeister</span>
+                    </a></li>
+                    <li class="einblenden" style="--verzoegerung: .1s"><a class="sprecher-karte" href="vortraege.html#sprecher">
+                        <img src="assets/img/fotos/dk_portrait_scher_web.jpg" alt="" width="800" height="800">
+                        <span class="schild schild--minze">So, 14. März</span>
+                        <h3>Type is image</h3>
+                        <span class="sprecher-karte__name">Paula Scher</span>
+                    </a></li>
+                    <li class="einblenden" style="--verzoegerung: .2s"><a class="sprecher-karte" href="vortraege.html#sprecher">
+                        <img src="assets/img/fotos/dk_portrait_kren_web.jpg" alt="" width="800" height="800">
+                        <span class="schild schild--minze">So, 14. März</span>
+                        <h3>Filmmeister</h3>
+                        <span class="sprecher-karte__name">Marvin Kren</span>
+                    </a></li>
+                </ul>
+
+                <p class="sprecher__mehr"><a href="vortraege.html" class="button button--butter">Mehr über die Speaker erfahren</a></p>
+            </div>
+        </section>
+        <!-- #endregion -->
+
+
+        <!-- #region SHOWTIME – kleine Bühne, Vorhang geht beim Reinscrollen langsam auf (wie auf showtime.html) -->
+        <section class="buehne" id="showtime">
+            <div class="buehne__vorhang buehne__vorhang--links" aria-hidden="true"></div>
+            <div class="buehne__vorhang buehne__vorhang--rechts" aria-hidden="true"></div>
+
+            <div class="buehne__inhalt innen">
+                <div class="buehne__text einblenden">
+                    <p class="label">Bühne frei</p>
+                    <h2 class="titel">It's Showtime!</h2>
+                    <!-- ▼ Text aus dem Designkonzept, wörtlich (auch "Dich Deinem" groß) -->
+                    <p>Du bist kreativ? Du suchst Partnerschaften? Ein neues Projekt? Hast einen ungewöhnlichen Gestaltungsansatz und frische Ideen? Dann her damit und ab auf die große Bühne! Präsentiere Dich Deinem Publikum.</p>
+                    <div class="knoepfe">
+                        <a href="showtime.html" class="button button--butter">Zur Showtime</a>
+                        <a href="anmelden.html" class="button">Jetzt mitmachen</a>
                     </div>
                 </div>
 
-                <div class="event-info">
-                    <img src="#" alt="ort">
-                    <div>
-                        <h3>Alte Kongresshalle München</h3>
-                        <p>Am Bavariapark 14, 80339 München</p>
-                    </div>
-                </div>
-
-                <div class="event-info">
-                    <img src="#" alt="ticket">
-                    <a class="buttonanmeldung" href="#Anmelden"></a>
-                </div>
+                <!-- ▼ Live-Player: derselbe Baustein wie auf showtime.html (style.css > LIVE-PLAYER) -->
+                <figure class="live einblenden" style="--verzoegerung: .2s">
+                    <img class="live__bild" src="assets/img/fotos/dk_foto_showtime_web.jpg" alt="Person mit Mikrofon vor Publikum" width="1600" height="1200">
+                    <span class="live__badge"><span class="live__punkt"></span>Live</span>
+                    <img class="live__play" src="assets/img/sticker/dk_sticker_play_web.svg" alt="">
+                    <figcaption class="live__leiste">
+                        <strong>Live auf YouTube</strong>
+                        <span>Sa 15 bis 17 Uhr · So 15 bis 16.30 Uhr</span>
+                    </figcaption>
+                </figure>
             </div>
         </section>
-
-
-        <section class="seitenhintergrund-butter-1" id="Event">
-
-            <div class="text-2">
-                <h4>WILLKOMMEN IN DER DESIGN KITCHEN</h4>
-                <h1>Hier werden <br> Ideen angerichtet!</h1>
-                <p>In inspirierenden Vorträgen und Praxis-Workshops teilen führende <br> Designerinnen und Designer ihre Erfahrungen und zeigen neue Perspektiven.</p>
-            </div>
-
-            <div class="kacheln">
-                <article class="Karte-1">
-                    <h5>WANN ?</h5>
-                    <h1>13. - 14.März</h1>
-                    <p>2027 Samstag und Sonntag</p>
-                </article>
-
-                <article class="Karte-2">
-                    <h5>WIE LANGE ?</h5>
-                    <h1>09 - 17 Uhr</h1>
-                    <p>Zwei Tage voller Kreativität</p>
-                </article>
-
-                <article class="Karte-3">
-                    <h5>WO ? </h5>
-                    <h1>Alte Kongresshalle</h1>
-                    <p>Am Bavariapark 14, München</p>
-                </article>
-            </div>
-        </section>
-
-
-        <section class="seitenhintergrund-gelb" id="inspiration">
-            <div class="text-3">
-                <h4>DAS ERWARTET DICH</h4>
-                <h1>Pick your inspiration!</h1>
-            </div> 
-            
-            <div class="Karte-4">
-                <article class="Karte-inspiration">
-                    <!-- Link zu Bildern gefixed -->
-                    <img src="./assets/img/startseite/gespraech.png" alt="Menschen reden">
-                    <h1>Vorträge</h1>
-                    <p>Neue Blickwinkel, spannende Geschichtenund kreative Impulse von sechs Designpersönlichkeit.</p>
-                    <a href="#Sprecher">Sprecher entdecken</a>
-                </article>
-
-                <article class="Karte-inspiration">
-                    <img src="./assets/img/startseite/gespraech.png" alt="Menschen reden">
-                    <h1>Vorträge</h1>
-                    <p>Neue Blickwinkel, spannende Geschichtenund kreative Impulse von sechs Designpersönlichkeit.</p>
-                    <a href="#Workshop">Kreativ werden</a>
-                </article>
-
-                <article class="Karte-inspiration">
-                    <img src="./assets/img/startseite/gespraech.png" alt="Menschen reden">
-                    <h1>Vorträge</h1>
-                    <p>Neue Blickwinkel, spannende Geschichtenund kreative Impulse von sechs Designpersönlichkeit.</p>
-                    <a href="#It's showtime">Mehr erfahren</a>
-                </article>
-            </div>
-
-        </section>
-
-
-        <section class="seitenhintergrund-butter-2" id="Programm">
-            <div class="text-4">
-                <h4>KREATIVE KÖPFE</h4>
-                <h1>Ein Tag voller Ideen</h1>
-                <p>Entdecke ein abwechslungsreiches Programm voller inspirierender Vorträge, kreativer Workshops und spannender Begegnungen.</p>
-            </div>
-
-            <button>13.03.2027</button>
-            <button>14.03.2027</button>
-
-            <ul class="Programm-liste">
-
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">9 Uhr</span>
-                    <span class="Programm-titel">Ankommen</span>
-                    <img src="#" alt="Kaffe">
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">9:30 Uhr</span>
-                    <span class="Programm-titel">Begrüßung durch das Designteam</span>
-                    <img src="#" alt="buble">
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">10 bis 12 Uhr</span>
-                    <span class="Programm-titel">Vorträge</span>
-                    <img src="#" alt="Mikrofon">
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">12 bis 13 Uhr</span>
-                    <span class="Programm-titel">Mittagessen</span>
-                    <img src="#" alt="Kochtopf">
-                </li>
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">13 bis 15 Uhr</span>
-                    <span class="Programm-titel">Workshops</span>
-                    <img src="#" alt="bleistift">
-                </li>     
-                <li class="programm-punkt">
-                    <span class="programm-uhrzeit">15 bis 17 Uhr</span>
-                    <span class="Programm-titel">Bühnefrei</span>                    
-                    <img src="#" alt="lautsprecher">
-                </li>                                                           
-            </ul>
-        </section>
-
-
-        <section class="seitenhintergrund-blau-2" id="speaker">
-
-            <div class="text-5">
-                <h4>KREATIVE KÖPFE</h4>
-                <h1>Die Menschen hinter den Ideen</h1>
-                <p>Lerne die sechs Vortragenden des Festivals kennen und entdecke ihre unterschiedlichen Perspektiven auf Gestaltung</p>
-            </div>
-
-            <div class="karte-3">
-                <!-- fixed the link to the image and fixed the img size-->
-                <div class="Karte-Vorträge">
-                    <img src="./assets/img/fotos/dk_portrait_rohde_web.jpg" alt="Frau" width="25%" height="25%">
-                    <h3 class="Vorträge-namen">Charlotte Rohde</h3>
-                    <p>Serifbabe</p>
-                </div>
-
-                 <div class="Karte-Vorträge">
-                    <img src="#" alt="Frau">
-                    <h3 class="Vorträge-namen">Charlotte Rohde</h3>
-                    <p>Serifbabe</p>
-                </div>
-
-                <div class="Karte-Vorträge">
-                    <img src="#" alt="Frau">
-                    <h3 class="Vorträge-namen">Charlotte Rohde</h3>
-                    <p>Serifbabe</p>
-                </div>
-
-                <div class="Karte-Vorträge">
-                    <img src="#" alt="Frau">
-                    <h3 class="Vorträge-namen">Charlotte Rohde</h3>
-                    <p>Serifbabe</p>
-                </div>
-
-                <div class="Karte-Vorträge">
-                    <img src="#" alt="Frau">
-                    <h3 class="Vorträge-namen">Charlotte Rohde</h3>
-                    <p>Serifbabe</p>
-                </div>
-
-                <div class="Karte-Vorträge">
-                    <img src="#" alt="Frau">
-                    <h3 class="Vorträge-namen">Charlotte Rohde</h3>
-                    <p>Serifbabe</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <section class="seitenhintergrund-türkis" id="showtime-bereich">
-            <div class="text-6">
-                <h4>DEINE IDEEN IST GEFRAGT</h4>
-                <h1>It's showtime</h1>
-                <p>Du bist kreativ? Du suchst Partnerschaften? Ein neues Projekt? Hast einen ungewöhnlichen Gestaltungsansatz und frische Ideen? Dann her damit und ab auf die große Bühne! Präsentiere Dich Deinem Publikum.</p>
-                <a href="#anmelden" class="button">Entdecke das Programm</a>
-            </div>
-            <!--Bilderlinks gefixt-->
-            <div class="Bilder-2">
-                <img src="./assets/img/startseite/schreiben-auf-papier.png" alt="schreiben auf einem Blatt papier">
-                
-                <img src="./assets/img/startseite/schreiben-auf-ipad.png" alt="schreiben auf einem tablet">
-                <img src="./assets/img/sticker/dk_sticker_tablet_web.svg" alt="tablet"height="15%"width="15%">
-                <img src="./assets/img/sticker/dk_sticker_funkeln_web.svg" alt="ein stern"height="15%"width="15%">
-                <img src="./assets/img/sticker/dk_sticker_funkeln_web.svg" alt="zwei sterne"height="15%"width="15%">
-                <img src="./assets/img/sticker/dk_sticker_palette_web.svg" alt="farbpalette"height="15%"width="15%">
-                <img src="./assets/img/sticker/dk_sticker_sprechblase_web.svg" alt="sprechblase"height="15%"width="15%">
-            </div>
-        </section>
-
+        <!-- #endregion -->
 
     </main>
 
-    <!-- #region FOOTER – kommt aus assets/js/layout.js (dort EINMAL für alle Seiten ändern!) -->
     <dk-footer></dk-footer>
-    <!-- #endregion -->
-    
 
+    <script src="assets/js/main.js"></script>   <!-- ⬅ Einblenden beim Scrollen -->
 </body>
 </html>
