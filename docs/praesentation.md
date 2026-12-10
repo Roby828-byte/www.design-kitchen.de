@@ -353,4 +353,12 @@ Die Leiste unter dem Live-Bild war braun auf braun und schwer zu lesen. Jetzt is
 
 ---
 
+## 28. Versionsnummer gegen alte CSS im Browser-Cache
+
+**Problem:** Nach einem Push sah die Seite mehrmals kaputt aus, obwohl online alles stimmte: Safari ohne CSS, Menü unsichtbar, Sticker im Header. GitHub Pages erlaubt Browsern, CSS und JS 10 Minuten lang zu behalten (`cache-control: max-age=600`). Ein normales Neuladen holt nur die HTML-Seite neu, die CSS kommt weiter aus dem Speicher. Neue HTML + alte CSS passen nicht zusammen.
+
+**Lösung:** Hinter jede CSS- und JS-Datei kommt eine Versionsnummer, z. B. `style.css?v=20261210b`. Für den Browser ist das eine neue Adresse, also lädt er die Datei frisch. Nach jeder Änderung an CSS oder JS zählen wir die Nummer in allen HTML-Dateien hoch. Der Server ignoriert den Teil nach dem `?`, die Datei selbst bleibt gleich.
+
+---
+
 *(Hier weitere Punkte ergänzen, sobald wir etwas Spannendes lösen.)*

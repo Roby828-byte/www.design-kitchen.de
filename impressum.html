@@ -16,9 +16,11 @@
     <meta name="description" content="Impressum der design kitchen.">                       <!-- ⬅ Text bei Google -->
 
     <!-- ▼ CSS: erst das gemeinsame, dann das für diese Seite -->
-    <link rel="stylesheet" href="assets/css/style.css">   <!-- ⬅ gemeinsam für alle Seiten -->
+    <!-- ▼ ?v=… ist eine Versionsnummer. Nach jeder Änderung an CSS oder JS hochzählen (in allen HTML-Dateien),
+         dann holen Browser sofort die neue Datei. Ohne sie behalten sie die alte bis zu 10 Minuten -->
+    <link rel="stylesheet" href="assets/css/style.css?v=20261210b">   <!-- ⬅ gemeinsam für alle Seiten -->
     <!-- ▼ Header und Footer für alle Seiten (baut <dk-header> und <dk-footer>) -->
-    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/layout.js?v=20261210b"></script>
 </head>
 <!-- #endregion -->
 
@@ -75,6 +77,6 @@
     <dk-footer></dk-footer>
     <!-- #endregion -->
 
-    <script src="assets/js/main.js"></script>   <!-- ⬅ JavaScript immer ganz unten laden -->
+    <script src="assets/js/main.js?v=20261210b"></script>   <!-- ⬅ JavaScript immer ganz unten laden -->
 </body>
 </html>
