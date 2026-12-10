@@ -323,6 +323,8 @@ Vorher klappte am Handy nur eine schlichte Liste in der hellen Header-Pille auf.
 - Der Knopf heißt dann „Schließen ✕“. Esc oder ein Klick auf einen Link schließen das Menü auch.
 - Die Seite dahinter scrollt nicht mit (`html.menue-offen { overflow: hidden }`).
 - Technik: Es ist dieselbe `<nav>` wie am Desktop. Am Handy ist sie `position: fixed` über den ganzen Bildschirm, mit `z-index: -1` liegt sie hinter der Pille, so bleiben Logo und Knopf sichtbar. Ab 900 px ist sie wieder die normale Leiste.
+- Stolperfalle: Am Desktop waren die Links plötzlich unsichtbar. In einer Flex-Box wirkt `z-index` auch ohne `position`, die Links lagen hinter der Pille. Lösung: am Desktop `z-index: auto`.
+- Logo optisch mittig: Das „g“ im Logo hat eine Unterlänge, dadurch standen die Buchstaben zu hoch in der Pille. `translate: 0 10%` rückt das Bild um 10 % seiner Höhe nach unten, jetzt ist oben und unten gleich viel Luft (gemessen: 19,6 / 19,5 px).
 
 ---
 

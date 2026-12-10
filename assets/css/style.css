@@ -423,8 +423,11 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
   box-shadow: var(--schatten-s);
 }
 
-/* ▼ Logo-Bild (assets/img/logo/logo-zeile.png) */
-.site-header__logo img { height: 26px; width: auto; }
+/* ▼ Logo-Bild (assets/img/logo/logo-zeile.png)
+     Das Bild sitzt rechnerisch mittig, aber das "g" hat eine Unterlänge: Die Buchstaben selbst
+     stehen dadurch zu hoch (oben weniger Luft als unten). translate 10 % = 10 % der Bildhöhe nach unten,
+     so stehen Oberkante und Grundlinie mittig in der Pille (Handy ca. 2,6 px, Desktop ca. 3,4 px) */
+.site-header__logo img { height: 26px; width: auto; translate: 0 10%; }
 
 /* ▼ "Menü"-Knopf (nur Handy und Tablet hochkant) */
 .site-header__menueknopf {
@@ -610,6 +613,7 @@ html.menue-offen { overflow: hidden; }   /* ⬅ Seite dahinter scrollt nicht mit
   .site-header__nav {
     display: flex;
     position: static;
+    z-index: auto;                           /* ⬅ wichtig: In der Flex-Pille wirkt z-index: -1 auch ohne position, die Links lägen sonst HINTER der Pille */
     flex-direction: row;
     align-items: center;
     gap: 4px;
