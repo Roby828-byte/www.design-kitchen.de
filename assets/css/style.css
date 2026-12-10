@@ -284,7 +284,7 @@ a:hover .mit-pfeil::after, a.mit-pfeil:hover::after { translate: 4px 0; }   /* �
   width: 72px;
   pointer-events: none;                    /* ⬅ Deko, kann nicht angeklickt werden */
 }
-.sticker--links  { left: 4%;  top: 96px;  transform: rotate(-12deg); }
+.sticker--links  { left: 4%;  top: 108px; transform: rotate(-12deg); }   /* ⬅ top: mind. 20 px Luft unter dem Header (Header ist 84 px hoch) */
 .sticker--rechts { right: 5%; bottom: 10px; transform: rotate(10deg); }
 
 /* ▼ Langsames Schweben (für Sticker im Hero). Dauer absichtlich lang = ruhig */
@@ -437,29 +437,46 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
   cursor: pointer;
 }
 
-/* ▼ Menü-Links: erst versteckt, nach Klick auf "Menü" untereinander */
+/* ▼ HANDY-MENÜ: ganzer Bildschirm in Blaubeere. Erst versteckt, nach Klick auf "Menü" sichtbar.
+     position: fixed + inset: 0 = über den ganzen Bildschirm.
+     z-index: -1 = liegt HINTER der hellen Pille (Logo + Schließen-Knopf bleiben oben sichtbar) */
 .site-header__nav {
   display: none;
-  width: 100%;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   flex-direction: column;
-  gap: 4px;
-  padding: 4px 0 8px;
+  padding: 112px max(28px, (100% - 560px) / 2) 32px;   /* ⬅ oben Platz für die Pille. Seitlich: am iPad bleibt der Inhalt max. 560 px breit und mittig */
+  background: var(--blaubeere);
+  overflow-y: auto;                      /* ⬅ kleines Handy quer: Menü selbst scrollbar */
 }
-.site-header__menueknopf[aria-expanded="true"] ~ .site-header__nav { display: flex; }   /* ⬅ ~ = das Menü NACH dem Knopf */
+.site-header__menueknopf[aria-expanded="true"] ~ .site-header__nav {   /* ⬅ ~ = das Menü NACH dem Knopf */
+  display: flex;
+  animation: menue-auf .4s var(--weich);
+}
+@keyframes menue-auf { from { opacity: 0; translate: 0 -16px; } }
+html.menue-offen { overflow: hidden; }   /* ⬅ Seite dahinter scrollt nicht mit (Klasse setzt layout.js) */
 
+/* ▼ Große Links in This Blog mit Kontur, je ein Sticker davor, gestrichelte Linie dazwischen (Abriss wie beim Ticket) */
 .site-header__nav a:not(.button) {
-  padding: 8px 14px;
-  border-radius: 999px;        /* ⬅ ganz rund */
-  color: var(--text);
-  font: 800 17px/22px Nunito, sans-serif;
-  text-decoration: none;
-  transition: background .25s;
-}
-.site-header__nav a:not(.button):hover { background: var(--butter); }            /* ⬅ Maus drüber */
-.site-header__nav a[aria-current="page"]:not(.button) {                         /* ⬅ aktuelle Seite */
-  background: var(--kakao);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 4px;
+  border-bottom: 3px dashed rgba(255, 244, 223, .35);
   color: var(--sahne);
+  font: 400 42px/1.1 "This Blog", cursive;
+  -webkit-text-stroke: .1em var(--kakao);
+  paint-order: stroke fill;
+  text-shadow: 0 .07em 0 var(--kakao);
+  text-decoration: none;
 }
+.site-header__nav a[aria-current="page"]:not(.button) { color: var(--butter); }   /* ⬅ aktuelle Seite in Gelb */
+.site-header__icon { width: 52px; flex: none; transition: rotate .5s var(--weich); }
+.site-header__nav a:hover .site-header__icon { rotate: -10deg; }
+.site-header__nav .button { margin-top: 28px; min-height: 56px; font-size: 20px; }   /* ⬅ Anmelden groß */
+.site-header__info { margin: 24px 0 0; color: var(--sahne); font: 700 16px/24px Nunito, sans-serif; text-align: center; }
+.site-header__menueknopf[aria-expanded="true"] { background: var(--sahne); }   /* ⬅ "Schließen ✕" hell */
 /* #endregion */
 
 
@@ -468,7 +485,7 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
   --bogen-farbe: var(--blaubeere);           /* ⬅ .bogen: blaue Fläche mit Bögen oben, wie die Abschnitte */
   /* ⬅ kein margin-top: Die Bögen ragen 22 px in den Abschnitt davor. Zwischen den Bögen
        sieht man dessen Farbe (auch die dunkle Bühne). Vorher blitzte hier ein heller Streifen durch */
-  padding-top: 40px;
+  padding-top: 32px;
   color: var(--sahne);
   font-family: Nunito, sans-serif;
 }
@@ -478,8 +495,8 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 12px;
-  padding: 32px 20px;
+  gap: 8px;
+  padding: 24px 18px;
   border: var(--kontur-normal) solid var(--kontur);
   border-radius: var(--radius-gross);
   background: var(--butter);
@@ -492,22 +509,31 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
   margin: 0;
   font-size: clamp(36px, 6vw, 52px);
 }
-.site-footer__aufruf p { margin: 0 0 8px; font: 700 18px/26px Nunito, sans-serif; }
+.site-footer__aufruf p { margin: 0 0 8px; font: 700 16px/22px Nunito, sans-serif; }
 .site-footer__sticker { top: -36px; right: 12px; width: 72px; rotate: 10deg; }
 
-/* ▼ Die Spalten (am Handy untereinander, unten am Desktop nebeneinander) */
+/* ▼ Die Spalten. Handy und Tablet: 2 × 2 (Logo | Folge uns, darunter Seiten | Event).
+     grid-template-areas = Raster mit Namen. Jede Spalte sagt mit grid-area, in welches Feld sie gehört */
 .site-footer__inhalt {
   display: grid;
-  gap: 28px;
-  padding: 48px 0;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "marke  social"
+    "seiten event";
+  gap: 28px 16px;
+  padding: 32px 0 28px;
 }
-.site-footer__logo img { width: 200px; height: auto; transition: rotate .7s var(--weich); }
+.site-footer__marke  { grid-area: marke; }
+.site-footer__seiten { grid-area: seiten; }
+.site-footer__event  { grid-area: event; }
+.site-footer__social { grid-area: social; }
+.site-footer__logo img { width: 140px; height: auto; transition: rotate .7s var(--weich); }
 .site-footer__logo:hover img { rotate: -3deg; }
-.site-footer__marke p { max-width: 320px; font: 600 16px/24px Nunito, sans-serif; }
+.site-footer__marke p { max-width: 320px; margin: 8px 0 0; font: 600 14px/20px Nunito, sans-serif; }
 
 /* ▼ Spalten-Überschriften im Label-Stil (Versalien, Laufweite) */
 .site-footer__spalte h2 {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font: 900 14px/18px Nunito, sans-serif;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -516,9 +542,9 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
 .site-footer__spalte a,
 .site-footer__spalte p {
   display: block;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: var(--sahne);
-  font: 600 16px/22px Nunito, sans-serif;
+  font: 600 15px/21px Nunito, sans-serif;
   text-decoration: none;
 }
 .site-footer__spalte a { width: fit-content; transition: color .3s, translate .5s var(--weich); }
@@ -538,6 +564,7 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
 }
 .site-footer__unten p { margin: 0; }
 .site-footer__unten nav { display: flex; gap: 16px; }
+.site-footer__recht { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }   /* ⬅ Impressum · Datenschutz · © */
 .site-footer__unten a { color: var(--sahne); }
 
 .farbpunkte { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; }
@@ -555,12 +582,12 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
   :root { --rand: 32px; }
   .seitenkopf { padding: 140px var(--rand) 100px; border-radius: 0 0 50% 50% / 0 0 56px 56px; }
   .sticker { width: 96px; }
+  .sticker--links { top: 112px; }
   .knoepfe .button { flex: 0 1 auto; }   /* ⬅ ab Tablet wieder normal breit */
 
   .zeile { grid-template-columns: 150px 1fr auto; padding: 12px 16px; }   /* ⬅ Uhrzeit, Text, Sticker nebeneinander */
   .zeile__was { grid-column: 2; }
   .zeile__icon { grid-column: 3; grid-row: 1; }
-  .site-footer__inhalt { grid-template-columns: 1fr 1fr; }
 }
 /* #endregion */
 
@@ -579,10 +606,35 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
   .site-header__leiste { flex-wrap: nowrap; padding: 10px 12px 10px 24px; }
   .site-header__logo img { height: 34px; }
   .site-header__menueknopf { display: none; }
-  .site-header__nav { display: flex; width: auto; flex-direction: row; align-items: center; gap: 4px; padding: 0; }
+  /* ▼ Desktop: Menü ist eine normale Leiste rechts in der Pille (kein Vollbild, keine Sticker) */
+  .site-header__nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+  .site-header__nav a:not(.button) {
+    display: block;
+    padding: 8px 14px;
+    border-bottom: 0;
+    border-radius: 999px;                    /* ⬅ ganz rund */
+    color: var(--text);
+    font: 800 17px/22px Nunito, sans-serif;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+    transition: background .25s;
+  }
+  .site-header__nav a:not(.button):hover { background: var(--butter); }            /* ⬅ Maus drüber */
+  .site-header__nav a[aria-current="page"]:not(.button) { background: var(--kakao); color: var(--sahne); }   /* ⬅ aktuelle Seite */
+  .site-header__nav .button { margin-top: 0; min-height: 44px; font-size: 17px; }
+  .site-header__icon, .site-header__info { display: none; }
 
   .sticker { width: 120px; }
-  .sticker--links  { top: 120px; }
+  .sticker--links  { top: 132px; }       /* ⬅ ab 900 px ist der Header 96 px hoch */
   .sticker--rechts { bottom: 24px; }
 
   .site-footer { padding-top: 56px; }
@@ -604,8 +656,15 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
     border-right: 3px dashed var(--kontur);
   }
   .site-footer__sticker { top: -44px; right: -20px; width: 96px; }
-  .site-footer__inhalt { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding: 64px 0 56px; }   /* ⬅ erste Spalte doppelt so breit */
-  .site-footer__logo img { width: 240px; }
+  .site-footer__inhalt {
+    grid-template-columns: 2fr 1fr 1fr 1fr;   /* ⬅ erste Spalte doppelt so breit */
+    grid-template-areas: "marke seiten event social";
+    gap: 40px;
+    padding: 56px 0 48px;
+  }
+  .site-footer__logo img { width: 220px; }
+  .site-footer__marke p { font-size: 16px; line-height: 24px; }
+  .site-footer__spalte a, .site-footer__spalte p { font-size: 16px; line-height: 22px; }
 }
 /* #endregion */
 
@@ -624,7 +683,7 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
   position: relative;
   margin: 0;
   overflow: hidden;
-  border: var(--kontur-kraeftig) solid var(--kontur);
+  border: var(--kontur-kraeftig) solid var(--sahne);   /* ⬅ heller Rahmen: hebt sich von der braunen Bühne ab */
   border-radius: var(--radius-gross);
   background: var(--kakao);
   box-shadow: 0 8px 0 #2d2019;                   /* ⬅ auf dunklem Grund ein noch dunklerer Schatten */
@@ -685,10 +744,13 @@ dk-header.ist-weg .site-header { translate: 0 calc(-100% - 24px); }
   justify-content: space-between;
   gap: 2px 16px;
   padding: 14px 18px 12px;
-  color: var(--sahne);
-  font: 600 15px/20px Nunito, sans-serif;
+  border-top: var(--kontur-normal) solid var(--kakao);
+  background: var(--butter);                     /* ⬅ gelbe Leiste wie eine TV-Einblendung */
+  color: var(--kakao);
+  font: 700 15px/20px Nunito, sans-serif;
   text-align: left;
 }
+.live__leiste strong { font-weight: 900; }
 .live__leiste::before {
   content: "";
   position: absolute;

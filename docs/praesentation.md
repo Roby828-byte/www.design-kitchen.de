@@ -301,4 +301,54 @@ Der Footer hatte `margin-top: 22px` für seine Bögen. In diesem Abstand sah man
 
 ---
 
+## 22. Firefox: Bild mit `aspect-ratio` im Subgrid
+
+**Problem:** In Firefox waren die Workshop-Karten über 1100 px hoch statt knapp 500 px, in Chrome und Safari passte alles. Ursache: Das Foto hat `aspect-ratio: 4 / 3` und sitzt in einer Subgrid-Zeile. Firefox rechnet die Zeilenhöhe dabei falsch und bläht alle Zeilen auf. Wir haben sieben Varianten ausprobiert, nur eine feste Höhe hat geholfen.
+
+**Lösung:** Wir rechnen die Bildhöhe selbst aus. Das Raster der Karten ist ein „Container“ (`container-type: inline-size`). Dann heißt `100cqi` „100 % der Containerbreite“. Daraus ergibt sich die Breite einer Karte und mal 0,75 die Höhe (4 : 3). Das Ergebnis sieht in allen Browsern gleich aus.
+
+---
+
+## 23. Sticker unter dem Header
+
+Die Sticker oben auf den Seiten ragten in den schwebenden Header. Sie sitzen jetzt etwas tiefer, und die Startseite hat oben mehr Platz. Gemessen bei allen Größen: mindestens 17 px Luft zwischen Header und Sticker.
+
+---
+
+## 24. Handy-Menü als blaues Vollbild
+
+Vorher klappte am Handy nur eine schlichte Liste in der hellen Header-Pille auf. Jetzt füllt das Menü den ganzen Bildschirm in Blaubeere:
+- große Links in This Blog mit Kontur, je ein Sticker davor, gestrichelte Linien dazwischen (wie der Abriss beim Ticket)
+- die aktuelle Seite in Gelb, darunter ein großer Anmelden-Button und Datum und Ort
+- Der Knopf heißt dann „Schließen ✕“. Esc oder ein Klick auf einen Link schließen das Menü auch.
+- Die Seite dahinter scrollt nicht mit (`html.menue-offen { overflow: hidden }`).
+- Technik: Es ist dieselbe `<nav>` wie am Desktop. Am Handy ist sie `position: fixed` über den ganzen Bildschirm, mit `z-index: -1` liegt sie hinter der Pille, so bleiben Logo und Knopf sichtbar. Ab 900 px ist sie wieder die normale Leiste.
+
+---
+
+## 25. Footer kompakter, mit Copyright
+
+Am Handy standen vorher vier Blöcke untereinander, das war sehr lang. Jetzt ein 2 × 2-Raster mit `grid-template-areas` (Raster mit Namen):
+- oben: Logo | Folge uns, darunter: Seiten | Event
+- Am Desktop gilt eine Zeile mit vier Feldern: `"marke seiten event social"`. Nur diese Zeile ändert sich, der HTML-Code bleibt gleich.
+- Unten neu: „© 2026 design kitchen“ neben Impressum und Datenschutz.
+- Der Instagram-Name darf mit `<wbr>` nach dem Unterstrich umbrechen, sonst passt er am kleinen Handy nicht.
+
+---
+
+## 26. Programm am Handy einklappbar
+
+Wie auf der Startseite: Jeder Tag hat einen runden +/×-Knopf, ein Klick auf den blauen Kopf klappt ihn auf oder zu. Am Anfang ist der Samstag offen und der Sonntag zu. Die Knöpfe „Tag 1“ / „Tag 2“ klappen ihren Tag auf, bevor die Seite hinspringt.
+- Ab 1100 px stehen beide Tage immer offen nebeneinander, der Knopf ist ausgeblendet.
+- Ohne JavaScript ist alles offen (der Knopf erscheint nur mit der Klasse `.js`).
+- Für Screenreader: `aria-expanded` am Knopf sagt, ob der Tag offen ist.
+
+---
+
+## 27. Live-Player hebt sich von der Bühne ab
+
+Die Leiste unter dem Live-Bild war braun auf braun und schwer zu lesen. Jetzt ist sie Butter-Gelb mit dunkler Schrift (wie eine Einblendung im Fernsehen), und der Player hat einen hellen Rahmen in Sahne.
+
+---
+
 *(Hier weitere Punkte ergänzen, sobald wir etwas Spannendes lösen.)*

@@ -30,6 +30,35 @@ document.querySelectorAll(".ablauf").forEach((liste) => {
 // #endregion
 
 
+// #region PROGRAMM-TAGE EINKLAPPEN – nur programm.html, nur Handy und Tablet
+// ▼ Wie auf der Startseite: Samstag offen, Sonntag zu. Klick auf den blauen Kopf klappt auf und zu.
+//   Am Desktop (ab 1100 px) blendet das CSS den Knopf aus und zeigt beide Tage immer.
+document.querySelectorAll(".programm-tag__knopf").forEach((knopf) => {
+  const tag = knopf.closest(".programm-tag");
+  const setzen = (offen) => {
+    knopf.setAttribute("aria-expanded", String(offen));
+    tag.classList.toggle("ist-zu", !offen);
+  };
+  // ▼ Start: nur der Sonntag ist zu. Ausnahme: Adresse endet auf #tag2 (Link "Tag 2"), dann ist er offen
+  if (tag.id === "tag2" && location.hash !== "#tag2") setzen(false);
+
+  // ▼ Klick irgendwo auf den blauen Kopf (nicht nur auf den kleinen Knopf)
+  tag.querySelector(".programm-tag-header").addEventListener("click", () => {
+    setzen(knopf.getAttribute("aria-expanded") !== "true");
+  });
+});
+
+// ▼ Die Knöpfe "Tag 1" / "Tag 2" oben klappen ihren Tag auf, bevor die Seite hinspringt
+document.querySelectorAll('.programm-tabs a[href^="#tag"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    const tag = document.querySelector(link.getAttribute("href"));
+    const knopf = tag && tag.querySelector(".programm-tag__knopf");
+    if (knopf) { knopf.setAttribute("aria-expanded", "true"); tag.classList.remove("ist-zu"); }
+  });
+});
+// #endregion
+
+
 // #region ANMELDEN – nach dem Absenden ein Pop-up zeigen, danach "Danke" (nur auf anmelden.html)
 // ▼ Das Formular verschickt nichts (kein Server). Ohne das hier würde die Seite nur neu laden.
 //   "submit" kommt erst, wenn alle Pflichtfelder (required) ausgefüllt sind – das prüft der Browser selbst.

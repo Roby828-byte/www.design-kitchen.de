@@ -11,7 +11,7 @@
 /* #region HERO – blau, Logo, Claim, drei Fotos */
 .hero {
   position: relative;
-  padding: 132px 0 88px;                          /* ⬅ oben Platz für Header und Sticker, unten für das Ticket */
+  padding: 152px 0 88px;                          /* ⬅ oben Platz für Header UND Sticker (Sticker mind. 20 px unter dem Header), unten für das Ticket */
   background: var(--blaubeere);
   color: var(--sahne);
   border-bottom: var(--kontur-kraeftig) solid var(--kontur);
@@ -355,7 +355,7 @@
 
 /* #region AB 600 PX – Tablet hochkant */
 @media (min-width: 600px) {
-  .hero { padding: 168px 0 104px; border-radius: 0 0 50% 50% / 0 0 56px 56px; }
+  .hero { padding: 188px 0 104px; border-radius: 0 0 50% 50% / 0 0 56px 56px; }
   .hero__sticker { width: 80px; }
   .hero__sticker--muetze  { top: -64px; left: 8%; }
   .hero__sticker--palette { top: -58px; right: 8%; }
@@ -378,15 +378,15 @@
 
 /* #region AB 900 PX – Tablet quer und Desktop */
 @media (min-width: 900px) {
-  .hero { padding: clamp(150px, 18vh, 196px) 0 128px; border-radius: 0 0 50% 50% / 0 0 80px 80px; }   /* ⬅ Abstand oben passt sich der Bildschirmhöhe an: MacBook weniger, großer Monitor mehr */
+  .hero { padding: 200px 0 128px; border-radius: 0 0 50% 50% / 0 0 80px 80px; }   /* ⬅ fester Abstand oben: Sticker bleiben auf jedem Bildschirm unter dem Header */
   .hero__inhalt { grid-template-columns: 1fr 1.05fr; align-items: center; gap: 56px; }
   .hero__text { text-align: left; }
   .hero__logo { margin: 0; max-width: 460px; }
   .hero__claim { font-size: 30px; line-height: 36px; }
   .hero__unterzeile { margin-left: 0; }
   .hero .knoepfe { justify-content: flex-start; }
-  .hero__sticker--muetze  { top: -78px; left: -10px; }      /* ⬅ links über dem Logo */
-  .hero__sticker--palette { top: -72px; right: auto; left: 60%; }   /* ⬅ rechts über dem Logo */
+  .hero__sticker--muetze  { top: -66px; left: -10px; }      /* ⬅ links über dem Logo (ragt nur in den leeren Rand über der Schrift) */
+  .hero__sticker--palette { top: -60px; right: auto; left: 60%; }   /* ⬅ rechts über dem Logo */
 
   .eckdaten { grid-template-columns: 1fr 1fr auto; margin-top: -56px; }
   .eckdaten__teil { padding: 18px 24px; }

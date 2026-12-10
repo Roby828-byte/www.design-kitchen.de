@@ -44,6 +44,7 @@
 .programm-tag { margin-bottom: 56px; scroll-margin-top: 24px; }
 
 .programm-tag-header {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -64,6 +65,39 @@
     text-transform: uppercase;
 }
 .programm-tag-header h2 { margin: 4px 0 0; }
+/* #endregion */
+
+
+/* #region EINKLAPPEN – nur Handy und Tablet (main.js setzt die Klasse "ist-zu")
+   Ohne JavaScript bleibt der Knopf versteckt und alles offen. */
+.programm-tag__knopf { display: none; }
+.js .programm-tag__knopf {
+    display: grid;
+    place-items: center;
+    position: absolute;                    /* ⬅ immer oben rechts im blauen Kopf, egal wie die Zeilen umbrechen */
+    top: 20px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: var(--kontur-fein) solid var(--kontur);
+    border-radius: 50%;
+    background: var(--butter);
+    color: var(--kakao);
+    box-shadow: var(--schatten-xs);
+    cursor: pointer;
+}
+.js .programm-tag__knopf::before {          /* ⬅ "+" wie auf der Startseite. Offen dreht er sich zum × */
+    content: "+";
+    font: 900 26px/1 Nunito, sans-serif;
+    transition: rotate .25s var(--weich);
+}
+.js .programm-tag__knopf[aria-expanded="true"]::before { rotate: 45deg; }
+.js .programm-tag-header { padding-right: 72px; cursor: pointer; }   /* ⬅ rechts Platz für den Knopf. Der ganze blaue Kopf ist klickbar (main.js) */
+
+.programm-tag.ist-zu { margin-bottom: 20px; }
+.programm-tag.ist-zu .programm-tag-header { margin-bottom: 0; }
+.programm-tag.ist-zu .ablauf { display: none; }
 /* #endregion */
 
 
@@ -96,6 +130,11 @@
         margin-bottom: 0;
     }
     .programm-tag-header { margin-bottom: 10px; }  /* ⬅ + 10 px Zeilenabstand = 20 px wie vorher */
+    .js .programm-tag__knopf { display: none; }                 /* ⬅ Desktop: kein Auf/Zu */
+    .js .programm-tag-header { padding-right: 32px; cursor: auto; }
+    .programm-tag.ist-zu .ablauf { display: grid; }             /* ⬅ Desktop: immer offen */
+    .programm-tag.ist-zu { margin-bottom: 0; }                  /* ⬅ sonst wäre der Sonntag 20 px kürzer */
+    .programm-tag.ist-zu .programm-tag-header { margin-bottom: 10px; }
     .programm-tag .ablauf {
         grid-row: span 7;                          /* ⬅ die Liste geht über die 7 Programm-Zeilen */
         grid-template-rows: subgrid;               /* ⬅ zweite Ebene: jede Zeile der Liste = eine Zeile vom großen Raster */

@@ -16,12 +16,13 @@
 
 // #region MENÜ – welche Seiten oben in der Navigation stehen
 // ▼ Neue Seite ins Menü? Einfach hier eine Zeile ergänzen.
-//   datei = Name der HTML-Datei, text = was im Menü steht
+//   datei = Name der HTML-Datei, text = was im Menü steht,
+//   sticker = Bild vor dem Link im Handy-Menü (assets/img/sticker/dk_sticker_NAME_web.svg)
 const MENUE = [
-  { datei: "vortraege.html", text: "Vorträge" },
-  { datei: "workshops.html", text: "Workshops" },
-  { datei: "programm.html",  text: "Programm" },
-  { datei: "showtime.html",  text: "Showtime" },
+  { datei: "vortraege.html", text: "Vorträge",  sticker: "mikrofon" },
+  { datei: "workshops.html", text: "Workshops", sticker: "stift" },
+  { datei: "programm.html",  text: "Programm",  sticker: "kalender" },
+  { datei: "showtime.html",  text: "Showtime",  sticker: "scheinwerfer" },
 ];
 // #endregion
 
@@ -49,7 +50,8 @@ class DkHeader extends HTMLElement {
     //   (für Screenreader + im CSS hervorgehoben).
     const links = MENUE.map((punkt) => {
       const aktiv = punkt.datei === AKTUELLE_SEITE ? ' aria-current="page"' : "";
-      return `<a href="${punkt.datei}"${aktiv}>${punkt.text}</a>`;
+      // ▼ Der Sticker ist nur im Handy-Menü zu sehen (am Desktop blendet das CSS ihn aus)
+      return `<a href="${punkt.datei}"${aktiv}><img class="site-header__icon" src="assets/img/sticker/dk_sticker_${punkt.sticker}_web.svg" alt="">${punkt.text}</a>`;
     }).join("");
 
     // ▼ innerHTML = "setze diesen HTML-Code in den Tag hinein"
@@ -63,26 +65,31 @@ class DkHeader extends HTMLElement {
             <img src="assets/img/logo/logo-zeile.png" alt="design kitchen – zur Startseite">
           </a>
 
-          <button class="site-header__menueknopf" aria-expanded="false" aria-controls="hauptmenue">
-            Menü
-          </button>
+          <button class="site-header__menueknopf" aria-expanded="false" aria-controls="hauptmenue">Menü</button>
 
+          <!-- ▼ Am Handy: blaues Vollbild-Menü (öffnet sich über den Knopf). Am Desktop: Leiste rechts -->
           <nav class="site-header__nav" id="hauptmenue" aria-label="Hauptmenü">
             ${links}
             <a href="anmelden.html" class="button button--klein"${AKTUELLE_SEITE === "anmelden.html" ? ' aria-current="page"' : ""}>Anmelden</a>
+            <p class="site-header__info">13. bis 14. März 2027<br>Alte Kongresshalle München</p>   <!-- ⬅ nur im Handy-Menü -->
           </nav>
 
         </div>
       </header>
     `;
 
-    // ▼ HANDY-MENÜ: Klick auf "Menü" klappt die Navigation auf und zu.
+    // ▼ HANDY-MENÜ: Klick auf "Menü" öffnet das blaue Vollbild-Menü, "Schließen" macht es wieder zu.
     //   aria-expanded sagt (auch dem CSS), ob das Menü gerade offen ist.
     const knopf = this.querySelector(".site-header__menueknopf");
-    knopf.addEventListener("click", () => {
-      const offen = knopf.getAttribute("aria-expanded") === "true";
-      knopf.setAttribute("aria-expanded", String(!offen));
-    });
+    const menueSetzen = (offen) => {
+      knopf.setAttribute("aria-expanded", String(offen));
+      knopf.textContent = offen ? "Schließen ✕" : "Menü";
+      document.documentElement.classList.toggle("menue-offen", offen);   // ⬅ Seite dahinter scrollt nicht mit
+    };
+    knopf.addEventListener("click", () => menueSetzen(knopf.getAttribute("aria-expanded") !== "true"));
+    // ▼ Esc-Taste oder Klick auf einen Link (z. B. #programm auf derselben Seite) schließt das Menü
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") menueSetzen(false); });
+    this.querySelectorAll(".site-header__nav a").forEach((a) => a.addEventListener("click", () => menueSetzen(false)));
 
     // ▼ RUNTER SCROLLEN = Header weg, HOCH SCROLLEN = Header wieder da.
     //   Wir merken uns, wo die Seite beim letzten Mal stand, und vergleichen.
@@ -135,7 +142,7 @@ class DkFooter extends HTMLElement {
           </div>
 
           <!-- ▼ Spalte 2: alle Seiten -->
-          <nav class="site-footer__spalte" aria-label="Seiten">
+          <nav class="site-footer__spalte site-footer__seiten" aria-label="Seiten">
             <h2>Seiten</h2>
             <a href="vortraege.html">Vorträge</a>
             <a href="workshops.html">Workshops</a>
@@ -145,7 +152,7 @@ class DkFooter extends HTMLElement {
           </nav>
 
           <!-- ▼ Spalte 3: Eckdaten des Events (aus dem Designkonzept) -->
-          <div class="site-footer__spalte">
+          <div class="site-footer__spalte site-footer__event">
             <h2>Event</h2>
             <p>13. bis 14. März 2027<br>9 bis 17 Uhr</p>
             <p>Alte Kongresshalle München<br>Am Bavariapark 14<br>80339 München</p>
@@ -154,9 +161,9 @@ class DkFooter extends HTMLElement {
           <!-- ▼ Spalte 4: Social Media. Den Kanal gibt es (noch) nicht, deshalb führen die Links
                  wie beim Livestream-Player auf die Startseiten von Instagram und YouTube.
                  target="_blank" = neuer Tab, rel="noopener noreferrer" = fremde Seite kann unsere nicht steuern -->
-          <div class="site-footer__spalte">
+          <div class="site-footer__spalte site-footer__social">
             <h2>Folge uns</h2>
-            <p><strong>@designteam_muenchen</strong></p>
+            <p><strong>@designteam_<wbr>muenchen</strong></p>   <!-- ⬅ <wbr> = hier darf am schmalen Handy umgebrochen werden -->
             <a href="https://www.instagram.com/" class="mit-pfeil" target="_blank" rel="noopener noreferrer">Instagram<span class="nur-vorlesen"> (öffnet einen neuen Tab)</span></a>
             <a href="https://www.youtube.com/" class="mit-pfeil" target="_blank" rel="noopener noreferrer">YouTube<span class="nur-vorlesen"> (öffnet einen neuen Tab)</span></a>
           </div>
@@ -166,10 +173,13 @@ class DkFooter extends HTMLElement {
         <!-- ▼ Unterste Zeile: Rechtliches und der Farbhinweis aus dem Stylescape -->
         <div class="site-footer__unten">
           <div class="innen">
-            <nav aria-label="Rechtliches">
-              <a href="impressum.html">Impressum</a>
-              <a href="datenschutz.html">Datenschutz</a>
-            </nav>
+            <div class="site-footer__recht">
+              <nav aria-label="Rechtliches">
+                <a href="impressum.html">Impressum</a>
+                <a href="datenschutz.html">Datenschutz</a>
+              </nav>
+              <p>© 2026 design kitchen</p>   <!-- ⬅ Copyright -->
+            </div>
             <p>Schon gemerkt? Diese Seite wurde mit Blaubeere, Sahne, Kakao, Tomate, Butter und Minze gekocht.
               <span class="farbpunkte" aria-hidden="true">
                 <i style="--punkt: var(--blaubeere)"></i><i style="--punkt: var(--sahne)"></i><i style="--punkt: var(--kakao)"></i><i style="--punkt: var(--tomate)"></i><i style="--punkt: var(--butter)"></i><i style="--punkt: var(--minze)"></i>
