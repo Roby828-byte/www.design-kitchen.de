@@ -373,12 +373,18 @@ Die Leiste unter dem Live-Bild war braun auf braun und schwer zu lesen. Jetzt is
 
 ---
 
-## 30. Startseite: Gesprächs-Bild in der Collage höher
+## 30. Startseite: Collage und Sticker im Kopfbereich
 
-Feedback Eva und Robin: Das große Bild mit dem Gespräch soll weiter nach oben, Mikrofon- und Schrift-Bild bleiben, wo sie sind.
-- **Ab 900 px** (Fotos neben dem Text): `top: -12%`. Das Bild ragt um 12 % der Rahmenhöhe oben aus dem Rahmen, am Desktop sind das 58 px.
-- **Handy und Tablet hochkant** (Fotos unter den Buttons): Hier würde ein Bild, das nach oben ragt, in den Buttons landen. Deshalb ist der Rahmen genau um diesen Versatz höher (`aspect-ratio: 1 / .963` statt `.86`), und alle anderen Teile sitzen entsprechend tiefer. Die Anordnung sieht in jeder Größe gleich aus (gemessen: gleiche Abstände im Verhältnis zur Breite von 320 bis 1920 px).
-- **Erster Versuch:** Abstand über der Collage mit `margin-top` in Prozent. Das ging schief: Mit festem Seitenverhältnis im Grid rechnet der Browser die Zeile zu niedrig, die Fotos ragten unten ins Ticket. Mit einem höheren Rahmen statt Abstand passt alles.
+Feedback Eva und Robin, in zwei Runden:
+1. Das große Bild mit dem Gespräch soll weiter nach oben.
+2. Das Mikrofon-Bild soll wieder leicht ins Gesprächs-Bild ragen, die Kamera sitzt in der Ecke dazwischen. Die Palette über dem Schriftzug braucht mehr Abstand.
+
+Umsetzung:
+- **Ab 900 px** (Fotos neben dem Text): Gesprächs- und Mikrofon-Bild rücken um 12 % der Rahmenhöhe nach oben (`top: -12%` bzw. `bottom: 12%`), am Desktop sind das 58 px. Das Gesprächs-Bild ragt dabei oben aus dem Rahmen. Das Schrift-Bild bleibt stehen. Kamera und Stift wandern mit und sitzen jeweils an einer Bildecke.
+- **Handy und Tablet hochkant** (Fotos unter den Buttons): Hier darf nichts nach oben ragen, sonst landet das Bild in den Buttons. Die Werte sind deshalb so umgerechnet, dass das Gesprächs-Bild oben am Rahmen beginnt und alles andere im gleichen Verhältnis darunter liegt. Die Anordnung sieht in jeder Größe gleich aus.
+- **Palette:** Am Desktop sitzt sie rechts neben dem „n“ statt über dem „g“ (`left: calc(min(100%, 460px) * .94)`, also 94 % der Logobreite). Am Handy sitzt sie höher und etwas weiter rechts.
+- **Messen statt schätzen:** Der Abstand zwischen Sticker und Schriftzug wurde pixelgenau gemessen. Ein Skript zeichnet beide Bilder in ein Canvas und vergleicht nur die sichtbaren Pixel, nicht die Rahmen der Bilder. Vorher lag die Palette am Desktop 12 px im Schriftzug, am Handy bis zu 11 px. Jetzt hat sie überall Luft.
+- **Ein Fehlversuch:** Abstand über der Collage mit `margin-top` in Prozent. Mit festem Seitenverhältnis im Grid rechnet der Browser die Zeile dann zu niedrig, und die Fotos ragten unten ins Ticket.
 
 ---
 

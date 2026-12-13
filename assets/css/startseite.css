@@ -47,26 +47,26 @@
      animation-delay mit Minus = jeder startet an einer anderen Stelle, nicht alle im Gleichtakt */
 .hero__sticker { width: 56px; z-index: 3; }
 .hero__sticker--muetze  { top: -34px; left: 0; }
-.hero__sticker--palette { top: -30px; right: 0; animation-delay: -2s; }
-.hero__sticker--kamera  { top: 48.2%; left: -3%; animation-delay: -4s; }   /* ⬅ ab 900 px: 42 % (siehe Collage unten) */
-.hero__sticker--stift   { bottom: -2%; right: 2%; animation-delay: -5.5s; }
+.hero__sticker--palette { top: -42px; right: -8px; animation-delay: -2s; }   /* ⬅ höher und etwas rechts raus, vorher lag sie auf dem „n“ */
+.hero__sticker--kamera  { top: 50%; left: -3%; animation-delay: -4s; }      /* ⬅ in der Ecke, wo Gesprächs- und Mikrofon-Bild sich treffen (ab 900 px: 38 %) */
+.hero__sticker--stift   { bottom: -1%; right: 2%; animation-delay: -5.5s; }  /* ⬅ an der unteren Ecke vom Schrift-Bild (ab 900 px: 11 %) */
 
 /* ▼ Foto-Collage: Rahmen mit festem Seitenverhältnis, Fotos darin absolut.
-     Feedback Eva/Robin (13.12.): Das große Bild (Gespräch) sitzt höher, Mikrofon und Schrift-Bild bleiben.
-     Ab 900 px (Fotos neben dem Text) ragt es oben aus dem Rahmen: top -12 % (siehe @media unten).
-     Handy und Tablet hochkant (Fotos unter den Buttons): Dort darf nichts nach oben ragen, sonst landet
-     das Bild in den Buttons. Deshalb ist der Rahmen hier genau um diesen Versatz höher (.963 statt .86)
-     und alles darin sitzt entsprechend tiefer. Die Anordnung sieht gleich aus wie am Desktop. */
+     Feedback Eva/Robin (13.12.): Gesprächs- und Mikrofon-Bild sitzen höher, das Mikrofon ragt
+     leicht ins Gesprächs-Bild. Das Schrift-Bild bleibt, wo es war, und rückt deshalb relativ tiefer.
+     Handy und Tablet hochkant: Werte hier, das große Bild beginnt oben am Rahmen (nichts ragt in die Buttons).
+     Ab 900 px (Fotos neben dem Text): alles links um 12 % der Rahmenhöhe nach oben (siehe @media unten).
+     Die Anordnung ist in beiden Fällen gleich, nur der Rahmen sitzt anders. */
 .hero__fotos {
   position: relative;
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
-  aspect-ratio: 1 / .963;
+  aspect-ratio: 1 / .86;
 }
 .hero__foto { position: absolute; aspect-ratio: 4 / 3; }
 .hero__foto--gross   { top: 0;    left: 4%;  width: 72%; --drehung: -3deg; }
-.hero__foto--schrift { top: 41%;  right: 0;  width: 48%; --drehung: 4deg; }
+.hero__foto--schrift { top: 46%;  right: 0;  width: 48%; --drehung: 4deg; }
 .hero__foto--mikro   { bottom: 0; left: 0;   width: 46%; --drehung: -2deg; }
 /* #endregion */
 
@@ -74,7 +74,7 @@
 /* #region LIVE-STERN – "Auch LIVE auf YouTube" aus dem Mockup */
 .live-stern {
   position: absolute;
-  top: 3.6%;                                      /* ⬅ ab 900 px: -8 % (siehe Collage oben) */
+  top: 4%;                                        /* ⬅ ab 900 px: -8 % (siehe Collage oben) */
   right: -2%;
   z-index: 2;
   display: grid;
@@ -385,11 +385,13 @@
 @media (min-width: 900px) {
   .hero { padding: 200px 0 128px; border-radius: 0 0 50% 50% / 0 0 80px 80px; }   /* ⬅ fester Abstand oben: Sticker bleiben auf jedem Bildschirm unter dem Header */
   .hero__inhalt { grid-template-columns: 1fr 1.05fr; align-items: center; gap: 56px; }
-  /* ▼ Collage neben dem Text: normaler Rahmen, das große Bild ragt 12 % nach oben hinaus */
-  .hero__fotos { aspect-ratio: 1 / .86; }
-  .hero__foto--gross    { top: -12%; }
-  .hero__foto--schrift  { top: 34%; }
-  .hero__sticker--kamera { top: 42%; }
+  /* ▼ Collage neben dem Text: alles um 12 % der Rahmenhöhe höher als am Handy,
+       das Gesprächs-Bild ragt dabei oben aus dem Rahmen hinaus */
+  .hero__foto--gross     { top: -12%; }
+  .hero__foto--schrift   { top: 34%; }
+  .hero__foto--mikro     { bottom: 12%; }
+  .hero__sticker--kamera { top: 38%; }
+  .hero__sticker--stift  { bottom: 11%; }
   .live-stern { top: -8%; }
   .hero__text { text-align: left; }
   .hero__logo { margin: 0; max-width: 460px; }
@@ -397,7 +399,7 @@
   .hero__unterzeile { margin-left: 0; }
   .hero .knoepfe { justify-content: flex-start; }
   .hero__sticker--muetze  { top: -66px; left: -10px; }      /* ⬅ links über dem Logo (ragt nur in den leeren Rand über der Schrift) */
-  .hero__sticker--palette { top: -60px; right: auto; left: 60%; }   /* ⬅ rechts über dem Logo */
+  .hero__sticker--palette { top: -66px; right: auto; left: calc(min(100%, 460px) * .94); }   /* ⬅ rechts über dem Logo, hinter dem „n“: 94 % der Logobreite (Logo höchstens 460 px). Vorher 60 %, da ragte sie in das „g“ */
 
   .eckdaten { grid-template-columns: 1fr 1fr auto; margin-top: -56px; }
   .eckdaten__teil { padding: 18px 24px; }
