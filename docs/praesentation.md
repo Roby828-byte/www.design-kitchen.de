@@ -373,9 +373,12 @@ Die Leiste unter dem Live-Bild war braun auf braun und schwer zu lesen. Jetzt is
 
 ---
 
-## 30. Startseite: Collage ausgewogener
+## 30. Startseite: Gesprächs-Bild in der Collage höher
 
-Feedback Eva: Das Mikrofon-Bild hing unten links zu tief. Der Rahmen der Collage ist jetzt niedriger (`aspect-ratio: 1 / .74` statt `.86`). Weil das Mikrofon unten am Rahmen klebt (`bottom: 0`), rutscht es automatisch mit hoch. Das Schrift-Bild rückt ein kleines Stück tiefer. Ergebnis: eine Treppe von oben links über rechts nach unten links, gemessen bei 320 bis 1920 px ohne Überlappung und ohne Abschneiden.
+Feedback Eva und Robin: Das große Bild mit dem Gespräch soll weiter nach oben, Mikrofon- und Schrift-Bild bleiben, wo sie sind.
+- **Ab 900 px** (Fotos neben dem Text): `top: -12%`. Das Bild ragt um 12 % der Rahmenhöhe oben aus dem Rahmen, am Desktop sind das 58 px.
+- **Handy und Tablet hochkant** (Fotos unter den Buttons): Hier würde ein Bild, das nach oben ragt, in den Buttons landen. Deshalb ist der Rahmen genau um diesen Versatz höher (`aspect-ratio: 1 / .963` statt `.86`), und alle anderen Teile sitzen entsprechend tiefer. Die Anordnung sieht in jeder Größe gleich aus (gemessen: gleiche Abstände im Verhältnis zur Breite von 320 bis 1920 px).
+- **Erster Versuch:** Abstand über der Collage mit `margin-top` in Prozent. Das ging schief: Mit festem Seitenverhältnis im Grid rechnet der Browser die Zeile zu niedrig, die Fotos ragten unten ins Ticket. Mit einem höheren Rahmen statt Abstand passt alles.
 
 ---
 
