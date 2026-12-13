@@ -13,13 +13,13 @@
     <!-- Gemeinsames CSS -->
     <!-- ▼ ?v=… ist eine Versionsnummer. Nach jeder Änderung an CSS oder JS hochzählen (in allen HTML-Dateien),
          dann holen Browser sofort die neue Datei. Ohne sie behalten sie die alte bis zu 10 Minuten -->
-    <link rel="stylesheet" href="assets/css/style.css?v=20261210b">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261213a">
 
     <!-- CSS für die Vortragsseite -->
-    <link rel="stylesheet" href="assets/css/vortraege.css?v=20261210b">
+    <link rel="stylesheet" href="assets/css/vortraege.css?v=20261213a">
 
     <!-- Gemeinsamer Header und Footer -->
-    <script src="assets/js/layout.js?v=20261210b"></script>
+    <script src="assets/js/layout.js?v=20261213a"></script>
 </head>
 
 
@@ -62,7 +62,8 @@
                      SPEAKER 1 - CHARLOTTE ROHDE
                      ===================================== -->
 
-                <article class="referent flip-card" tabindex="0">
+                <!-- ▼ kein tabindex mehr: Die Buttons in der Karte sind selbst per Tab erreichbar -->
+                <article class="referent flip-card">
 
                     <div class="flip-card-inner">
 
@@ -84,7 +85,8 @@
                                     Charlotte Rohde
                                 </p>
 
-                                <p class="flip-hinweis mit-umdrehen">Mehr erfahren</p>
+                                <!-- ▼ Echter Button: per Tastatur erreichbar. Klick dreht die Karte (main.js > FLIPKARTEN) -->
+                                <button type="button" class="flip-hinweis mit-umdrehen" aria-expanded="false">Mehr erfahren<span class="nur-vorlesen"> über Charlotte Rohde</span></button>
 
                             </div>
 
@@ -93,6 +95,9 @@
 
                         <!-- Rückseite -->
                         <div class="flip-card-back">
+
+                            <!-- ▼ Runder ✕-Knopf oben rechts: dreht die Karte zurück (main.js) -->
+                            <button type="button" class="flip-zurueck" aria-label="Karte zurückdrehen"><span aria-hidden="true">✕</span></button>
 
                             <h3>Serifbabe</h3>
                             <h4>Charlotte Rohde</h4>
@@ -147,7 +152,7 @@
                      SPEAKER 2 - CHRIS CAMPE
                      ===================================== -->
 
-                <article class="referent flip-card" tabindex="0">
+                <article class="referent flip-card">
 
                     <div class="flip-card-inner">
 
@@ -169,7 +174,7 @@
                                     Chris Campe
                                 </p>
 
-                                <p class="flip-hinweis mit-umdrehen">Mehr erfahren</p>
+                                <button type="button" class="flip-hinweis mit-umdrehen" aria-expanded="false">Mehr erfahren<span class="nur-vorlesen"> über Chris Campe</span></button>
 
                             </div>
 
@@ -178,6 +183,8 @@
 
                         <!-- Rückseite -->
                         <div class="flip-card-back">
+
+                            <button type="button" class="flip-zurueck" aria-label="Karte zurückdrehen"><span aria-hidden="true">✕</span></button>
 
                             <h3>All things letters</h3>
                             <h4>Chris Campe</h4>
@@ -240,7 +247,7 @@
                      SPEAKER 3 - CHRISTOPH NIEMANN
                      ===================================== -->
 
-                <article class="referent flip-card" tabindex="0">
+                <article class="referent flip-card">
 
                     <div class="flip-card-inner">
 
@@ -262,7 +269,7 @@
                                     Christoph Niemann
                                 </p>
 
-                                <p class="flip-hinweis mit-umdrehen">Mehr erfahren</p>
+                                <button type="button" class="flip-hinweis mit-umdrehen" aria-expanded="false">Mehr erfahren<span class="nur-vorlesen"> über Christoph Niemann</span></button>
 
                             </div>
 
@@ -271,6 +278,8 @@
 
                         <!-- Rückseite -->
                         <div class="flip-card-back">
+
+                            <button type="button" class="flip-zurueck" aria-label="Karte zurückdrehen"><span aria-hidden="true">✕</span></button>
 
                             <h3>Abstract Sunday</h3>
                             <h4>Christoph Niemann</h4>
@@ -331,7 +340,7 @@
                      SPEAKER 4 - STEFAN SAGMEISTER
                      ===================================== -->
 
-                <article class="referent flip-card" tabindex="0">
+                <article class="referent flip-card">
 
                     <div class="flip-card-inner">
 
@@ -353,7 +362,7 @@
                                     Stefan Sagmeister
                                 </p>
 
-                                <p class="flip-hinweis mit-umdrehen">Mehr erfahren</p>
+                                <button type="button" class="flip-hinweis mit-umdrehen" aria-expanded="false">Mehr erfahren<span class="nur-vorlesen"> über Stefan Sagmeister</span></button>
 
                             </div>
 
@@ -362,6 +371,8 @@
 
                         <!-- Rückseite -->
                         <div class="flip-card-back">
+
+                            <button type="button" class="flip-zurueck" aria-label="Karte zurückdrehen"><span aria-hidden="true">✕</span></button>
 
                             <h3>Heute ist besser</h3>
                             <h4>Stefan Sagmeister</h4>
@@ -424,7 +435,7 @@
                      SPEAKER 5 - PAULA SCHER
                      ===================================== -->
 
-                <article class="referent flip-card" tabindex="0">
+                <article class="referent flip-card">
 
                     <div class="flip-card-inner">
 
@@ -446,7 +457,7 @@
                                     Paula Scher
                                 </p>
 
-                                <p class="flip-hinweis mit-umdrehen">Mehr erfahren</p>
+                                <button type="button" class="flip-hinweis mit-umdrehen" aria-expanded="false">Mehr erfahren<span class="nur-vorlesen"> über Paula Scher</span></button>
 
                             </div>
 
@@ -455,6 +466,8 @@
 
                         <!-- Rückseite -->
                         <div class="flip-card-back">
+
+                            <button type="button" class="flip-zurueck" aria-label="Karte zurückdrehen"><span aria-hidden="true">✕</span></button>
 
                             <h3>Type is image</h3>
                             <h4>Paula Scher</h4>
@@ -535,7 +548,7 @@
                      SPEAKER 6 - MARVIN KREN
                      ===================================== -->
 
-                <article class="referent flip-card" tabindex="0">
+                <article class="referent flip-card">
 
                     <div class="flip-card-inner">
 
@@ -557,7 +570,7 @@
                                     Marvin Kren
                                 </p>
 
-                                <p class="flip-hinweis mit-umdrehen">Mehr erfahren</p>
+                                <button type="button" class="flip-hinweis mit-umdrehen" aria-expanded="false">Mehr erfahren<span class="nur-vorlesen"> über Marvin Kren</span></button>
 
                             </div>
 
@@ -566,6 +579,8 @@
 
                         <!-- Rückseite -->
                         <div class="flip-card-back">
+
+                            <button type="button" class="flip-zurueck" aria-label="Karte zurückdrehen"><span aria-hidden="true">✕</span></button>
 
                             <h3>Filmmeister</h3>
                             <h4>Marvin Kren</h4>
@@ -646,7 +661,7 @@
     <!-- #endregion -->
 
     <!-- Gemeinsames JavaScript -->
-    <script src="assets/js/main.js?v=20261210b"></script>
+    <script src="assets/js/main.js?v=20261213a"></script>
 
 </body>
 </html>

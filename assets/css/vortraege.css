@@ -50,13 +50,22 @@
     position: relative;
     height: 100%;
     transform-style: preserve-3d;        /* ⬅ Vorder- und Rückseite bleiben im 3D-Raum */
-    transition: transform 1s var(--weich);   /* ⬅ 1 Sekunde, weich = ruhig statt hektisch */
+    transition: transform 1s var(--weich), translate .4s var(--weich);   /* ⬅ Drehen: 1 Sekunde, weich = ruhig statt hektisch */
 }
 
-/* ▼ Drehung beim Hover oder Antippen (tabindex="0" macht die Karte fokussierbar) */
-.vortraege-seite .flip-card:hover .flip-card-inner,
-.vortraege-seite .flip-card:focus-within .flip-card-inner {
+/* ▼ DREHEN: Klick oder Tipp setzt die Klasse "ist-gedreht", der nächste Klick nimmt sie wieder weg (main.js > FLIPKARTEN).
+     Ohne JavaScript (html ohne Klasse "js") dreht sie sich wie früher bei Hover oder Fokus */
+.vortraege-seite .flip-card.ist-gedreht .flip-card-inner,
+html:not(.js) .vortraege-seite .flip-card:hover .flip-card-inner,
+html:not(.js) .vortraege-seite .flip-card:focus-within .flip-card-inner {
     transform: rotateY(180deg);
+}
+.js .vortraege-seite .flip-card { cursor: pointer; }   /* ⬅ zeigt: die ganze Karte ist klickbar */
+
+/* ▼ Nur mit Maus (hover: hover): Karte hebt sich beim Drüberfahren leicht an.
+     Am Handy nicht, dort "klebt" :hover nach dem Antippen */
+@media (hover: hover) {
+    .js .vortraege-seite .flip-card:hover:not(.ist-gedreht) .flip-card-inner { translate: 0 -6px; }
 }
 
 /* ▼ Vorder- und Rückseite: gleiche Größe, gleicher Rahmen, gleicher Schatten */
@@ -103,10 +112,14 @@
     color: var(--blaubeere);
     font: 800 18px/24px Nunito, sans-serif;
 }
-.vortraege-seite .flip-hinweis {
+.vortraege-seite .flip-hinweis {           /* ⬅ "Mehr erfahren" ist ein <button>, sieht aber aus wie roter Text */
     margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--tomate);
     font: 900 15px/20px Nunito, sans-serif;
+    cursor: pointer;
 }
 .vortraege-seite .flip-card:hover .flip-hinweis::after { rotate: 180deg; transition: rotate .8s var(--weich); }   /* ⬅ Icon dreht sich mit */
 /* #endregion */
@@ -120,7 +133,29 @@
     background: var(--butter);
     transform: rotateY(180deg);          /* ⬅ liegt schon umgedreht hinter der Vorderseite */
 }
-.vortraege-seite .flip-card-back h3 { margin: 0 0 4px; }
+.vortraege-seite .flip-card-back h3 { margin: 0 0 4px; padding-right: 48px; }   /* ⬅ rechts Platz für den ✕-Knopf */
+
+/* ▼ Runder ✕-Knopf oben rechts: dreht die Karte zurück. Gleiche Form wie der Auf/Zu-Knopf im Programm */
+.vortraege-seite .flip-zurueck {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: var(--kontur-fein) solid var(--kontur);
+    border-radius: 50%;
+    background: var(--sahne);
+    color: var(--kakao);
+    font: 900 18px/1 Nunito, sans-serif;
+    box-shadow: var(--schatten-xs);
+    cursor: pointer;
+    transition: rotate .4s var(--weich);
+}
+.vortraege-seite .flip-zurueck:hover { rotate: 90deg; }       /* ⬅ kleine Drehung als Rückmeldung */
+html:not(.js) .vortraege-seite .flip-zurueck { display: none; }   /* ⬅ ohne JavaScript hätte er keine Funktion */
 .vortraege-seite .flip-card-back h4 { margin: 0 0 16px; font: 800 17px/22px Nunito, sans-serif; }
 
 /* ▼ Langer Text: innen scrollbar, die Karte bleibt gleich groß */

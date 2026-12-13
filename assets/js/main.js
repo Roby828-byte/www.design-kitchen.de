@@ -30,6 +30,45 @@ document.querySelectorAll(".ablauf").forEach((liste) => {
 // #endregion
 
 
+// #region FLIPKARTEN – Vorträge: Klick oder Tipp dreht die Karte um, der nächste dreht sie zurück
+// ▼ Vorher drehte sich die Karte nur bei :hover oder :focus-within. Nach einem Klick auf den Link
+//   behielt der Link den Fokus, die Karte blieb hängen. Jetzt merkt sich die Karte selbst ihren Zustand
+//   (Klasse "ist-gedreht", das Drehen macht das CSS in vortraege.css).
+document.querySelectorAll(".flip-card").forEach((karte) => {
+  const vorne   = karte.querySelector(".flip-card-front");
+  const hinten  = karte.querySelector(".flip-card-back");
+  const knopf   = karte.querySelector(".flip-hinweis");   // ⬅ "Mehr erfahren"
+  const zurueck = karte.querySelector(".flip-zurueck");   // ⬅ ✕ auf der Rückseite
+
+  // ▼ inert = "gerade nicht da": Die versteckte Seite ist für Tab-Taste und Screenreader gesperrt
+  hinten.inert = true;
+
+  const drehen = (umgedreht, fokusMitnehmen) => {
+    karte.classList.toggle("ist-gedreht", umgedreht);
+    knopf.setAttribute("aria-expanded", String(umgedreht));
+    // ▼ Reihenfolge wichtig: erst die neue Seite freigeben und den Fokus rüberholen,
+    //   dann die alte Seite sperren. Sonst ginge der Fokus verloren.
+    (umgedreht ? hinten : vorne).inert = false;
+    if (fokusMitnehmen) (umgedreht ? zurueck : knopf).focus({ preventScroll: true });
+    (umgedreht ? vorne : hinten).inert = true;
+  };
+
+  // ▼ Klick irgendwo auf die Karte (auch "Mehr erfahren" und ✕, deren Klick kommt hier an)
+  karte.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;              // ⬅ Link auf der Rückseite: ganz normal öffnen, nicht drehen
+    if (String(getSelection())) return;             // ⬅ wer Text markiert, will nicht drehen
+    const fokusDrin = karte.contains(document.activeElement);   // ⬅ per Tastatur bedient? Dann Fokus mitnehmen
+    drehen(!karte.classList.contains("ist-gedreht"), fokusDrin);
+  });
+
+  // ▼ Esc dreht eine offene Karte zurück, wenn man gerade mit der Tastatur darin ist
+  karte.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && karte.classList.contains("ist-gedreht")) drehen(false, true);
+  });
+});
+// #endregion
+
+
 // #region PROGRAMM-TAGE EINKLAPPEN – nur programm.html, nur Handy und Tablet
 // ▼ Wie auf der Startseite: Samstag offen, Sonntag zu. Klick auf den blauen Kopf klappt auf und zu.
 //   Am Desktop (ab 1100 px) blendet das CSS den Knopf aus und zeigt beide Tage immer.

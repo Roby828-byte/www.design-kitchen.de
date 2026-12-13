@@ -51,17 +51,20 @@
 .hero__sticker--kamera  { top: 42%; left: -3%; animation-delay: -4s; }
 .hero__sticker--stift   { bottom: -2%; right: 2%; animation-delay: -5.5s; }
 
-/* ▼ Foto-Collage: Rahmen mit festem Seitenverhältnis, Fotos darin absolut */
+/* ▼ Foto-Collage: Rahmen mit festem Seitenverhältnis, Fotos darin absolut.
+     Feedback Eva (13.12.): Das Mikrofon-Bild hing unten links zu tief. Der Rahmen ist jetzt niedriger
+     (.74 statt .86), dadurch rutscht das Mikrofon (bottom: 0) mit hoch und überlappt das große Foto mehr.
+     Das Schrift-Bild rückt minimal tiefer (37 % statt 34 %): Treppe oben links → rechts Mitte → unten links */
 .hero__fotos {
   position: relative;
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
-  aspect-ratio: 1 / .86;
+  aspect-ratio: 1 / .74;
 }
 .hero__foto { position: absolute; aspect-ratio: 4 / 3; }
 .hero__foto--gross   { top: 0;    left: 4%;  width: 72%; --drehung: -3deg; }
-.hero__foto--schrift { top: 34%;  right: 0;  width: 48%; --drehung: 4deg; }
+.hero__foto--schrift { top: 37%;  right: 0;  width: 48%; --drehung: 4deg; }
 .hero__foto--mikro   { bottom: 0; left: 0;   width: 46%; --drehung: -2deg; }
 /* #endregion */
 

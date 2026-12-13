@@ -361,4 +361,22 @@ Die Leiste unter dem Live-Bild war braun auf braun und schwer zu lesen. Jetzt is
 
 ---
 
+## 29. Flipkarten: Klick dreht um, nochmal Klick dreht zurück
+
+**Problem (Feedback Eva):** Die Karten drehten sich nur bei `:hover` oder `:focus-within`. Nach einem Klick auf „Mehr über …“ behielt der Link den Fokus, die Karte blieb umgedreht. Am Handy drehte sie sich erst zurück, wenn man auf eine andere Karte tippte.
+
+**Lösung:** Die Karte merkt sich ihren Zustand selbst. `main.js` setzt beim Klick die Klasse `ist-gedreht`, der nächste Klick nimmt sie wieder weg. Das Drehen selbst macht weiter das CSS (`rotateY(180deg)`).
+- Ein Klick auf den Link auf der Rückseite öffnet nur den Link und dreht nicht (`e.target.closest("a")`).
+- „Mehr erfahren“ ist jetzt ein echter `<button>`, auf der Rückseite gibt es einen runden ✕-Knopf. Beides geht mit der Tastatur, Esc dreht auch zurück.
+- `inert` sperrt die gerade versteckte Seite: Die Tab-Taste springt nicht auf unsichtbare Links, der Screenreader liest nur die sichtbare Seite vor. Wichtig ist die Reihenfolge: erst die neue Seite freigeben und den Fokus rüberholen, dann die alte sperren.
+- Ohne JavaScript dreht sich die Karte wie früher bei Hover oder Fokus.
+
+---
+
+## 30. Startseite: Collage ausgewogener
+
+Feedback Eva: Das Mikrofon-Bild hing unten links zu tief. Der Rahmen der Collage ist jetzt niedriger (`aspect-ratio: 1 / .74` statt `.86`). Weil das Mikrofon unten am Rahmen klebt (`bottom: 0`), rutscht es automatisch mit hoch. Das Schrift-Bild rückt ein kleines Stück tiefer. Ergebnis: eine Treppe von oben links über rechts nach unten links, gemessen bei 320 bis 1920 px ohne Überlappung und ohne Abschneiden.
+
+---
+
 *(Hier weitere Punkte ergänzen, sobald wir etwas Spannendes lösen.)*
