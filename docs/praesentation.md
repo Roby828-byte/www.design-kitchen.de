@@ -386,23 +386,24 @@ Umsetzung:
 - **Messen statt schätzen:** Der Abstand zwischen Sticker und Schriftzug wurde pixelgenau gemessen. Ein Skript zeichnet beide Bilder in ein Canvas und vergleicht nur die sichtbaren Pixel, nicht die Rahmen der Bilder. Vorher lag die Palette am Desktop 12 px im Schriftzug, am Handy bis zu 11 px. Jetzt hat sie überall Luft.
 - **Ein Fehlversuch:** Abstand über der Collage mit `margin-top` in Prozent. Mit festem Seitenverhältnis im Grid rechnet der Browser die Zeile dann zu niedrig, und die Fotos ragten unten ins Ticket.
 
-Nachtrag 14.12. (Robin): Mikrofon-Bild noch etwas nach links und nach oben, je 4 % (am Desktop ca. 20 px), die Kamera wandert mit. Damit am Handy nichts über den Bildschirmrand ragt, steht dort `left: max(-4%, 6px - (100vw - 100%) / 2)`: `max()` nimmt den größeren Wert, also höchstens bis kurz vor den Rand. `(100vw - 100%) / 2` ist der Abstand der Collage zum Bildschirmrand (`100%` ist bei `left` die Breite der Collage, sie steht bis 900 px mittig).
+Nachtrag 14.12. (Robin, zwei Runden): Mikrofon-Bild insgesamt 8 % nach links und 7 % nach oben (am Desktop ca. 45 und 34 px), die Kamera wandert mit. Damit ist die Collage am Desktop stimmig: Das Mikrofon ragt deutlich ins Gesprächs-Bild, zur Schrift links bleibt überall Luft (gemessen auf allen Breiten, knappster Abstand 23 px am iPad quer). Damit am Handy nichts über den Bildschirmrand ragt, steht dort `left: max(-4%, 6px - (100vw - 100%) / 2)`: `max()` nimmt den größeren Wert, also höchstens bis kurz vor den Rand. `(100vw - 100%) / 2` ist der Abstand der Collage zum Bildschirmrand (`100%` ist bei `left` die Breite der Collage, sie steht bis 900 px mittig).
 
 ---
 
-## 31. Versteckter Knopf: der Tomaten-Punkt macht alles bunt
+## 31. Versteckter Knopf: der Tomaten-Punkt macht alles schwarz-weiß
 
-**Idee (Robin):** Unten im Footer steht „Schon gemerkt? Diese Seite wurde mit Blaubeere, Sahne, Kakao, Tomate, Butter und Minze gekocht.“ mit sechs Farbpunkten. Der vierte, rote Punkt (Tomate) ist ein versteckter Knopf. Ein Klick und alle Fotos der Seite erscheinen in ihren Originalfarben, der nächste Klick macht sie wieder getönt. Nach dem Neuladen ist alles wie immer.
+**Idee (Robin):** Unten im Footer steht „Schon gemerkt? Diese Seite wurde mit Blaubeere, Sahne, Kakao, Tomate, Butter und Minze gekocht.“ mit sechs Farbpunkten. Der vierte, rote Punkt (Tomate) ist ein versteckter Knopf. Die Fotos sind normal in Originalfarbe. Ein Klick und alle Fotos der Seite werden schwarz-weiß (in unserer Tönung Kakao bis Sahne), der nächste Klick macht sie wieder farbig. Nach dem Neuladen ist alles wieder farbig.
+
+Erst war es andersherum gebaut (normal getönt, Klick macht farbig). Robin hat es am 14.12. umgedreht: Die Seite wirkt mit Farbfotos lebendiger, die Tönung ist jetzt die Überraschung.
 
 **Umsetzung:**
-- **Farbige Bilder mit genau gleichem Ausschnitt:** Die Fotos auf der Seite sind fertig getönte Dateien (Kakao bis Sahne), daraus lässt sich keine Farbe zurückholen. Deshalb gibt es jedes Foto ein zweites Mal aus dem Original gerechnet, mit gleichem Dateinamen in `assets/img/fotos-farbig/`. Den Ausschnitt hat ein Skript gesucht: Es vergleicht das Helligkeitsmuster des getönten Bildes mit dem Original (Kreuzkorrelation) und findet so Lage und Größe auf den Pixel genau. Beim Umschalten springt deshalb nichts.
-- **Knopf, der nicht wie einer aussieht:** Der Punkt ist ein echter `<button>` mit denselben Maßen und Farben wie die anderen Punkte. Nur wer mit der Maus drüberfährt, merkt es: Hand-Zeiger, der Punkt wird etwas größer. Am Handy ist die Tippfläche unsichtbar größer (`::after` mit `inset: -8px -2px`). Für Screenreader heißt er „Fotos in Originalfarben zeigen“, `aria-pressed` sagt, ob er an ist.
-- **Tauschen in `main.js`:** Jedes Foto merkt sich beim ersten Klick seinen getönten Pfad (`data-getoent`). Der Farbpfad entsteht, indem `img/fotos/` gegen `img/fotos-farbig/` getauscht wird. Erst werden alle neuen Bilder im Hintergrund geladen (`new Image()` und `decode()`), dann wechseln alle gleichzeitig. Wer schneller klickt, als die Bilder laden, bekommt trotzdem den richtigen Zustand: Ein Zähler sorgt dafür, dass nur der letzte Klick zählt.
-- **Farbe fließt herein:** Jedes neue Bild startet grau und wird in 0,9 Sekunden farbig (`@keyframes farbe-rein` mit `filter: grayscale(1)`). Bei „Bewegung reduzieren“ wechselt es sofort.
-- **Nichts gespeichert:** Kein `localStorage`, kein Cookie. Neu laden oder eine andere Seite öffnen zeigt wieder die getönten Bilder.
+- **Zwei Fassungen mit genau gleichem Ausschnitt:** Die Farbfotos liegen in `assets/img/fotos-farbig/`, die getönten mit gleichem Dateinamen in `assets/img/fotos/`. Aus einer getönten Datei lässt sich keine Farbe zurückholen, deshalb sind die Farbfassungen aus den Originalen neu gerechnet. Den Ausschnitt hat ein Skript gesucht: Es vergleicht das Helligkeitsmuster des getönten Bildes mit dem Original (Kreuzkorrelation) und findet so Lage und Größe auf den Pixel genau. Beim Umschalten springt deshalb nichts.
+- **Knopf, der nicht wie einer aussieht:** Der Punkt ist ein echter `<button>` mit denselben Maßen und Farben wie die anderen Punkte. Nur wer mit der Maus drüberfährt, merkt es: Hand-Zeiger, der Punkt wird etwas größer. Am Handy ist die Tippfläche unsichtbar größer (`::after` mit `inset: -8px -2px`). Für Screenreader heißt er „Fotos schwarz-weiß zeigen“, `aria-pressed` sagt, ob er an ist.
+- **Tauschen in `main.js`:** Jedes Foto merkt sich beim ersten Klick seinen farbigen Pfad (`data-farbig`). Der Pfad der getönten Fassung entsteht, indem `img/fotos-farbig/` gegen `img/fotos/` getauscht wird. Erst werden alle neuen Bilder im Hintergrund geladen (`new Image()` und `decode()`), dann wechseln alle gleichzeitig. Wer schneller klickt, als die Bilder laden, bekommt trotzdem den richtigen Zustand: Ein Zähler sorgt dafür, dass nur der letzte Klick zählt.
+- **Weicher Übergang:** Jedes neue Bild startet grau und bekommt in 0,9 Sekunden seine Farbe bzw. Tönung (`@keyframes farbe-rein` mit `filter: grayscale(1)`). Bei „Bewegung reduzieren“ wechselt es sofort.
+- **Nichts gespeichert:** Kein `localStorage`, kein Cookie. Neu laden oder eine andere Seite öffnen zeigt wieder die Farbfotos.
 - Der Footer kommt aus `layout.js`, der Knopf ist also auf allen 8 Seiten. `main.js` hört auf Klicks im ganzen Dokument (`closest(".farbpunkt-knopf")`), so ist egal, wann der Footer gebaut wird.
-- **Gut zu wissen:** Die sechs Referenten-Portraits sind schon im Original (aus dem mebis-Kurs) schwarz-weiß. Im Farbmodus verlieren sie nur die Kakao-Sahne-Tönung. Farbig sind die sechs Event-Fotos.
-
+- **Gut zu wissen:** Die sechs Referenten-Portraits sind schon im Original (aus dem mebis-Kurs) schwarz-weiß. Sie sind deshalb auch normal grau und bekommen beim Klick nur die Kakao-Sahne-Tönung. Farbig sind die sechs Event-Fotos.
 ---
 
 *(Hier weitere Punkte ergänzen, sobald wir etwas Spannendes lösen.)*

@@ -48,9 +48,9 @@
 .hero__sticker { width: 56px; z-index: 3; }
 .hero__sticker--muetze  { top: -34px; left: 0; }
 .hero__sticker--palette { top: -42px; right: -8px; animation-delay: -2s; }   /* ⬅ höher und etwas rechts raus, vorher lag sie auf dem „n“ */
-.hero__sticker--kamera  { top: 46%; left: max(-7%, 2px - (100vw - 100%) / 2); animation-delay: -4s; }   /* ⬅ in der Ecke, wo Gesprächs- und Mikrofon-Bild sich treffen (ab 900 px: 34 %). Wandert mit dem Mikrofon-Bild mit (14.12.: je 4 % nach links und oben).
-     max() = nimm den größeren Wert: -7 % ODER bis 2 px vor den Bildschirmrand. (100vw - 100%) / 2 ist der Abstand der Collage zum Bildschirmrand
-     (100 % = Breite der Collage, sie steht bis 900 px mittig). So wird die Kamera auf schmalen Bildschirmen nicht abgeschnitten (ab 900 px: einfach -7 %) */
+.hero__sticker--kamera  { top: 43%; left: max(-11%, 2px - (100vw - 100%) / 2); animation-delay: -4s; }   /* ⬅ in der Ecke, wo Gesprächs- und Mikrofon-Bild sich treffen (ab 900 px: 31 %). Wandert mit dem Mikrofon-Bild mit (14.12.: zweimal verschoben, siehe Collage).
+     max() = nimm den größeren Wert: -11 % ODER bis 2 px vor den Bildschirmrand. (100vw - 100%) / 2 ist der Abstand der Collage zum Bildschirmrand
+     (100 % = Breite der Collage, sie steht bis 900 px mittig). So wird die Kamera auf schmalen Bildschirmen nicht abgeschnitten (ab 900 px: einfach -11 %) */
 .hero__sticker--stift   { bottom: -1%; right: 2%; animation-delay: -5.5s; }  /* ⬅ an der unteren Ecke vom Schrift-Bild (ab 900 px: 11 %) */
 
 /* ▼ Foto-Collage: Rahmen mit festem Seitenverhältnis, Fotos darin absolut.
@@ -59,7 +59,8 @@
      Handy und Tablet hochkant: Werte hier, das große Bild beginnt oben am Rahmen (nichts ragt in die Buttons).
      Ab 900 px (Fotos neben dem Text): alles links um 12 % der Rahmenhöhe nach oben (siehe @media unten).
      Die Anordnung ist in beiden Fällen gleich, nur der Rahmen sitzt anders.
-     Robin (14.12.): Mikrofon-Bild noch etwas nach links und nach oben, je 4 % (am Desktop ca. 20 px). Kamera wandert mit. */
+     Robin (14.12.): Mikrofon-Bild noch etwas nach links und nach oben, je 4 % (am Desktop ca. 20 px). Kamera wandert mit.
+     Robin (14.12., zweite Runde): nochmal 4 % nach links und 3 % nach oben (am Desktop ca. 22 und 14 px). */
 .hero__fotos {
   position: relative;
   width: 100%;
@@ -70,7 +71,7 @@
 .hero__foto { position: absolute; aspect-ratio: 4 / 3; }
 .hero__foto--gross   { top: 0;    left: 4%;  width: 72%; --drehung: -3deg; }
 .hero__foto--schrift { top: 46%;  right: 0;  width: 48%; --drehung: 4deg; }
-.hero__foto--mikro   { bottom: 4%; left: max(-4%, 6px - (100vw - 100%) / 2); width: 46%; --drehung: -2deg; }   /* ⬅ 14.12.: vorher bottom 0, left 0. max() wie bei der Kamera: nie über den Bildschirmrand (ab 900 px: -4 %) */
+.hero__foto--mikro   { bottom: 7%; left: max(-8%, 6px - (100vw - 100%) / 2); width: 46%; --drehung: -2deg; }   /* ⬅ 14.12.: vorher bottom 0, left 0. max() wie bei der Kamera: nie über den Bildschirmrand (ab 900 px: -8 %) */
 /* #endregion */
 
 
@@ -392,8 +393,8 @@
        das Gesprächs-Bild ragt dabei oben aus dem Rahmen hinaus */
   .hero__foto--gross     { top: -12%; }
   .hero__foto--schrift   { top: 34%; }
-  .hero__foto--mikro     { bottom: 16%; left: -4%; }   /* ⬅ 14.12.: vorher 12 %. Links ist hier der Text, kein Bildschirmrand: einfach -4 % */
-  .hero__sticker--kamera { top: 34%; left: -7%; }      /* ⬅ 14.12.: vorher 38 % */
+  .hero__foto--mikro     { bottom: 19%; left: -8%; }   /* ⬅ 14.12.: vorher 12 %, dann 16 %. Links ist hier der Text, kein Bildschirmrand: einfach -8 % */
+  .hero__sticker--kamera { top: 31%; left: -11%; }     /* ⬅ 14.12.: vorher 38 %, dann 34 % */
   .hero__sticker--stift  { bottom: 11%; }
   .live-stern { top: -8%; }
   .hero__text { text-align: left; }

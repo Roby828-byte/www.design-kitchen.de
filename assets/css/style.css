@@ -579,7 +579,7 @@ html.menue-offen { overflow: hidden; }   /* ⬅ Seite dahinter scrollt nicht mit
   background: var(--punkt);
 }
 
-/* ▼ VERSTECKTER KNOPF: Tomaten-Punkt schaltet alle Fotos auf Originalfarbe und zurück (main.js).
+/* ▼ VERSTECKTER KNOPF: Tomaten-Punkt schaltet alle Fotos auf schwarz-weiß (getönt) und zurück auf Farbe (main.js).
      Er soll nicht als Knopf auffallen. Nur wer mit der Maus drüberfährt, merkt es (Hand-Zeiger, Punkt wächst). */
 .farbpunkt-knopf {
   position: relative;
@@ -596,8 +596,8 @@ html.menue-offen { overflow: hidden; }   /* ⬅ Seite dahinter scrollt nicht mit
   inset: -8px -2px;
 }
 
-/* ▼ Beim Umschalten fließt die Farbe kurz herein: das neue Bild startet grau und wird in 0,9 s farbig
-     (zurück genauso: grau, dann wieder Kakao-Sahne). Bei "Bewegung reduzieren" sofort (Regel ganz unten) */
+/* ▼ Weicher Übergang beim Umschalten: das neue Bild startet grau und bekommt in 0,9 s seine Farbe
+     (Kakao-Sahne-Tönung oder Originalfarbe). Bei "Bewegung reduzieren" sofort (Regel ganz unten) */
 .farbwechsel { animation: farbe-rein .9s var(--weich); }
 @keyframes farbe-rein {
   from { filter: grayscale(1); }

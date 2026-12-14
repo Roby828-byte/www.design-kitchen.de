@@ -133,28 +133,29 @@ if (formular) {
 // #endregion
 
 
-// #region VERSTECKTER KNOPF – der rote Tomaten-Punkt im Footer schaltet alle Fotos auf Originalfarbe und zurück
-// ▼ Die Fotos auf der Seite sind getönt (Kakao bis Sahne, siehe 00_Material/Bilderliste.md).
-//   Die Originale in Farbe liegen mit GLEICHEM Dateinamen und GLEICHEM Ausschnitt in assets/img/fotos-farbig/.
-//   Umschalten heißt also nur: im Bildpfad "img/fotos/" gegen "img/fotos-farbig/" tauschen.
-//   Nichts wird gespeichert: Nach dem Neuladen (oder auf der nächsten Seite) ist alles wieder getönt.
+// #region VERSTECKTER KNOPF – der rote Tomaten-Punkt im Footer schaltet alle Fotos auf schwarz-weiß und zurück
+// ▼ Normal zeigt die Seite die Fotos in Originalfarbe (assets/img/fotos-farbig/).
+//   Die getönten Fassungen (Kakao bis Sahne, siehe 00_Material/Bilderliste.md) liegen mit GLEICHEM Dateinamen
+//   und GLEICHEM Ausschnitt in assets/img/fotos/. Umschalten heißt also nur: im Bildpfad
+//   "img/fotos-farbig/" gegen "img/fotos/" tauschen.
+//   Nichts wird gespeichert: Nach dem Neuladen (oder auf der nächsten Seite) ist alles wieder farbig.
 //   Der Knopf selbst steht in layout.js (Footer), deshalb horcht hier das ganze Dokument auf den Klick.
-let farbig = false;      // ⬅ Zustand: sind die Fotos gerade farbig?
-let runde = 0;           // ⬅ zählt die Klicks mit, falls jemand schneller klickt, als die Bilder laden
+let schwarzweiss = false;   // ⬅ Zustand: sind die Fotos gerade schwarz-weiß getönt?
+let runde = 0;              // ⬅ zählt die Klicks mit, falls jemand schneller klickt, als die Bilder laden
 
 document.addEventListener("click", async (ereignis) => {
   const knopf = ereignis.target.closest(".farbpunkt-knopf");
   if (!knopf) return;                                        // ⬅ Klick woanders hin: nichts tun
 
-  farbig = !farbig;
+  schwarzweiss = !schwarzweiss;
   const dieseRunde = ++runde;
-  knopf.setAttribute("aria-pressed", String(farbig));        // ⬅ Screenreader: Knopf ist an oder aus
+  knopf.setAttribute("aria-pressed", String(schwarzweiss));  // ⬅ Screenreader: Knopf ist an oder aus
 
-  // ▼ Alle Fotos der Seite (getönt ODER schon farbig). Beim ersten Mal merkt sich jedes Bild seinen
-  //   getönten Pfad in data-getoent, daraus wird der Farbpfad gebaut
+  // ▼ Alle Fotos der Seite (farbig ODER schon getönt). Beim ersten Mal merkt sich jedes Bild seinen
+  //   farbigen Pfad in data-farbig, daraus wird der Pfad der getönten Fassung gebaut
   const fotos = [...document.querySelectorAll('img[src*="img/fotos"]')];
-  fotos.forEach((bild) => { bild.dataset.getoent ??= bild.getAttribute("src"); });
-  const ziel = (bild) => farbig ? bild.dataset.getoent.replace("img/fotos/", "img/fotos-farbig/") : bild.dataset.getoent;
+  fotos.forEach((bild) => { bild.dataset.farbig ??= bild.getAttribute("src"); });
+  const ziel = (bild) => schwarzweiss ? bild.dataset.farbig.replace("img/fotos-farbig/", "img/fotos/") : bild.dataset.farbig;
 
   // ▼ Erst ALLE neuen Bilder im Hintergrund laden, dann alle GLEICHZEITIG tauschen (sonst wechseln sie nacheinander)
   await Promise.all(fotos.map((bild) => {
@@ -166,7 +167,7 @@ document.addEventListener("click", async (ereignis) => {
 
   fotos.forEach((bild) => {
     bild.src = ziel(bild);
-    bild.classList.remove("farbwechsel");                    // ⬅ Farbe fließt herein (style.css > FOOTER)
+    bild.classList.remove("farbwechsel");                    // ⬅ weicher Übergang (style.css > FOOTER)
     void bild.offsetWidth;                                   // ⬅ Trick: Browser "vergisst" die alte Animation, sie startet neu
     bild.classList.add("farbwechsel");
   });
