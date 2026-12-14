@@ -1,6 +1,6 @@
 # Inhalte Startseite (aus dem Designkonzept)
 
-Abgeschrieben am 19.10.2026 aus der Figma-Datei „Stylescape Claude“, Seite „Designkonzept“ (Textebene „STARTSEITE“). Grundlage für das Mockup.
+Abgeschrieben am 19.10.2026 aus unserer Figma-Datei, Seite „Designkonzept“ (Textebene „STARTSEITE“). Grundlage für das Mockup.
 
 ## Intro
 

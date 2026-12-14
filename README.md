@@ -12,15 +12,14 @@ Abgabe und Präsentation: **Di 15.12.2026, 8 Uhr**. Live unter **https://designk
 | `assets/css/style.css` | Gemeinsames CSS: Farb-Variablen, Schrift, Button, Seitenkopf, Label, Sticker, Header, Footer |
 | `assets/fonts/` | Schriften This Blog und Nunito, beide selbst gehostet (keine Verbindung zu Google). Lizenz von Nunito: `Nunito-Lizenz-OFL.txt` |
 | `assets/img/logo/` | Logos von Eva (`logo-zeile.png` im Header, `logo-gross.png` im Footer und auf der Startseite) |
-| `assets/img/startseite/` | Evas Bilder der ersten Startseite (werden zurzeit nicht benutzt) |
+| `assets/img/startseite/` | Bilder aus der ersten Fassung der Startseite |
 | `assets/img/fotos/` | Getönte Fotos und Portraits (Kakao bis Sahne), erscheinen nach Klick auf den versteckten Knopf im Footer |
-| `assets/img/fotos-farbig/` | Dieselben Fotos in Originalfarbe, gleicher Name und Ausschnitt. **Diese sind normal eingebunden** (siehe `docs/praesentation.md` Punkt 31) |
+| `assets/img/fotos-farbig/` | Dieselben Fotos in Originalfarbe, gleicher Name und Ausschnitt. **Diese sind normal eingebunden** |
 | `assets/img/sticker/` | 21 Sticker als SVG |
 | `assets/img/icons/` | Zwei kleine Icons (Pfeil, Umdrehen) für Buttons und Links |
 | `assets/js/layout.js` | **Header und Footer für alle Seiten** |
-| `assets/js/main.js` | JavaScript für alle Seiten: Inhalte beim Scrollen einblenden |
+| `assets/js/main.js` | JavaScript für alle Seiten: Inhalte beim Scrollen einblenden, Flipkarten umdrehen, Programm-Tage auf- und zuklappen, Pop-up nach der Anmeldung, versteckter Knopf im Footer |
 | `assets/js/showtime.js` | Nur Showtime: Vorhang geht beim Scrollen auf |
-| `docs/praesentation.md` | Notizen für die Präsentation: wie wir Probleme gelöst haben |
 | `assets/videos/` | Videos (noch leer) |
 | `docs/git-anleitung.md` | **Git und GitHub erklärt: bitte einmal lesen!** |
 | `docs/inhalte_startseite.md` | Alle Texte aus dem Designkonzept (Programm, Infos, Impressum) |
@@ -78,13 +77,13 @@ Jede Seite bindet **zwei** CSS-Dateien ein: `assets/css/style.css` (gemeinsam: F
 
 | Seite | HTML | CSS | Wer |
 |---|---|---|---|
-| Startseite | `index.html` | `startseite.css` | **gemeinsam**: erste Fassung und Logo von Eva, Aufbau nach unserem Mockup, Bausteine von allen Unterseiten |
 | Vorträge | `vortraege.html` | `vortraege.css` | Anna (Flip-Cards) |
-| Workshops | `workshops.html` | `workshops.css` | Robin |
 | Programm | `programm.html` | `programm.css` | Anna |
-| Showtime | `showtime.html` | `showtime.css`, `showtime.js` | Anna (Vorhang-Idee), für alle Geräte überarbeitet mit Robin |
+| Showtime | `showtime.html` | `showtime.css`, `showtime.js` | Anna (Vorhang) |
+| Startseite | `index.html` | `startseite.css` | Eva |
+| Workshops | `workshops.html` | `workshops.css` | Robin |
 | Anmelden | `anmelden.html` | `anmelden.css` | Robin |
-| Impressum + Datenschutz | `impressum.html`, `datenschutz.html` | `style.css` | gemeinsam |
+| Impressum + Datenschutz | `impressum.html`, `datenschutz.html` | `style.css` | Robin |
 | Header, Footer, `style.css` | alle Seiten | `style.css` | gemeinsam |
 | Logos | `assets/img/logo/` | | Eva |
 | Stylescape (Farben, Schriften, Sticker-Stil) | `docs/` | | gemeinsam (Teamarbeit) |

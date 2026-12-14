@@ -60,7 +60,7 @@ class DkHeader extends HTMLElement {
       <header class="site-header">
         <div class="site-header__leiste">
 
-          <!-- ▼ Logo von Eva (eine Zeile, blau). Klick = zurück zur Startseite -->
+          <!-- ▼ Logo (eine Zeile, blau). Klick = zurück zur Startseite -->
           <a href="index.html" class="site-header__logo">
             <img src="assets/img/logo/logo-zeile.png" alt="design kitchen – zur Startseite">
           </a>

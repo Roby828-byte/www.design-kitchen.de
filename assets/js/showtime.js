@@ -1,6 +1,5 @@
 // =========================================================
 // SHOWTIME – Vorhang, der sich beim Scrollen öffnet
-// Idee: Anna. Überarbeitet für alle Geräte.
 //
 // Ablauf:
 // 1. Klasse "vorhang-an" setzen → erst dann wird die Scrollstrecke lang

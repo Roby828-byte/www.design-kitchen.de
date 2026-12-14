@@ -1,6 +1,6 @@
 ﻿/* =========================================================
    STARTSEITE – CSS nur für index.html
-   Gemeinsam gemacht (Anna, Eva, Robin). Neu aufgebaut nach unserem Mockup.
+   Aufgebaut nach unserem Mockup.
    Mobile first: oben Handy, unten @media für Tablet und Desktop.
 
    Buttons, Labels, Schilder, Bogenkante, Programmzeile und Live-Player
@@ -47,20 +47,14 @@
      animation-delay mit Minus = jeder startet an einer anderen Stelle, nicht alle im Gleichtakt */
 .hero__sticker { width: 56px; z-index: 3; }
 .hero__sticker--muetze  { top: -34px; left: 0; }
-.hero__sticker--palette { top: -42px; right: -8px; animation-delay: -2s; }   /* ⬅ höher und etwas rechts raus, vorher lag sie auf dem „n“ */
-.hero__sticker--kamera  { top: 43%; left: max(-11%, 2px - (100vw - 100%) / 2); animation-delay: -4s; }   /* ⬅ in der Ecke, wo Gesprächs- und Mikrofon-Bild sich treffen (ab 900 px: 31 %). Wandert mit dem Mikrofon-Bild mit (14.12.: zweimal verschoben, siehe Collage).
-     max() = nimm den größeren Wert: -11 % ODER bis 2 px vor den Bildschirmrand. (100vw - 100%) / 2 ist der Abstand der Collage zum Bildschirmrand
-     (100 % = Breite der Collage, sie steht bis 900 px mittig). So wird die Kamera auf schmalen Bildschirmen nicht abgeschnitten (ab 900 px: einfach -11 %) */
-.hero__sticker--stift   { bottom: -1%; right: 2%; animation-delay: -5.5s; }  /* ⬅ an der unteren Ecke vom Schrift-Bild (ab 900 px: 11 %) */
+.hero__sticker--palette { top: -42px; right: -8px; animation-delay: -2s; }   /* ⬅ etwas rechts raus, damit sie nicht auf dem Schriftzug liegt */
+.hero__sticker--kamera  { top: 43%; left: max(-11%, 2px - (100vw - 100%) / 2); animation-delay: -4s; }   /* ⬅ in der Ecke zwischen Gesprächs- und Mikrofon-Bild.
+     max() nimmt den größeren Wert: So ragt die Kamera nie über den Bildschirmrand hinaus */
+.hero__sticker--stift   { bottom: -1%; right: 2%; animation-delay: -5.5s; }  /* ⬅ an der unteren Ecke vom Schrift-Bild */
 
-/* ▼ Foto-Collage: Rahmen mit festem Seitenverhältnis, Fotos darin absolut.
-     Feedback Eva/Robin (13.12.): Gesprächs- und Mikrofon-Bild sitzen höher, das Mikrofon ragt
-     leicht ins Gesprächs-Bild. Das Schrift-Bild bleibt, wo es war, und rückt deshalb relativ tiefer.
-     Handy und Tablet hochkant: Werte hier, das große Bild beginnt oben am Rahmen (nichts ragt in die Buttons).
-     Ab 900 px (Fotos neben dem Text): alles links um 12 % der Rahmenhöhe nach oben (siehe @media unten).
-     Die Anordnung ist in beiden Fällen gleich, nur der Rahmen sitzt anders.
-     Robin (14.12.): Mikrofon-Bild noch etwas nach links und nach oben, je 4 % (am Desktop ca. 20 px). Kamera wandert mit.
-     Robin (14.12., zweite Runde): nochmal 4 % nach links und 3 % nach oben (am Desktop ca. 22 und 14 px). */
+/* ▼ Foto-Collage: Rahmen mit festem Seitenverhältnis, die drei Fotos liegen darin übereinander (position: absolute).
+     Das Mikrofon-Bild ragt leicht ins Gesprächs-Bild. Am Handy beginnt die Collage oben am Rahmen,
+     ab 900 px rückt sie etwas nach oben (siehe @media unten) */
 .hero__fotos {
   position: relative;
   width: 100%;
@@ -71,7 +65,7 @@
 .hero__foto { position: absolute; aspect-ratio: 4 / 3; }
 .hero__foto--gross   { top: 0;    left: 4%;  width: 72%; --drehung: -3deg; }
 .hero__foto--schrift { top: 46%;  right: 0;  width: 48%; --drehung: 4deg; }
-.hero__foto--mikro   { bottom: 7%; left: max(-8%, 6px - (100vw - 100%) / 2); width: 46%; --drehung: -2deg; }   /* ⬅ 14.12.: vorher bottom 0, left 0. max() wie bei der Kamera: nie über den Bildschirmrand (ab 900 px: -8 %) */
+.hero__foto--mikro   { bottom: 7%; left: max(-8%, 6px - (100vw - 100%) / 2); width: 46%; --drehung: -2deg; }   /* ⬅ max() wie bei der Kamera: nie über den Bildschirmrand */
 /* #endregion */
 
 
@@ -389,12 +383,11 @@
 @media (min-width: 900px) {
   .hero { padding: 200px 0 128px; border-radius: 0 0 50% 50% / 0 0 80px 80px; }   /* ⬅ fester Abstand oben: Sticker bleiben auf jedem Bildschirm unter dem Header */
   .hero__inhalt { grid-template-columns: 1fr 1.05fr; align-items: center; gap: 56px; }
-  /* ▼ Collage neben dem Text: alles um 12 % der Rahmenhöhe höher als am Handy,
-       das Gesprächs-Bild ragt dabei oben aus dem Rahmen hinaus */
+  /* ▼ Collage neben dem Text: etwas höher als am Handy, das Gesprächs-Bild ragt oben aus dem Rahmen */
   .hero__foto--gross     { top: -12%; }
   .hero__foto--schrift   { top: 34%; }
-  .hero__foto--mikro     { bottom: 19%; left: -8%; }   /* ⬅ 14.12.: vorher 12 %, dann 16 %. Links ist hier der Text, kein Bildschirmrand: einfach -8 % */
-  .hero__sticker--kamera { top: 31%; left: -11%; }     /* ⬅ 14.12.: vorher 38 %, dann 34 % */
+  .hero__foto--mikro     { bottom: 19%; left: -8%; }   /* ⬅ links ist hier der Text, kein Bildschirmrand */
+  .hero__sticker--kamera { top: 31%; left: -11%; }
   .hero__sticker--stift  { bottom: 11%; }
   .live-stern { top: -8%; }
   .hero__text { text-align: left; }
@@ -403,7 +396,7 @@
   .hero__unterzeile { margin-left: 0; }
   .hero .knoepfe { justify-content: flex-start; }
   .hero__sticker--muetze  { top: -66px; left: -10px; }      /* ⬅ links über dem Logo (ragt nur in den leeren Rand über der Schrift) */
-  .hero__sticker--palette { top: -66px; right: auto; left: calc(min(100%, 460px) * .94); }   /* ⬅ rechts über dem Logo, hinter dem „n“: 94 % der Logobreite (Logo höchstens 460 px). Vorher 60 %, da ragte sie in das „g“ */
+  .hero__sticker--palette { top: -66px; right: auto; left: calc(min(100%, 460px) * .94); }   /* ⬅ rechts über dem Logo, hinter dem „n“ (94 % der Logobreite) */
 
   .eckdaten { grid-template-columns: 1fr 1fr auto; margin-top: -56px; }
   .eckdaten__teil { padding: 18px 24px; }
