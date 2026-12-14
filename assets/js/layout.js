@@ -180,9 +180,12 @@ class DkFooter extends HTMLElement {
               </nav>
               <p>© 2026 design kitchen</p>   <!-- ⬅ Copyright -->
             </div>
+            <!-- ▼ Der 4. Punkt (Tomate) ist ein versteckter Knopf: Klick = alle Fotos in Originalfarbe,
+                   nächster Klick = wieder getönt. Was dabei passiert, steht in main.js (VERSTECKTER KNOPF).
+                   Die anderen Punkte sind nur Deko (aria-hidden), der Knopf bleibt für Tastatur und Screenreader erreichbar -->
             <p>Schon gemerkt? Diese Seite wurde mit Blaubeere, Sahne, Kakao, Tomate, Butter und Minze gekocht.
-              <span class="farbpunkte" aria-hidden="true">
-                <i style="--punkt: var(--blaubeere)"></i><i style="--punkt: var(--sahne)"></i><i style="--punkt: var(--kakao)"></i><i style="--punkt: var(--tomate)"></i><i style="--punkt: var(--butter)"></i><i style="--punkt: var(--minze)"></i>
+              <span class="farbpunkte">
+                <i aria-hidden="true" style="--punkt: var(--blaubeere)"></i><i aria-hidden="true" style="--punkt: var(--sahne)"></i><i aria-hidden="true" style="--punkt: var(--kakao)"></i><button type="button" class="farbpunkt-knopf" style="--punkt: var(--tomate)" aria-pressed="false" aria-label="Fotos in Originalfarben zeigen"></button><i aria-hidden="true" style="--punkt: var(--butter)"></i><i aria-hidden="true" style="--punkt: var(--minze)"></i>
               </span>
             </p>
           </div>

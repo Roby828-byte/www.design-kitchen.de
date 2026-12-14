@@ -14,6 +14,7 @@ Abgabe und Präsentation: **Di 15.12.2026, 8 Uhr**. Live unter **https://designk
 | `assets/img/logo/` | Logos von Eva (`logo-zeile.png` im Header, `logo-gross.png` im Footer und auf der Startseite) |
 | `assets/img/startseite/` | Evas Bilder der ersten Startseite (werden zurzeit nicht benutzt) |
 | `assets/img/fotos/` | Getönte Fotos und Portraits der Referenten |
+| `assets/img/fotos-farbig/` | Dieselben Fotos in Originalfarbe, gleicher Name und Ausschnitt (versteckter Knopf im Footer, siehe `docs/praesentation.md` Punkt 31) |
 | `assets/img/sticker/` | 21 Sticker als SVG |
 | `assets/img/icons/` | Zwei kleine Icons (Pfeil, Umdrehen) für Buttons und Links |
 | `assets/js/layout.js` | **Header und Footer für alle Seiten** |

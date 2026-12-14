@@ -131,3 +131,44 @@ if (formular) {
   });
 }
 // #endregion
+
+
+// #region VERSTECKTER KNOPF – der rote Tomaten-Punkt im Footer schaltet alle Fotos auf Originalfarbe und zurück
+// ▼ Die Fotos auf der Seite sind getönt (Kakao bis Sahne, siehe 00_Material/Bilderliste.md).
+//   Die Originale in Farbe liegen mit GLEICHEM Dateinamen und GLEICHEM Ausschnitt in assets/img/fotos-farbig/.
+//   Umschalten heißt also nur: im Bildpfad "img/fotos/" gegen "img/fotos-farbig/" tauschen.
+//   Nichts wird gespeichert: Nach dem Neuladen (oder auf der nächsten Seite) ist alles wieder getönt.
+//   Der Knopf selbst steht in layout.js (Footer), deshalb horcht hier das ganze Dokument auf den Klick.
+let farbig = false;      // ⬅ Zustand: sind die Fotos gerade farbig?
+let runde = 0;           // ⬅ zählt die Klicks mit, falls jemand schneller klickt, als die Bilder laden
+
+document.addEventListener("click", async (ereignis) => {
+  const knopf = ereignis.target.closest(".farbpunkt-knopf");
+  if (!knopf) return;                                        // ⬅ Klick woanders hin: nichts tun
+
+  farbig = !farbig;
+  const dieseRunde = ++runde;
+  knopf.setAttribute("aria-pressed", String(farbig));        // ⬅ Screenreader: Knopf ist an oder aus
+
+  // ▼ Alle Fotos der Seite (getönt ODER schon farbig). Beim ersten Mal merkt sich jedes Bild seinen
+  //   getönten Pfad in data-getoent, daraus wird der Farbpfad gebaut
+  const fotos = [...document.querySelectorAll('img[src*="img/fotos"]')];
+  fotos.forEach((bild) => { bild.dataset.getoent ??= bild.getAttribute("src"); });
+  const ziel = (bild) => farbig ? bild.dataset.getoent.replace("img/fotos/", "img/fotos-farbig/") : bild.dataset.getoent;
+
+  // ▼ Erst ALLE neuen Bilder im Hintergrund laden, dann alle GLEICHZEITIG tauschen (sonst wechseln sie nacheinander)
+  await Promise.all(fotos.map((bild) => {
+    const vorab = new Image();
+    vorab.src = ziel(bild);
+    return vorab.decode().catch(() => {});                   // ⬅ fehlt ein Bild, trotzdem weitermachen
+  }));
+  if (dieseRunde !== runde) return;                          // ⬅ inzwischen nochmal geklickt: der neuere Klick gewinnt
+
+  fotos.forEach((bild) => {
+    bild.src = ziel(bild);
+    bild.classList.remove("farbwechsel");                    // ⬅ Farbe fließt herein (style.css > FOOTER)
+    void bild.offsetWidth;                                   // ⬅ Trick: Browser "vergisst" die alte Animation, sie startet neu
+    bild.classList.add("farbwechsel");
+  });
+});
+// #endregion

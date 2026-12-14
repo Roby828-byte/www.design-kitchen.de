@@ -571,11 +571,36 @@ html.menue-offen { overflow: hidden; }   /* ⬅ Seite dahinter scrollt nicht mit
 .site-footer__unten a { color: var(--sahne); }
 
 .farbpunkte { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; }
-.farbpunkte i {                              /* ⬅ <i> = leeres Kästchen, nur Farbe */
+.farbpunkte i,                               /* ⬅ <i> = leeres Kästchen, nur Farbe */
+.farbpunkt-knopf {                           /* ⬅ der Tomaten-Punkt ist ein <button>, sieht aber genauso aus */
   width: 12px; height: 12px;
   border: 2px solid var(--sahne);
   border-radius: 50%;
   background: var(--punkt);
+}
+
+/* ▼ VERSTECKTER KNOPF: Tomaten-Punkt schaltet alle Fotos auf Originalfarbe und zurück (main.js).
+     Er soll nicht als Knopf auffallen. Nur wer mit der Maus drüberfährt, merkt es (Hand-Zeiger, Punkt wächst). */
+.farbpunkt-knopf {
+  position: relative;
+  padding: 0;
+  cursor: pointer;
+  transition: scale .3s var(--weich);
+}
+.farbpunkt-knopf:hover  { scale: 1.3; }
+.farbpunkt-knopf:active { scale: .85; }      /* ⬅ drückt sich beim Klicken ein */
+.farbpunkt-knopf:focus-visible { outline: 2px solid var(--butter); outline-offset: 2px; }
+.farbpunkt-knopf::after {                    /* ⬅ unsichtbar größere Tippfläche fürs Handy, der Punkt selbst bleibt klein */
+  content: "";
+  position: absolute;
+  inset: -8px -2px;
+}
+
+/* ▼ Beim Umschalten fließt die Farbe kurz herein: das neue Bild startet grau und wird in 0,9 s farbig
+     (zurück genauso: grau, dann wieder Kakao-Sahne). Bei "Bewegung reduzieren" sofort (Regel ganz unten) */
+.farbwechsel { animation: farbe-rein .9s var(--weich); }
+@keyframes farbe-rein {
+  from { filter: grayscale(1); }
 }
 /* #endregion */
 
