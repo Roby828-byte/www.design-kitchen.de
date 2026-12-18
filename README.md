@@ -1,4 +1,4 @@
-# www.design-kitchen.de
+# www.design-kitchen-muc.de
 Team 2: Anna, Eva und Robin
 
 Schulprojekt: Microsite für das Designevent **design kitchen**, 13. und 14.3.2027, Alte Kongresshalle München.
